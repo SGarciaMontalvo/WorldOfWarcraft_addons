@@ -1,0 +1,5 @@
+# Packaged addons, ready to copy into the game client
+dist/
+
+# Local runtime state
+.atl/
