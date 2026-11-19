@@ -46,7 +46,7 @@ the first addon (FelWatch) that proves the pipeline end to end.
 
 ## Slices
 
-The branch `feature/felwatch-foundation` carries 1339 authored lines in 3
+The branch `feature/felwatch-foundation` carries 2164 authored lines in 7
 commits since `main` (`2b2cf26`). That is over the ~400 line review slice, so
 the boundary is recorded here and the delivery shape is chosen here:
 
@@ -54,8 +54,10 @@ the boundary is recorded here and the delivery shape is chosen here:
   artefact is the packaged zip per addon (`tools/package.sh`), and the branch
   is what the in-game check runs against.
 - **Verifiable boundary**: the useful split is behavioural, not volumetric.
-  `core.lua` plus its 39 specs are pure logic and are verified here; `main.lua`
-  is the part that only the game can verify.
+  Each `core.lua` plus its specs is pure logic and is verified here (63 specs
+  green); each `main.lua` is the part that only the game can verify.
+- **Each addon is its own unit**: `FelWatch` and `InnerReminder` share no code
+  and no state, so a reviewer can take either one alone.
 - **Merge**: the branch is not merged into `main` yet, because the in-game check
   (L5) is still pending. Merging is Sergio's call once the addon loads.
 
