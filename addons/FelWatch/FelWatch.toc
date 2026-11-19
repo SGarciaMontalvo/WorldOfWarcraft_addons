@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: FelWatch
+## Notes: Leveling companion for warlocks: vitals, experience, zone and tracked consumables in one movable frame.
+## Author: Sergio Garcia Montalvo
+## Version: 0.1.0
+## SavedVariables: FelWatchDB
+## IconTexture: Interface\Icons\Spell_Shadow_SoulGem
+## X-Category: Utility
+## X-Website: local
+
+core.lua
+main.lua
