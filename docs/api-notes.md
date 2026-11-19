@@ -1,0 +1,116 @@
+# WoW: Forever addon API notes
+
+Everything here was verified against the sources listed at the bottom, on the
+`1.60.1` client (interface `16001`). It is not a general WoW API guide: it is
+what is *different* in Forever, plus the rules that constrain addon code.
+
+## What Forever is
+
+- A permanent home for classic-era play, launched **2026-11-04**, level 1-60,
+  set before Molten Core.
+- It is **not** a Classic client: it runs the **mainline 12.x UI codebase**,
+  so the modern namespaced API is available. Game types `forever` and
+  `camelot` (`WOW_PROJECT_CAMELOT` = 18).
+- Product `wow_classic_beta`, so the client folder is `_classic_beta_`.
+- No specializations: `GetSpecialization*` does not exist. Classes are the
+  classic ones with talents, not specs.
+
+## TOC file
+
+```text
+## Interface: 16001
+## Title: FelWatch
+## SavedVariables: FelWatchDB
+```
+
+- `## Interface:` must match the client, otherwise the client skips the addon
+  as out of date.
+- `## AllowLoadGameType: forever` plus `## ExcludeLoadGameType: standard, classic`
+  restricts an addon to Forever only. Not needed when the interface number is
+  already unique to Forever.
+- `_Forever.toc` and `_Camelot.toc` suffixes are accepted; the unsuffixed
+  `.toc` is the fallback.
+- The `.toc` file name must match the addon folder name.
+- Directives: `## Title`, `## Notes`, `## Author`, `## Version`,
+  `## SavedVariables`, `## IconTexture`, `## X-Category`.
+
+## API generation
+
+Modern, namespaced. Legacy globals moved: `GetItemInfo` to `C_Item.GetItemInfo`,
+`GetSpellInfo` to `C_Spell.GetSpellInfo`, `UnitAura`/`UnitBuff` to
+`C_UnitAuras`. `C_Timer`, `C_AddOns`, `C_ChatInfo` and `C_UnitAuras.GetUnitAuras`
+all exist. `GetSpecialization*` does not.
+
+## Secret values (the big one)
+
+Introduced in 12.0 and **active in Forever**. While combat restrictions apply,
+unit health, power, auras, cooldowns, casts and threat come back as *secret
+values*.
+
+What you may do with a secret value:
+
+- store it in a variable or a table field;
+- pass it to another function;
+- hand it to a whitelisted native API, for example `StatusBar:SetValue(value)`,
+  `StatusBar:SetTimerDuration(duration)`.
+
+What you may **not** do:
+
+- compare it, do arithmetic on it, format it (`string.format` on a secret
+  number is blocked by the numeric formatter predicate);
+- read the fields of a secret struct (aura data structs are fully secret while
+  auras are secret);
+- store a secret value in SavedVariables (that is an error).
+
+Testing is allowed: `issecretvalue(value)` returns whether a value is secret,
+and `canaccessvalue(value)` whether the caller may operate on it. Branching on
+the *boolean* result is the sanctioned escape hatch.
+
+Further restrictions:
+
+- `C_UnitAuras` APIs that take an index, slot or instance ID **raise a Lua
+  error** while auras are secret. APIs that take a spell id or name still work.
+- `C_UnitAuras.GetUnitAuras` returns conditional secret contents: a vector
+  whose contents may be secret.
+- `UNIT_AURA` delivers a fully secret payload while auras are secret.
+- Cooldowns are secret in combat (`SecretWhenCooldownsRestricted`); individual
+  spells may be flagged never/always secret.
+- Unit identity can be secret in restricted maps; compound unit tokens are
+  always secret for comparison.
+
+### Patterns that work
+
+| Need | Pattern |
+| --- | --- |
+| Health bar | Capture `UnitHealthMax` out of combat, `SetMinMaxValues(0, max)` once, then `bar:SetValue(UnitHealth("player"))` every update. Never compute a percentage. |
+| Cooldown bar | `C_DurationUtil.CreateDuration(seconds)` then `StatusBar:SetTimerDuration(duration)`. |
+| Colour by value | `C_CurveUtil.CreateCurve()` / `C_CurveUtil.CreateColorCurve()`. |
+| Text of a secret value | Do not print it. Show a placeholder, or show the value only when `issecretvalue(value)` is false. |
+
+### Open questions (verify in game)
+
+- Does `StatusBar:SetMinMaxValues` accept a secret maximum?
+- Which API exposes remaining charges of an item (Healthstone has charges)?
+- Is `UnitHealthMax("player")` secret while in combat, or only for units the
+  player does not control?
+- What is the item cooldown API in this client, and is it secret in combat?
+
+## Items and spells in Forever
+
+- Healthstone is item **5512**, same id as in Classic Era. Ranks are created by
+  `Create Healthstone` (spell ids 5699, 11729, 11730, ...) and the resulting
+  stones are 5510 (Greater) and friends.
+- The warlock spellbook in Forever is close to Classic Era: 54 abilities,
+  172 ranks, level 1-60, with 28 changed and 4 new compared to Classic Era.
+- There is no `Wild Magic` proc: that is a Retail 11.x warlock mechanic and
+  does not exist in Forever.
+
+## Sources
+
+- <https://warcraft.wiki.gg/wiki/Patch_1.60.1/API_changes/notes>
+- <https://warcraft.wiki.gg/wiki/It's_Secret>
+- <https://warcraft.wiki.gg/wiki/TOC_format>
+- <https://warcraft.wiki.gg/wiki/API:C_UnitAuras.GetUnitAuras>
+- <https://warcraft.wiki.gg/wiki/Public_client_builds>
+- <https://www.wowhead.com/forever/spell=5720/healthstone>
+- <https://www.wowhead.com/forever/spell=5699/create-healthstone>
