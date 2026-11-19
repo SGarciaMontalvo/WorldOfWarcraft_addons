@@ -27,6 +27,10 @@ the first addon (FelWatch) that proves the pipeline end to end.
   The first addon must be a low regret baseline that proves the pipeline, and
   the warlock specific shortlist must be delivered as a ranked roadmap for him
   to choose from.
+- **S7** — "Soy Sacerdote, y siempre me olvido de lanzar fuego interno,
+  ¿qué podría hacer?"
+  The second addon must make the missing Inner Fire impossible to ignore, and
+  must survive the secret value rules of this client.
 
 ## Tasks
 
@@ -36,7 +40,9 @@ the first addon (FelWatch) that proves the pipeline end to end.
 | T2 | S2, S3 | inline: pure core of FelWatch, test first | `e7f9531` feat(felwatch): nucleo puro con sus specs |
 | T3 | S2, S3, S4 | inline: client glue, TOC, packaging for manual copy | `94c7302` feat(felwatch): frame de cliente y comandos slash |
 | T4 | S2, S3 | inline: API notes, roadmap, README, runbook | `9964528` docs: notas de API de Forever, roadmap y runbook de despliegue |
-| T5 | S3 | inline: record the slice boundary and the real commits | `pendiente` docs: registrar el corte de slices y los commits reales |
+| T5 | S3 | inline: record the slice boundary and the real commits | `b2c6b90` docs: registrar el corte de slices y los commits reales |
+| T6 | S3 | inline: project identity for Engram | `723b087` chore(engram): enlazar el proyecto con el nombre warcraft |
+| T7 | S7, S3 | inline: InnerReminder, specs first, secret-safe aura reading | `pendiente` feat(innerreminder): recordatorio de Fuego Interno |
 
 ## Slices
 
@@ -77,3 +83,16 @@ the boundary is recorded here and the delivery shape is chosen here:
 - **L6** — Decision on delivery: no remote and no pull request, so the review
   slice is recorded in the feature document and the delivery artefact is the
   packaged zip. The branch stays unmerged until the in-game check passes.
+- **L7** — Sergio asked for the first addon he actually wants: "Soy Sacerdote,
+  y siempre me olvido de lanzar fuego interno, ¿qué podría hacer?". He is
+  away from the gaming PC, so the in-game check stays queued.
+- **L8** — Evidence: Inner Fire in Forever is not the old "+5% crit" buff. It is
+  the TBC style redesign: no cooldown, six ranks from level 12, adds armor,
+  20 charges consumed by every hit, 10 minute duration. Spell ids 588, 589,
+  602, 603, 10951, 10952.
+- **L9** — Decision: the reminder watches the aura, never a timer, because there
+  is no cooldown to watch. `C_UnitAuras.GetUnitAuraBySpellID` returns nothing
+  instead of failing when the aura is secret, so while in combat the state is
+  "unknown" and the addon keeps the last known state instead of nagging. The
+  localized spell name is used as a second, independent lookup, in case the
+  aura carries a different spell id than the spell that applies it.

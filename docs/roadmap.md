@@ -1,70 +1,65 @@
 # Roadmap: candidate addons
 
-Ranked for a warlock levelling a fresh character on a Forever realm. The API
-risk column is the honest part: on this client, combat data is *secret* while
-combat restrictions apply, so anything that reads auras, health or cooldowns
-needs the patterns in `api-notes.md`.
+Ranked for a priest levelling a fresh character on a Forever realm, with the
+warlock list kept for later. The API risk column is the honest part: on this
+client, combat data is *secret* while combat restrictions apply, so anything
+that reads auras, health or cooldowns needs the patterns in `api-notes.md`.
 
-## 1. Consumable tracker (Healthstone, food, water)
+## Done
 
-Value: high. Healthstones have charges and a cooldown, and running out mid-pull
-is the classic warlock death.
+- **Inner Fire reminder** (`addons/InnerReminder`). The buff has no cooldown and
+  is eaten by hits, so the addon watches the aura and shows the charges left.
+  The core is reusable for any "buff you always forget" spell.
 
-Blocked on: the API that exposes remaining item charges, and whether item
-cooldowns are secret in combat.
+## Next for a priest
 
-Effort: small once the two unknowns are settled.
+1. **Shadow DoT uptime tracker.** Shows Mind Flay and Shadow Word: Pain uptime
+   on the current target.
 
-## 2. Target DoT uptime tracker
+   Blocked on: the same wall as every combat tracker. `C_UnitAuras` by index
+   raises a Lua error while auras are secret, so this needs the 12.1
+   AuraContainer framework to be understood first.
 
-Value: high for damage oriented play, shows Shadow Bolt, Agony and Corruption
-uptime on the current target.
+   Effort: medium, and the risky one to get wrong.
 
-Blocked on: `C_UnitAuras` by-index APIs raise a Lua error while auras are
-secret, so a naive implementation breaks in combat. The 12.1 AuraContainer
-framework is the sanctioned way to display auras; it has to be studied before
-this addon is worth writing.
+2. **Power Word: Fortitude tracker.** Same shape as Inner Fire: a buff with no
+   cooldown that damage consumes, and one that is easy to forget before a pull.
+   The reminder core only needs the spell ids.
 
-Effort: medium, and the risky one to get wrong.
+   Blocked on: nothing beyond knowing the spell ids.
 
-## 3. Pet and demon tracker
+   Effort: very small. This is the best next move.
 
-Value: medium. Pet health, duration of the demon, and warnings when it expires.
+3. **Shadowfiend and Mind Flay cooldown tracker.**
 
-Blocked on: pet health is unit data, so it is secret in combat. A bar fed with
-`StatusBar:SetValue` would work; a numeric readout would not.
+   Blocked on: cooldowns are secret in combat, but they are readable out of
+   combat, which is exactly where a pre-pull reminder matters.
 
-Effort: small, once the secret pattern is reused from FelWatch.
+   Effort: small.
 
-## 4. Quest and objective tracker
+4. **Shadowfiend / pet tracker.** Duration of the pet, warnings when it
+   expires, and its health.
 
-Value: medium, and completely safe: quest data is not part of the restricted
-set.
+   Blocked on: pet health is unit data, so it is secret in combat. A bar fed
+   with `StatusBar:SetValue` works; a numeric readout does not.
 
-Blocked on: nothing.
+   Effort: small.
 
-Effort: small.
+5. **Quest and objective tracker.**
 
-## 5. Session statistics
+   Blocked on: nothing, quest data is not part of the restricted set.
 
-Value: low to medium. Deaths, experience per hour, time in combat. The session
-part already exists in FelWatch.
+   Effort: small.
 
-Blocked on: experience per hour needs a timer and a safe source of experience.
+## If you ever go back to a warlock
 
-Effort: small.
-
-## 6. Target frame
-
-Value: medium. A minimal name, level and health frame for the current target.
-
-Blocked on: same secret rules as the uptime tracker, but only for the health
-bar; name and level are usually safe.
-
-Effort: small.
+1. **Consumable tracker (Healthstone, food, water).** Value: high, but the API
+   that exposes remaining item charges is still unconfirmed.
+2. **Target DoT uptime tracker.** Same secret wall as the shadow DoT tracker.
+3. **Pet and demon tracker.** Pet health is secret in combat.
 
 ## Order of work
 
-Do 1 and 3 next: they reuse the patterns already proven in FelWatch. Leave 2
-until the AuraContainer path is understood, because it is the one that can
-break a live session with a Lua error.
+Do 2 and 3 next: they reuse the patterns already proven in InnerReminder. Leave
+the DoT trackers until the AuraContainer path is understood, because they are
+the ones that can break a live session with a Lua error.

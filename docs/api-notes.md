@@ -95,6 +95,35 @@ Further restrictions:
   player does not control?
 - What is the item cooldown API in this client, and is it secret in combat?
 
+## Inner Fire in Forever
+
+Inner Fire is **not** the old "+5% crit" buff. In this client it is the TBC
+style redesign: a self buff with **no cooldown**, six ranks learned from level
+12, that adds armor, carries **20 charges that every hit consumes** and lasts
+**10 minutes**.
+
+| Rank | Level | Spell id |
+| --- | --- | --- |
+| 1 | 12 | 588 |
+| 2 | 20 | 589 |
+| 3 | 30 | 602 |
+| 4 | 40 | 603 |
+| 5 | 50 | 10951 |
+| 6 | 60 | 10952 |
+
+Because it has no cooldown, an addon cannot watch a timer: the only question
+is "is the aura on me right now?". Two independent ways to answer it, both
+available in this client:
+
+- `C_UnitAuras.GetUnitAuraBySpellID("player", spellId)` returns the aura.
+- `C_UnitAuras.GetAuraDataBySpellName("player", localizedName, "HELPFUL")`
+  returns it as well, which covers the case where the aura carries a different
+  spell id than the spell that applies it.
+
+Both are guarded by `RequiresNonSecretAura`: while the aura is secret they
+return **nothing instead of failing**, which is why the addon treats "no answer
+while in combat" as "unknown" and keeps the last known state.
+
 ## Items and spells in Forever
 
 - Healthstone is item **5512**, same id as in Classic Era. Ranks are created by
@@ -104,6 +133,10 @@ Further restrictions:
   172 ranks, level 1-60, with 28 changed and 4 new compared to Classic Era.
 - There is no `Wild Magic` proc: that is a Retail 11.x warlock mechanic and
   does not exist in Forever.
+- Priest spells confirmed in this client: `C_SpellBook.IsSpellKnown(spellID)`
+  tells whether the player learned a rank, `C_Spell.GetSpellInfo(id)` returns
+  the localized name and the icon id, and `C_Spell.GetSpellTexture(id)` returns
+  the icon file id.
 
 ## Sources
 
