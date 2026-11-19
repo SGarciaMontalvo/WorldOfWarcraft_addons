@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: Inner Reminder
+## Notes: Reminds you when Inner Fire is not active on you, and shows the charges left on it.
+## Author: Sergio Garcia Montalvo
+## Version: 0.1.0
+## SavedVariables: InnerReminderDB
+## IconTexture: Interface\Icons\Spell_Holy_InnerFire
+## X-Category: Utility
+
+core.lua
+main.lua
