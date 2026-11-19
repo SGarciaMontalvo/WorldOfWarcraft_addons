@@ -32,10 +32,26 @@ the first addon (FelWatch) that proves the pipeline end to end.
 
 | ID | Specs | Route | Commit |
 | --- | --- | --- | --- |
-| T1 | S1, S5 | inline: repo, toolchain, test runner, packager | `chore: bootstrap the warcraft addon workshop` |
-| T2 | S2, S3 | inline: pure core of FelWatch, test first | `feat(felwatch): add the pure core with its specs` |
-| T3 | S2, S3, S4 | inline: client glue, TOC, packaging for manual copy | `feat(felwatch): add the client side frame and slash commands` |
-| T4 | S2, S3 | inline: API notes, roadmap, README, runbook | `docs: record the Forever API constraints and the addon roadmap` |
+| T1 | S1, S5 | inline: repo, toolchain, test runner, packager | `2b2cf26` chore(herramientas): bootstrap del taller de addons de WoW |
+| T2 | S2, S3 | inline: pure core of FelWatch, test first | `e7f9531` feat(felwatch): nucleo puro con sus specs |
+| T3 | S2, S3, S4 | inline: client glue, TOC, packaging for manual copy | `94c7302` feat(felwatch): frame de cliente y comandos slash |
+| T4 | S2, S3 | inline: API notes, roadmap, README, runbook | `9964528` docs: notas de API de Forever, roadmap y runbook de despliegue |
+| T5 | S3 | inline: record the slice boundary and the real commits | `pendiente` docs: registrar el corte de slices y los commits reales |
+
+## Slices
+
+The branch `feature/felwatch-foundation` carries 1339 authored lines in 3
+commits since `main` (`2b2cf26`). That is over the ~400 line review slice, so
+the boundary is recorded here and the delivery shape is chosen here:
+
+- **Delivery shape**: there is no remote and no pull request. The delivery
+  artefact is the packaged zip per addon (`tools/package.sh`), and the branch
+  is what the in-game check runs against.
+- **Verifiable boundary**: the useful split is behavioural, not volumetric.
+  `core.lua` plus its 39 specs are pure logic and are verified here; `main.lua`
+  is the part that only the game can verify.
+- **Merge**: the branch is not merged into `main` yet, because the in-game check
+  (L5) is still pending. Merging is Sergio's call once the addon loads.
 
 ## Log
 
@@ -58,3 +74,6 @@ the first addon (FelWatch) that proves the pipeline end to end.
   `docs/roadmap.md` for the next step.
 - **L5** — Open item for the in-game check: confirm that `StatusBar:SetValue`
   accepts a secret health value in Forever, and find the API for item charges.
+- **L6** — Decision on delivery: no remote and no pull request, so the review
+  slice is recorded in the feature document and the delivery artefact is the
+  packaged zip. The branch stays unmerged until the in-game check passes.
