@@ -1,0 +1,199 @@
+-- Specs for the pure core of the Baglock addon.
+--
+-- Baglock protects items in the bags: the player marks an item as locked and
+-- the addon puts a confirmation modal in front of the destructive actions on
+-- it (selling it at a vendor, throwing it away). The core holds the lock
+-- registry, the item link parsing and the decision about what a click or a
+-- drag means, so all of it can be checked without the game.
+
+local Core = dofile("addons/Baglock/core.lua")
+
+describe("Core.Lock", function()
+  it("reports an item as unlocked when the registry is empty", function()
+    assert_false(Core.Lock.isLocked({}, 5512))
+  end)
+
+  it("reports an item as locked once it is registered", function()
+    local locks = {}
+    Core.Lock.setLocked(locks, 5512, true)
+    assert_true(Core.Lock.isLocked(locks, 5512))
+  end)
+
+  it("locks and unlocks an item", function()
+    local locks = {}
+    assert_true(Core.Lock.setLocked(locks, 5512, true))
+    assert_false(Core.Lock.setLocked(locks, 5512, false))
+    assert_false(Core.Lock.isLocked(locks, 5512))
+  end)
+
+  it("toggles an item between locked and unlocked", function()
+    local locks = {}
+    assert_true(Core.Lock.toggle(locks, 5512))
+    assert_true(Core.Lock.isLocked(locks, 5512))
+    assert_false(Core.Lock.toggle(locks, 5512))
+    assert_false(Core.Lock.isLocked(locks, 5512))
+  end)
+
+  it("keeps the locks of different items apart", function()
+    local locks = {}
+    Core.Lock.setLocked(locks, 5512, true)
+    assert_false(Core.Lock.isLocked(locks, 168185))
+  end)
+
+  it("ignores an item id that is not a number", function()
+    local locks = {}
+    assert_false(Core.Lock.setLocked(locks, "not an id", true))
+    assert_false(Core.Lock.isLocked(locks, nil))
+    assert_equal(0, Core.Lock.count(locks))
+  end)
+
+  it("counts the locked items", function()
+    local locks = {}
+    Core.Lock.setLocked(locks, 5512, true)
+    Core.Lock.setLocked(locks, 168185, true)
+    assert_equal(2, Core.Lock.count(locks))
+  end)
+
+  it("lists the locked item ids in ascending order", function()
+    local locks = {}
+    Core.Lock.setLocked(locks, 168185, true)
+    Core.Lock.setLocked(locks, 5512, true)
+    assert_table_equal({ 5512, 168185 }, Core.Lock.list(locks))
+  end)
+
+  it("survives a missing registry", function()
+    assert_false(Core.Lock.isLocked(nil, 5512))
+    assert_equal(0, Core.Lock.count(nil))
+    assert_table_equal({}, Core.Lock.list(nil))
+  end)
+end)
+
+describe("Core.Link", function()
+  it("reads the item id out of a container item link", function()
+    local link = "|Hitem:5512:0:1234:5678:0|h[Piedra de Salud]|h"
+    assert_equal(5512, Core.Link.parseItemId(link))
+  end)
+
+  it("reads the item name out of a container item link", function()
+    local link = "|Hitem:5512:0:1234:5678:0|h[Piedra de Salud]|h"
+    assert_equal("Piedra de Salud", Core.Link.parseItemName(link))
+  end)
+
+  it("returns nothing for a link it cannot read", function()
+    assert_nil(Core.Link.parseItemId(nil))
+    assert_nil(Core.Link.parseItemId("not a link"))
+    assert_nil(Core.Link.parseItemName(nil))
+    assert_nil(Core.Link.parseItemName("|Hitem:5512:0|h"))
+  end)
+
+  it("reads the id of an item without a name", function()
+    local link = "|Hitem:5512:0|h"
+    assert_equal(5512, Core.Link.parseItemId(link))
+    assert_nil(Core.Link.parseItemName(link))
+  end)
+end)
+
+describe("Core.Action.decide", function()
+  it("toggles the lock when the shortcut modifier is held", function()
+    local decision = Core.Action.decide({
+      gesture = "click",
+      button = "LeftButton",
+      modifier = true,
+      locked = false,
+    })
+    assert_equal("toggle", decision.action)
+  end)
+
+  it("toggles the lock of a locked item as well", function()
+    local decision = Core.Action.decide({
+      gesture = "click",
+      button = "LeftButton",
+      modifier = true,
+      locked = true,
+    })
+    assert_equal("toggle", decision.action)
+  end)
+
+  it("asks before a right click on a locked item", function()
+    local decision = Core.Action.decide({
+      gesture = "click",
+      button = "RightButton",
+      locked = true,
+    })
+    assert_equal("prompt", decision.action)
+  end)
+
+  it("lets a right click on an unlocked item through", function()
+    local decision = Core.Action.decide({
+      gesture = "click",
+      button = "RightButton",
+      locked = false,
+    })
+    assert_equal("allow", decision.action)
+  end)
+
+  it("lets a left click on a locked item through", function()
+    local decision = Core.Action.decide({
+      gesture = "click",
+      button = "LeftButton",
+      locked = true,
+    })
+    assert_equal("allow", decision.action)
+  end)
+
+  it("asks before dragging a locked item", function()
+    local decision = Core.Action.decide({
+      gesture = "drag",
+      locked = true,
+    })
+    assert_equal("prompt", decision.action)
+  end)
+
+  it("lets dragging an unlocked item through", function()
+    local decision = Core.Action.decide({
+      gesture = "drag",
+      locked = false,
+    })
+    assert_equal("allow", decision.action)
+  end)
+
+  it("always allows an action without a context", function()
+    local decision = Core.Action.decide(nil)
+    assert_equal("allow", decision.action)
+  end)
+end)
+
+describe("Core.strings", function()
+  it("keeps the same keys in every language", function()
+    local english = Core.strings("en")
+    local spanish = Core.strings("es")
+    for key in pairs(spanish) do
+      assert_not_nil(english[key], "missing english key: " .. key)
+    end
+    for key in pairs(english) do
+      assert_not_nil(spanish[key], "missing spanish key: " .. key)
+    end
+  end)
+
+  it("asks with the exact wording Sergio asked for", function()
+    assert_equal("El objeto está bloqueado, seguro que quieres seguir con esta acción?",
+      Core.strings("es").prompt)
+  end)
+
+  it("has a label for every locked state", function()
+    local strings = Core.strings("es")
+    assert_not_nil(strings.locked)
+    assert_not_nil(strings.unlocked)
+    assert_not_nil(strings.help)
+  end)
+end)
+
+describe("Core.locale", function()
+  it("picks spanish for spanish locales", function()
+    assert_equal("es", Core.locale.pick("esES"))
+  end)
+
+  it("falls back to english", function()
+    assert_equal("en", Core.locale.pick("frFR"))
+  end)
+end)

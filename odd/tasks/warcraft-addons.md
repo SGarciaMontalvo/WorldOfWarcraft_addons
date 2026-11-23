@@ -31,6 +31,16 @@ the first addon (FelWatch) that proves the pipeline end to end.
   ¿qué podría hacer?"
   The second addon must make the missing Inner Fire impossible to ignore, and
   must survive the secret value rules of this client.
+- **S8** — "Quiero hacer un addon para wow forever. Se llamara "Baglock".
+  Consiste en un sencillo addon para que tu puedas bloquear en tu bolsa objetos
+  para evitar venderlos o tirarlos por error. No sé como se haría para poder
+  bloquearlo (menu con click derecho, botón independiente, etc)., pero el objeto
+  deberá aparecer con un marco rojo cuando esté bloqueado, y al intentar venderlo
+  o tirarlo aparecerá un modal diciendo "El objeto está bloqueado, seguro que
+  quieres seguir con esta acción?"
+  The third addon lets the player lock objects in the bags. A locked object
+  shows a red frame, and any attempt to sell it or throw it away asks for
+  confirmation in a modal with that exact wording.
 
 ## Tasks
 
@@ -43,6 +53,8 @@ the first addon (FelWatch) that proves the pipeline end to end.
 | T5 | S3 | inline: record the slice boundary and the real commits | `b2c6b90` docs: registrar el corte de slices y los commits reales |
 | T6 | S3 | inline: project identity for Engram | `723b087` chore(engram): enlazar el proyecto con el nombre warcraft |
 | T7 | S7, S3 | inline: InnerReminder, specs first, secret-safe aura reading | `pendiente` feat(innerreminder): recordatorio de Fuego Interno |
+| T8 | S8, S2, S3 | inline: pure core of Baglock, specs first | `pendiente` feat(baglock): nucleo puro con sus specs |
+| T9 | S8, S3, S4 | inline: client glue, red frame, modal, packaging | `pendiente` feat(baglock): marco rojo, modal y bloqueo en la bolsa |
 
 ## Slices
 
@@ -103,3 +115,25 @@ the boundary is recorded here and the delivery shape is chosen here:
   The next session starts by packaging `addons/InnerReminder` and `addons/FelWatch`,
   copying them into `_classic_beta_\Interface\AddOns` and running `/reload`. The
   branch merges into `main` only after that check and his confirmation.
+- **L11** — Sergio asked for the third addon: "Quiero hacer un addon para wow
+  forever. Se llamara "Baglock". Consiste en un sencillo addon para que tu
+  puedas bloquear en tu bolsa objetos para evitar venderlos o tirarlos por
+  error. No sé como se haría para poder bloquearlo (menu con click derecho,
+  botón independiente, etc)., pero el objeto deberá aparecer con un marco rojo
+  cuando esté bloqueado, y al intentar venderlo o tirarlo aparecerá un modal
+  diciendo "El objeto está bloqueado, seguro que quieres seguir con esta
+  acción?""
+- **L12** — Decision on the interaction, because Sergio left it open: Alt+click
+  on a bag item toggles its lock, and the modal gates the destructive gestures
+  (right click, which sells at a vendor and opens the destroy menu, and drag,
+  which throws the item on the ground). A right click outside a vendor is gated
+  too, because that is the door to the "Destroy" entry of the item menu.
+  Locks are kept per item id, so they survive moving the item between bags and
+  logging in again, and every copy of the same item is protected.
+- **L13** — Evidence for the client glue: this client is the mainline 12.x UI
+  codebase, so `C_Container.GetContainerItemLink`, `C_Item.DeleteItem` and
+  `C_Item.ConfirmDeleteItem` exist, but `C_Item.DeleteItem` carries
+  restrictions and the bag buttons are driven by a mixin
+  (`ContainerFrameItemButtonMixin`), so the glue never overrides a protected
+  API: it wraps the bag button scripts it can restore, and degrades to doing
+  nothing when the game does not expose a way to call the original behaviour.
