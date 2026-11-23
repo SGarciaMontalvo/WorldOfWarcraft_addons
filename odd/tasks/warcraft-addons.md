@@ -98,3 +98,8 @@ the boundary is recorded here and the delivery shape is chosen here:
   "unknown" and the addon keeps the last known state instead of nagging. The
   localized spell name is used as a second, independent lookup, in case the
   aura carries a different spell id than the spell that applies it.
+- **L10** — Session closed on 2026-11-19 with both addons built and verified by their
+  specs, but neither one seen in the game yet: Sergio was away from the gaming PC.
+  The next session starts by packaging `addons/InnerReminder` and `addons/FelWatch`,
+  copying them into `_classic_beta_\Interface\AddOns` and running `/reload`. The
+  branch merges into `main` only after that check and his confirmation.
