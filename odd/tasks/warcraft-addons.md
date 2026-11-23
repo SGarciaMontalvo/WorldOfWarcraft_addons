@@ -54,7 +54,7 @@ the first addon (FelWatch) that proves the pipeline end to end.
 | T6 | S3 | inline: project identity for Engram | `723b087` chore(engram): enlazar el proyecto con el nombre warcraft |
 | T7 | S7, S3 | inline: InnerReminder, specs first, secret-safe aura reading | `pendiente` feat(innerreminder): recordatorio de Fuego Interno |
 | T8 | S8, S2, S3 | inline: pure core of Baglock, specs first | `b573a85` feat(baglock): nucleo puro con sus specs |
-| T9 | S8, S3, S4 | inline: client glue, red frame, modal, packaging | `pendiente` feat(baglock): marco rojo, modal y bloqueo en la bolsa |
+| T9 | S8, S3, S4 | inline: client glue, red frame, modal, packaging | `61e9388` feat(baglock): marco rojo, modal y bloqueo en la bolsa |
 
 ## Slices
 
@@ -150,3 +150,18 @@ the boundary is recorded here and the delivery shape is chosen here:
   read and neither addon ever initialised. Both are fixed in their own commit
   and the trap is recorded in `docs/api-notes.md`. The in-game check of those
   two addons changes from "does it load" to "does it behave".
+- **L16** — The independent verification of the glue of T9 found no blocker
+  in Baglock, but two real bugs in the older addons that the fix of L15 had
+  woken up: `refreshSpell` called `applyIcon` before its local declaration,
+  so the call resolved to a global and raised an error, and the parameter of
+  the event handler shadowed the frame of the addon, so the saved position was
+  applied to the event frame and the frame of the addon stayed without
+  anchors in the top left corner. Both fixed, the events of the two addons
+  now register on the frame that carries the handler, and the three traps are
+  written down in `docs/api-notes.md`.
+- **L17** — The packager could not run on this machine (no `zip` binary) and,
+  reading it, the archive would have kept the `addons/` prefix, so unzipping
+  it inside `Interface\AddOns` would have left the addon one level too deep
+  and the client would not have loaded it. The packager now builds the
+  archive from the parent folder, so the addon folder is the top level entry
+  of the zip, and it falls back to `python3` when `zip` is missing.

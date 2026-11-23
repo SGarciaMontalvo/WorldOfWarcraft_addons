@@ -147,6 +147,17 @@ matches a branch and leaves the addon loaded but inert. This is not a Forever
 quirk, but it is the trap that left FelWatch and InnerReminder doing nothing
 until Baglock forced the question.
 
+Two traps of the same family, both found while verifying Baglock:
+
+- A local function used **before** its declaration resolves to a global, not
+  to the local that comes later: `refreshSpell` calling `applyIcon` raised
+  `attempt to call global 'applyIcon'`. Declare the local before its first
+  use.
+- The frame of the script arrives as the first argument, so naming that
+  parameter `frame` shadows the frame of the addon, and the saved position
+  ends up applied to the event frame while the frame of the addon stays
+  without anchors in the top left corner.
+
 ## Bag items in Forever
 
 The bag surface was the only part of the client still unverified when Baglock
