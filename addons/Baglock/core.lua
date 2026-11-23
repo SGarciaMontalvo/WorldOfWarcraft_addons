@@ -203,6 +203,7 @@ local STRINGS = {
     help = "/bl | list | clear | help",
     hint = "Alt+click an item in your bags to lock or unlock it.",
     unknown = "unknown item",
+    noConfirm = "no confirmation dialog available, the action was cancelled",
   },
   es = {
     prompt = "El objeto está bloqueado, seguro que quieres seguir con esta acción?",
@@ -215,6 +216,7 @@ local STRINGS = {
     help = "/bl | list | clear | help",
     hint = "Alt+clic en un objeto de la bolsa para bloquearlo o desbloquearlo.",
     unknown = "objeto desconocido",
+    noConfirm = "no se pudo mostrar la confirmación, acción cancelada",
   },
 }
 

@@ -82,7 +82,7 @@ local function callGameHandler(handler, style, button, buttonName)
   if style == "legacy" then
     local previous = rawget(_G, "this")
     rawset(_G, "this", button)
-    pcall(handler, buttonName)
+    pcall(handler, button, buttonName)
     rawset(_G, "this", previous)
   else
     pcall(handler, button, buttonName)
@@ -433,6 +433,7 @@ end
 --- @param action function|nil deferred gesture
 local function showConfirm(itemName, action)
   if type(StaticPopupDialogs) ~= "table" then
+    printMessage(strings.noConfirm)
     return
   end
 
@@ -442,6 +443,7 @@ local function showConfirm(itemName, action)
     dialog = StaticPopupDialogs[POPUP_NAME]
   end
   if type(dialog) ~= "table" then
+    printMessage(strings.noConfirm)
     return
   end
 
@@ -450,10 +452,12 @@ local function showConfirm(itemName, action)
 
   if type(StaticPopup_Show) ~= "function" then
     pendingAction = nil
+    printMessage(strings.noConfirm)
     return
   end
   if not pcall(StaticPopup_Show, POPUP_NAME) then
     pendingAction = nil
+    printMessage(strings.noConfirm)
   end
 end
 
@@ -578,7 +582,7 @@ end
 local function handleBagEnter(button)
   local handler = button.__baglockGameEnter
   if type(handler) == "function" then
-    callGameHandler(handler, "script", button, nil)
+    callGameHandler(handler, button.__baglockGameEnterStyle, button, nil)
   end
 
   local bagId = resolveBagId(button)
@@ -686,6 +690,7 @@ local function installWrappers(button)
     local enterScript = getScript(button, "OnEnter")
     if type(enterScript) == "function" and enterScript ~= button.__baglockEnterWrapper then
       button.__baglockGameEnter = enterScript
+      button.__baglockGameEnterStyle = "script"
     end
     if type(button.__baglockGameEnter) == "function" then
       if type(button.__baglockEnterWrapper) ~= "function" then
@@ -786,11 +791,13 @@ end
 --- @param event string|nil name of the event
 local function onEvent(frame, event, ...)
   local payload = { ... }
+  local owner = frame
   if type(frame) == "string" then
     if event ~= nil then
       table.insert(payload, 1, event)
     end
     event = frame
+    owner = eventFrame
   end
 
   if event == "ADDON_LOADED" then
@@ -812,8 +819,8 @@ local function onEvent(frame, event, ...)
     strings = Core.strings(Core.locale.pick(type(GetLocale) == "function" and GetLocale() or nil))
     registerDialog()
 
-    eventFrame:RegisterEvent("BAG_UPDATE")
-    eventFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
+    owner:RegisterEvent("BAG_UPDATE")
+    owner:RegisterEvent("PLAYER_ENTERING_WORLD")
 
     refreshBags()
   elseif event == "BAG_UPDATE" then
