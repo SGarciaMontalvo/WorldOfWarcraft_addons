@@ -26,6 +26,7 @@ local session
 ---@type FelWatchItemRegistry
 local registry = Core.ItemRegistry.new()
 local frame
+local eventFrame
 local healthBar, healthLabel
 local manaBar, manaLabel
 local rows = {}
@@ -316,11 +317,12 @@ end
 --- Lifecycle ----------------------------------------------------------------
 
 --- The client calls a frame script with the frame as the first argument and
---- the name of the event as the second one.
+--- the name of the event as the second one. That frame is named "owner" here,
+--- so it does not shadow the frame of the addon.
 ---
---- @param frame table frame of the event frame
+--- @param owner table frame of the event frame
 --- @param event string name of the event
-local function onEvent(frame, event, ...)
+local function onEvent(owner, event, ...)
   if event == "ADDON_LOADED" then
     local name = ...
     if name ~= ADDON_NAME then
@@ -362,13 +364,13 @@ local function onEvent(frame, event, ...)
       position.x or 0, position.y or -160)
     frame:SetShown(db.hidden ~= true)
 
-    frame:RegisterEvent("PLAYER_ENTERING_WORLD")
-    frame:RegisterEvent("PLAYER_DEAD")
-    frame:RegisterEvent("PLAYER_ALIVE")
-    frame:RegisterEvent("PLAYER_LEVEL_UP")
-    frame:RegisterEvent("PLAYER_REGEN_ENABLED")
-    frame:RegisterEvent("ZONE_CHANGED_NEW_AREA")
-    frame:RegisterEvent("BAG_UPDATE")
+    owner:RegisterEvent("PLAYER_ENTERING_WORLD")
+    owner:RegisterEvent("PLAYER_DEAD")
+    owner:RegisterEvent("PLAYER_ALIVE")
+    owner:RegisterEvent("PLAYER_LEVEL_UP")
+    owner:RegisterEvent("PLAYER_REGEN_ENABLED")
+    owner:RegisterEvent("ZONE_CHANGED_NEW_AREA")
+    owner:RegisterEvent("BAG_UPDATE")
 
     captureMaximums()
     refreshAll()
@@ -403,7 +405,7 @@ local function onEvent(frame, event, ...)
   end
 end
 
-local eventFrame = CreateFrame("Frame")
+eventFrame = CreateFrame("Frame")
 eventFrame:SetScript("OnEvent", onEvent)
 eventFrame:RegisterEvent("ADDON_LOADED")
 eventFrame:RegisterEvent("PLAYER_LOGIN")

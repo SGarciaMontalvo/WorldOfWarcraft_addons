@@ -26,6 +26,7 @@ local INNER_FIRE_RANKS = { 588, 589, 602, 603, 10951, 10952 }
 local db
 local strings
 local frame
+local eventFrame
 local icon
 local border
 local label
@@ -35,6 +36,10 @@ local learnedRankName
 local previousMode = "hidden"
 local lastNotifiedAt = nil
 local ticker
+
+-- applyIcon is defined below refreshSpell, which calls it, so it is declared
+-- here: otherwise the call finds a global and raises an error.
+local applyIcon
 
 --- Helpers -----------------------------------------------------------------
 
@@ -145,7 +150,7 @@ end
 
 --- Widgets -----------------------------------------------------------------
 
-local function applyIcon()
+applyIcon = function()
   if not icon then
     return
   end
@@ -353,11 +358,12 @@ end
 --- Lifecycle ----------------------------------------------------------------
 
 --- The client calls a frame script with the frame as the first argument and
---- the name of the event as the second one.
+--- the name of the event as the second one. That frame is named "owner" here,
+--- so it does not shadow the frame of the addon.
 ---
---- @param frame table frame of the event frame
+--- @param owner table frame of the event frame
 --- @param event string name of the event
-local function onEvent(frame, event, ...)
+local function onEvent(owner, event, ...)
   if event == "ADDON_LOADED" then
     local name = ...
     if name ~= ADDON_NAME then
@@ -385,12 +391,12 @@ local function onEvent(frame, event, ...)
     frame:SetPoint(position.point or "CENTER", UIParent, position.relativePoint or "CENTER",
       position.x or 220, position.y or 0)
 
-    frame:RegisterEvent("PLAYER_ENTERING_WORLD")
-    frame:RegisterEvent("PLAYER_LEVEL_UP")
-    frame:RegisterEvent("SPELLS_CHANGED")
-    frame:RegisterEvent("UNIT_AURA")
-    frame:RegisterEvent("PLAYER_REGEN_DISABLED")
-    frame:RegisterEvent("PLAYER_REGEN_ENABLED")
+    owner:RegisterEvent("PLAYER_ENTERING_WORLD")
+    owner:RegisterEvent("PLAYER_LEVEL_UP")
+    owner:RegisterEvent("SPELLS_CHANGED")
+    owner:RegisterEvent("UNIT_AURA")
+    owner:RegisterEvent("PLAYER_REGEN_DISABLED")
+    owner:RegisterEvent("PLAYER_REGEN_ENABLED")
 
     refreshSpell()
     update()
@@ -417,7 +423,7 @@ local function onEvent(frame, event, ...)
   end
 end
 
-local eventFrame = CreateFrame("Frame")
+eventFrame = CreateFrame("Frame")
 eventFrame:SetScript("OnEvent", onEvent)
 eventFrame:RegisterEvent("ADDON_LOADED")
 eventFrame:RegisterEvent("PLAYER_LOGIN")
