@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: Baglock
+## Notes: Locks the items in your bags so you do not sell or destroy them by accident.
+## Author: Sergio Garcia Montalvo
+## Version: 0.1.0
+## SavedVariables: BaglockDB
+## IconTexture: Interface\Icons\INV_Misc_Bag_01
+## X-Category: Utility
+
+core.lua
+main.lua

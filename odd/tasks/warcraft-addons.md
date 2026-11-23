@@ -53,7 +53,7 @@ the first addon (FelWatch) that proves the pipeline end to end.
 | T5 | S3 | inline: record the slice boundary and the real commits | `b2c6b90` docs: registrar el corte de slices y los commits reales |
 | T6 | S3 | inline: project identity for Engram | `723b087` chore(engram): enlazar el proyecto con el nombre warcraft |
 | T7 | S7, S3 | inline: InnerReminder, specs first, secret-safe aura reading | `pendiente` feat(innerreminder): recordatorio de Fuego Interno |
-| T8 | S8, S2, S3 | inline: pure core of Baglock, specs first | `pendiente` feat(baglock): nucleo puro con sus specs |
+| T8 | S8, S2, S3 | inline: pure core of Baglock, specs first | `b573a85` feat(baglock): nucleo puro con sus specs |
 | T9 | S8, S3, S4 | inline: client glue, red frame, modal, packaging | `pendiente` feat(baglock): marco rojo, modal y bloqueo en la bolsa |
 
 ## Slices
@@ -137,3 +137,16 @@ the boundary is recorded here and the delivery shape is chosen here:
   (`ContainerFrameItemButtonMixin`), so the glue never overrides a protected
   API: it wraps the bag button scripts it can restore, and degrades to doing
   nothing when the game does not expose a way to call the original behaviour.
+- **L14** — The client glue was written by a worker against the spec of T9 and
+  reviewed by hand afterwards. Two decisions came out of that review: the red
+  outline is drawn one frame level above the slot button, so it cannot end up
+  under the icon, and the destructive gestures are gated only at the bag
+  button, never at a restricted API (`C_Item.DeleteItem`,
+  `C_Item.ConfirmDeleteItem` and `UseContainerItem` are neither called nor
+  overridden).
+- **L15** — Bug found while writing Baglock: `onEvent` in FelWatch and
+  InnerReminder had the signature `onEvent(event, ...)`, but the client calls
+  a frame script as `handler(frame, event, ...)`, so the event name was never
+  read and neither addon ever initialised. Both are fixed in their own commit
+  and the trap is recorded in `docs/api-notes.md`. The in-game check of those
+  two addons changes from "does it load" to "does it behave".

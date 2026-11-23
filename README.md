@@ -62,6 +62,7 @@ client restarted or a logout/login.
 | --- | --- | --- |
 | `FelWatch` | Movable frame with health/mana bars, level and experience, zone, session time and death counter, plus counts of tracked consumables (Healthstone by default). | v0.1.0, awaiting in-game check |
 | `InnerReminder` | Warns you when Inner Fire is not active on you, and shows the charges left on it. | v0.1.0, awaiting in-game check |
+| `Baglock` | Locks the objects in your bags so they are not sold or thrown away by mistake: the locked item gets a red frame, and a modal asks before selling it or dropping it. | v0.1.0, awaiting in-game check |
 
 ## Rules of the road for this client
 

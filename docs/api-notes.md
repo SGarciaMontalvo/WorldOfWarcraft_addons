@@ -138,6 +138,56 @@ while in combat" as "unknown" and keeps the last known state.
   the localized name and the icon id, and `C_Spell.GetSpellTexture(id)` returns
   the icon file id.
 
+## Frame scripts
+
+The client calls a frame script with the **frame first** and the event name
+second: `handler(frame, event, ...)`. An `OnEvent` handler written as
+`onEvent(event, ...)` reads the frame as if it were the event name, never
+matches a branch and leaves the addon loaded but inert. This is not a Forever
+quirk, but it is the trap that left FelWatch and InnerReminder doing nothing
+until Baglock forced the question.
+
+## Bag items in Forever
+
+The bag surface was the only part of the client still unverified when Baglock
+was written, so this is what the addon relies on and what still has to be
+checked in game.
+
+What the API documentation says exists in this client:
+
+- `C_Container.GetContainerItemLink(containerIndex, slotIndex)` returns the
+  link of the item in a bag slot. The wiki lists the game type `forever` for
+  it, so it is the primary lookup Baglock uses, with the legacy global
+  `GetContainerItemLink` as the fallback.
+- `C_Item.DeleteItem(itemGUID)` and `C_Item.ConfirmDeleteItem(itemGUID)` exist
+  in `forever`, and both carry restrictions. They are the game's own destroy
+  path. Baglock does not call or override them: the modal goes in front of the
+  gesture that starts that path, in the bag button, and not in front of the
+  protected call.
+- `C_Item.GetItemGUID` and `C_Item.GetItemIDByGUID` exist, so the identity of
+  a single item instance is reachable. Baglock does not use them yet: it locks
+  by item id, which already survives moving the item between bags and
+  logging in again.
+
+How the bag UI is driven:
+
+- Since 10.0 the bag buttons are driven by the `ContainerFrameItemButtonMixin`
+  mixin (`ContainerFrameItemButton_OnModifiedClick` no longer exists as a
+  global), and the mixin reads its slot with `self:GetBagID()` and
+  `self:GetID()`.
+- `StaticPopupDialogs` plus `StaticPopup_Show` is the sanctioned way to put a
+  modal in front of an action, and it is what Baglock uses.
+
+Open questions (verify in game):
+
+- Which of these resolves a bag button on this client: the `GetBagID`/`GetID`
+  methods, the `bagID`/`slotID` fields, or the `bagID`/`slotID` attributes.
+- Whether `Frame:GetScript` exists here, so the addon can capture the game's
+  own click handler instead of guessing it from the mixin.
+- Whether `ContainerFrameItemButtonMixin` is reachable as a global.
+- Which popup the game shows when an item is destroyed, in case the modal has
+  to move from the bag button to that popup.
+
 ## Sources
 
 - <https://warcraft.wiki.gg/wiki/Patch_1.60.1/API_changes/notes>
@@ -147,3 +197,7 @@ while in combat" as "unknown" and keeps the last known state.
 - <https://warcraft.wiki.gg/wiki/Public_client_builds>
 - <https://www.wowhead.com/forever/spell=5720/healthstone>
 - <https://www.wowhead.com/forever/spell=5699/create-healthstone>
+- <https://warcraft.wiki.gg/wiki/API:C_Container.GetContainerItemLink>
+- <https://warcraft.wiki.gg/wiki/API:C_Item.DeleteItem>
+- <https://warcraft.wiki.gg/wiki/API:C_Item.ConfirmDeleteItem>
+- <https://warcraft.wiki.gg/wiki/Blizzard_Menu_implementation_guide>

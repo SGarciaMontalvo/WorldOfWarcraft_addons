@@ -11,6 +11,11 @@ that reads auras, health or cooldowns needs the patterns in `api-notes.md`.
   is eaten by hits, so the addon watches the aura and shows the charges left.
   The core is reusable for any "buff you always forget" spell.
 
+- **Bag lock** (`addons/Baglock`). Locks the items in the bags by item id, so
+  the lock survives moving the item and logging in again. A locked item gets a
+  red frame, and a right click or a drag on it asks for confirmation in a
+  modal before it can be sold or thrown on the ground.
+
 ## Next for a priest
 
 1. **Shadow DoT uptime tracker.** Shows Mind Flay and Shadow Word: Pain uptime
