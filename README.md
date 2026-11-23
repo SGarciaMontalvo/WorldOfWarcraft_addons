@@ -24,7 +24,7 @@ odd/runbooks/            operational procedures (deploy, debugging)
 ## Requirements
 
 - `lua5.1` — the interpreter the WoW client embeds. `sudo apt-get install -y lua5.1`
-- `zip` for packaging.
+- `zip` for packaging. `python3` does the same job when `zip` is not installed.
 
 ## Test
 
