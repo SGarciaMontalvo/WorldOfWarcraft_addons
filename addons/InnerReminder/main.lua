@@ -352,7 +352,12 @@ end
 
 --- Lifecycle ----------------------------------------------------------------
 
-local function onEvent(event, ...)
+--- The client calls a frame script with the frame as the first argument and
+--- the name of the event as the second one.
+---
+--- @param frame table frame of the event frame
+--- @param event string name of the event
+local function onEvent(frame, event, ...)
   if event == "ADDON_LOADED" then
     local name = ...
     if name ~= ADDON_NAME then
