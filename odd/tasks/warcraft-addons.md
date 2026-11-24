@@ -165,3 +165,23 @@ the boundary is recorded here and the delivery shape is chosen here:
   and the client would not have loaded it. The packager now builds the
   archive from the parent folder, so the addon folder is the top level entry
   of the zip, and it falls back to `python3` when `zip` is missing.
+- **L18** — The native review of the committed range `699b116..9c990f7` (RDD is
+  on for this clone) closed as **approved**: the risk, resilience and
+  reliability lenses plus a refuter, with 12 non-blocking advisories and the
+  only BLOCKER refuted. The receipt is burned, so those advisories are later
+  work and do not reopen the review. Left open on purpose: the invocation
+  semantics of the cached game handler, the packager fallback without checking
+  `python3`, the modal not revalidating the lock state when it is accepted, the
+  single `pendingAction`, the silent failure paths and the different exclusions
+  of the two packager branches.
+- **L19** — Sergio: "has trabajado en classic_beta, pero yo la estoy
+  solicitando para wow forever". The addon was always a Forever addon, but the
+  install instruction named one distribution only. The wiki confirms that the
+  client `1.60.1` (interface `16001`) ships in two distributions: product `wowf`
+  (folder `_forever_`, game types `forever`/`camelot`) and product
+  `wow_classic_beta` (folder `_classic_beta_`, game type `camelot-beta`).
+  Interface `16001` and the mainline 12.x namespaced API belong to the Forever
+  family only, so the same zip works in both and the code needed no change.
+  Corrected: the install section of `README.md` and the note in
+  `docs/api-notes.md`. The TOC keeps no game-type directive on purpose, since
+  `AllowLoadGameType: forever` would have excluded the beta distribution.

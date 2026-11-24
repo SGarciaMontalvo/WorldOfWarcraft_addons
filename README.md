@@ -43,15 +43,26 @@ tools/package.sh addons/FelWatch
 # -> dist/FelWatch-0.1.0.zip
 ```
 
-Copy the zip to the gaming PC and unzip it into:
+Copy the zip to the gaming PC and unzip it into the `Interface\AddOns` folder of
+the client you actually launch:
 
 ```text
-World of Warcraft\_classic_beta_\Interface\AddOns\
+World of Warcraft\_forever_\Interface\AddOns\        # product wowf
+World of Warcraft\_classic_beta_\Interface\AddOns\   # product wow_classic_beta
 ```
 
-WoW: Forever ships as the `wow_classic_beta` product, so its client folder is
-`_classic_beta_`. The zip keeps the addon folder on top, so unzipping straight
-into `Interface\AddOns` lands it in the right place.
+Both folders are **WoW: Forever** (client `1.60.1`, interface `16001`): `wowf`
+is the main Forever channel and `wow_classic_beta` is its beta distribution.
+The same zip works for both, because the addon targets interface `16001`,
+which belongs to the Forever family only. Classic Era (`_classic_era_`,
+interface `11509`) and Classic (`_classic_`, `50504`) are different clients
+and skip the addon as out of date.
+
+To know which one you have, look at the folders in the Battle.net install path,
+or read the build in the bottom left of the login screen: `1.60.1` is Forever.
+
+The zip keeps the addon folder on top, so unzipping straight into
+`Interface\AddOns` lands it in the right place.
 
 In game, run `/reload` to pick up the change. A brand new folder needs the
 client restarted or a logout/login.
@@ -63,6 +74,12 @@ client restarted or a logout/login.
 | `FelWatch` | Movable frame with health/mana bars, level and experience, zone, session time and death counter, plus counts of tracked consumables (Healthstone by default). | v0.1.0, awaiting in-game check |
 | `InnerReminder` | Warns you when Inner Fire is not active on you, and shows the charges left on it. | v0.1.0, awaiting in-game check |
 | `Baglock` | Locks the objects in your bags so they are not sold or thrown away by mistake: the locked item gets a red frame, and a modal asks before selling it or dropping it. | v0.1.0, awaiting in-game check |
+
+## Guides
+
+| Guide | What it covers |
+| --- | --- |
+| [`docs/guia-pvp-sacerdote-sombras.md`](docs/guia-pvp-sacerdote-sombras.md) | PvP guide for a Shadow Priest on a Forever realm (in Spanish): talent build, rotation, control chains, defensives, burst, mana, matchups, battlegrounds, open world, gear, consumables, common mistakes and a four-week practice plan. |
 
 ## Rules of the road for this client
 

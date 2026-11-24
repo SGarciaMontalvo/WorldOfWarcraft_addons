@@ -11,7 +11,12 @@ what is *different* in Forever, plus the rules that constrain addon code.
 - It is **not** a Classic client: it runs the **mainline 12.x UI codebase**,
   so the modern namespaced API is available. Game types `forever` and
   `camelot` (`WOW_PROJECT_CAMELOT` = 18).
-- Product `wow_classic_beta`, so the client folder is `_classic_beta_`.
+- The client `1.60.1` ships in two distributions, both with interface `16001`:
+  the main channel (product `wowf`, folder `_forever_`, game types
+  `forever`/`camelot`) and the beta distribution (product `wow_classic_beta`,
+  folder `_classic_beta_`, game type `camelot-beta`). The same addon build
+  works in both. Classic Era (`_classic_era_`, interface `11509`) and Classic
+  (`_classic_`, `50504`) are different clients.
 - No specializations: `GetSpecialization*` does not exist. Classes are the
   classic ones with talents, not specs.
 
@@ -27,7 +32,10 @@ what is *different* in Forever, plus the rules that constrain addon code.
   as out of date.
 - `## AllowLoadGameType: forever` plus `## ExcludeLoadGameType: standard, classic`
   restricts an addon to Forever only. Not needed when the interface number is
-  already unique to Forever.
+  already unique to Forever, and `AllowLoadGameType: forever` would also
+  exclude the beta distribution (game type `camelot-beta`). The addons here
+  carry no game-type directive on purpose: interface `16001` already covers the
+  whole Forever family.
 - `_Forever.toc` and `_Camelot.toc` suffixes are accepted; the unsuffixed
   `.toc` is the fallback.
 - The `.toc` file name must match the addon folder name.
