@@ -165,7 +165,7 @@ def sub(value):
     return "../../" + value if value.startswith("assets/") else value
 
 
-def dungeon_page(d):
+def dungeon_page(d, portraits):
     parts = [f'<h1>{esc(d["name"])}</h1>',
              f'<p class="lede">{esc(d["intro"])}</p>',
              '<ul class="dmeta">',
@@ -186,12 +186,24 @@ def dungeon_page(d):
 
     parts.append('<h2 id="jefes">Los jefes</h2>')
     if d.get("bosses"):
-        parts.append('<div class="bosses">')
+        total = len(d["bosses"])
         for i, boss in enumerate(d["bosses"], 1):
-            parts.append(
-                f'  <div class="boss"><span class="boss-n">{i}</span>'
-                f'<div><h4>{esc(boss["name"])}</h4><p>{esc(boss["advice"])}</p></div></div>')
-        parts.append('</div>')
+            face = portraits.get(f'{d["key"]}|{boss["name"]}')
+            if face:
+                portrait = (f'<img class="boss-face" src="{sub(face["file"])}" '
+                            f'alt="Retrato de {esc(boss["name"])}" width="160" height="160">')
+            else:
+                initial = esc(boss["name"].lstrip("¿¡ ")[:1].upper())
+                portrait = f'<div class="boss-face emblem" aria-hidden="true">{initial}</div>'
+            parts.append(f"""  <section class="boss-sec" id="jefe-{i}">
+    {portrait}
+    <div class="boss-body">
+      <p class="boss-num">Jefe {i} de {total}</p>
+      <h3>{esc(boss["name"])}</h3>
+      <div class="boss-tip"><span class="tag">Consejo para el sacerdote</span>
+        <p>{esc(boss["advice"])}</p></div>
+    </div>
+  </section>""")
     else:
         parts.append(f'<div class="note note-warn"><p><span class="tag">Sin datos oficiales</span>'
                      f'{esc(d.get("bossNote", "Blizzard no ha publicado la lista de jefes."))}</p></div>')
@@ -272,6 +284,12 @@ def bg_page(b):
 def main():
     site = load_json("site.json")
     dungeons = load_json("dungeons.json")["dungeons"]
+    portraits_path = os.path.join(SOURCE, "boss_portraits.json")
+    try:
+        portraits = (json.loads(read_text(portraits_path)).get("portraits", {})
+                     if os.path.exists(portraits_path) else {})
+    except ValueError as error:
+        raise SystemExit(f"boss_portraits.json is not valid JSON: {error}") from error
     bgs = load_json("battlegrounds.json")["battlegrounds"]
     pages = site["pages"]
     moment = datetime.datetime.now().strftime("%d/%m/%Y")
@@ -301,7 +319,7 @@ def main():
 
     # Una página por mazmorra.
     for d in dungeons:
-        body = dungeon_page(d)
+        body = dungeon_page(d, portraits)
         crumbs = ('      <a href="../index.html">Portada</a> <span aria-hidden="true">›</span> '
                   '<a href="../pve-mazmorras.html">Mazmorras</a> '
                   f'<span aria-hidden="true">›</span> <span>{esc(d["name"])}</span>')

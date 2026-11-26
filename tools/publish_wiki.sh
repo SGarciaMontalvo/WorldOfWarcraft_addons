@@ -38,11 +38,17 @@ rm -f "$TARGET/GENERADO.md"
 cp -r "$ASSETS/icons" "$TARGET/assets/icons"
 cp -r "$ASSETS/maps" "$TARGET/assets/maps"
 cp -r "$ASSETS/dungeons" "$TARGET/assets/dungeons"
+cp -r "$ASSETS/bosses" "$TARGET/assets/bosses"
 
 # Dentro de Alexandria la wiki vive en /warcraft/ y sus subpáginas en
 # /warcraft/mazmorras/ y /warcraft/campos/, así que cada nivel baja una carpeta.
+# Primero se marca el nivel más profundo y solo después se recorta: si las dos
+# sustituciones van seguidas, la segunda vuelve a recortar lo que ya movió la
+# primera y las subpáginas acaban apuntando fuera de su carpeta.
 find "$TARGET" -name '*.html' | while read -r page; do
-  sed -i 's|\.\./\.\./assets/|../assets/|g; s|\.\./assets/|assets/|g' "$page"
+  sed -i -e 's|\.\./\.\./assets/|@@DEEP@@|g' \
+         -e 's|\.\./assets/|assets/|g' \
+         -e 's|@@DEEP@@|../assets/|g' "$page"
 done
 
 cat > "$TARGET/GENERADO.md" <<'TXT'
