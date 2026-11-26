@@ -264,28 +264,33 @@ def band_of(level):
 
 
 def dungeon_card(d):
+    """Tarjeta con la imagen a sangre, el título encima y los datos abajo."""
     image = d.get("image")
     if image:
-        thumb = f'<img class="dg-img" src="{image}" alt="" width="400" height="225" loading="lazy">'
+        media = f'<img class="dg-img" src="{image}" alt="" width="400" height="300" loading="lazy">'
+        style = ""
     else:
         initial = esc(d["name"][:1].upper())
-        thumb = f'<div class="dg-img emblem" aria-hidden="true">{initial}</div>'
+        media = f'<div class="dg-img emblem" aria-hidden="true">{initial}</div>'
+        style = ' style="--dg-hue:0"'
     bosses = len(d.get("bosses") or [])
-    flags = []
-    if d["key"] in NEW_DUNGEONS:
-        flags.append('<span class="dg-flag new">nueva</span>')
-    if d.get("faction"):
-        flags.append(f'<span class="dg-flag faction">{esc(d["faction"])}</span>')
-    count = f"{bosses} jefes" if bosses else "jefes sin publicar"
-    return f"""    <a class="dg-card" href="mazmorras/{d['key']}.html" data-band="{band_of(d['level'])}">
-      <div class="dg-thumb">{thumb}
-        <span class="dg-level">{esc(d['level'])}</span>
-        {''.join(flags)}
-      </div>
-      <div class="dg-body">
-        <h3>{esc(d['name'])}</h3>
-        <p class="dg-zone">{esc(d['zone'])}</p>
-        <p class="dg-meta"><span>{count}</span><span>5 jugadores</span></p>
+    count = f"{bosses} jefes" if bosses else "sin jefes"
+    flag = ('<span class="dg-flag new">nueva</span>'
+            if d["key"] in NEW_DUNGEONS else "")
+    faction = f'<span class="dg-faction">{esc(d["faction"])}</span>' if d.get("faction") else ""
+    return f"""    <a class="dg-card" href="mazmorras/{d['key']}.html" data-band="{band_of(d['level'])}"{style}>
+      <div class="dg-media">
+        {media}
+        <span class="dg-scrim" aria-hidden="true"></span>{flag}
+        <div class="dg-overlay">
+          <h3>{esc(d['name'])}</h3>
+          <p class="dg-cat">Mazmorra {faction}</p>
+        </div>
+        <div class="dg-foot">
+          <span class="dg-level">{esc(d['level'])}</span>
+          <span class="dg-count">{count}</span>
+          <span class="dg-zone">{esc(d['zone'])}</span>
+        </div>
       </div>
     </a>"""
 
@@ -395,16 +400,25 @@ def dungeon_page(d, portraits):
 # ------------------------------------------------------------ battlegrounds
 
 def bg_card(b):
-    thumb = (f'<img class="card-thumb" src="{b["map"]}" alt="" width="300" height="169">'
-             if b.get("map") else '<div class="card-thumb empty" aria-hidden="true"></div>')
-    return f"""  <a class="dcard" href="campos/{b['key']}.html">
-    {thumb}
-    <div class="dcard-body">
-      <h3>{esc(b['name'])}</h3>
-      <p class="meta">{esc(b['size'])}</p>
-      <p class="count">{esc(b['objective'])}</p>
-    </div>
-  </a>"""
+    """Misma tarjeta que las mazmorras, para que las dos secciones casen."""
+    if b.get("map"):
+        media = f'<img class="dg-img" src="{b["map"]}" alt="" width="400" height="300" loading="lazy">'
+    else:
+        media = f'<div class="dg-img emblem" aria-hidden="true">{esc(b["name"][:1].upper())}</div>'
+    return f"""    <a class="dg-card" href="campos/{b['key']}.html">
+      <div class="dg-media">
+        {media}
+        <span class="dg-scrim" aria-hidden="true"></span>
+        <div class="dg-overlay">
+          <h3>{esc(b['name'])}</h3>
+          <p class="dg-cat">Campo de batalla</p>
+        </div>
+        <div class="dg-foot">
+          <span class="dg-level">{esc(b['size'])}</span>
+          <span class="dg-zone">{esc(b['objective'])}</span>
+        </div>
+      </div>
+    </a>"""
 
 
 def bg_page(b):
