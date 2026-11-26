@@ -157,12 +157,22 @@ ALIASES = {
 SKIP_TAGS = {"a", "code", "pre", "h1", "h2", "script", "style"}
 
 
+def load_optional_json(path):
+    """JSON de un fichero que puede no existir todavía (por ejemplo, los retratos)."""
+    if not os.path.exists(path):
+        return {}
+    try:
+        return json.loads(read_text(path))
+    except ValueError as error:
+        raise SystemExit(f"{os.path.basename(path)} is not valid JSON: {error}") from error
+
+
 def spell_registry():
     """Nombre oficial -> icono y URL de Wowhead, desde el manifest y los extras."""
     entries = {}
     manifest = os.path.join(ROOT, "docs", "assets", "manifest.json")
     if os.path.exists(manifest):
-        for item in json.loads(read_text(manifest)).get("spells", {}).values():
+        for item in load_optional_json(manifest).get("spells", {}).values():
             if not item.get("es") or not item.get("file"):
                 continue
             source = item.get("source", "classic")
@@ -174,7 +184,7 @@ def spell_registry():
             entries[item["es"]] = {"file": item["file"], "url": url}
     extra = os.path.join(SOURCE, "spells_extra.json")
     if os.path.exists(extra):
-        for item in json.loads(read_text(extra)).get("spells", {}).values():
+        for item in load_optional_json(extra).get("spells", {}).values():
             if item.get("es") and item.get("file"):
                 entries.setdefault(item["es"], {
                     "file": item["file"],
