@@ -185,3 +185,13 @@ the boundary is recorded here and the delivery shape is chosen here:
   Corrected: the install section of `README.md` and the note in
   `docs/api-notes.md`. The TOC keeps no game-type directive on purpose, since
   `AllowLoadGameType: forever` would have excluded the beta distribution.
+- **L20** — Session closed on 2026-11-24. Boundary of the published slice:
+  `feature/felwatch-foundation` holds **18 commits** since `main` (7,667
+  authored lines, lock files excluded) — three addons, their specs, the API
+  notes, the guide and its builder. Delivery shape, unchanged since L6: no
+  remote and no pull request, the artefact is the packaged zip in `dist/`
+  (`Baglock-0.1.0.zip`, `FelWatch-0.1.0.zip`, `InnerReminder-0.1.0.zip`), and
+  the branch stays unmerged until Sergio confirms the behaviour in the game.
+  Verified at close: 89 specs pass, the four changed Lua files load under
+  `lua5.1`, the working tree is clean and the generated guide rebuilds to a
+  single file with no reference to `assets/`.
