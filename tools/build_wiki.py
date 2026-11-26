@@ -142,6 +142,97 @@ def shell(title, description, spec_line, key, nav_current, crumbs, body, root, p
     )
 
 
+
+# Nombres que usé en la guía antes de comprobar el nombre oficial de Blizzard.
+ALIASES = {
+    "Resguardo de miedo": "Custodia de miedo",
+    "Dispensar magia": "Disipar magia",
+    "Dispensar enfermedad": "Curar enfermedad",
+    "Rezo de sanación": "Rezo de curación",
+    "Vinculación sagrada": "Sanación conjunta",
+    "Escudo divino": "Égida divina",
+    "Punición": "Acometida",
+}
+
+SKIP_TAGS = {"a", "code", "pre", "h1", "h2", "script", "style"}
+
+
+def spell_registry():
+    """Nombre oficial -> icono y URL de Wowhead, desde el manifest y los extras."""
+    entries = {}
+    manifest = os.path.join(ROOT, "docs", "assets", "manifest.json")
+    if os.path.exists(manifest):
+        for item in json.loads(read_text(manifest)).get("spells", {}).values():
+            if not item.get("es") or not item.get("file"):
+                continue
+            source = item.get("source", "classic")
+            url = None
+            if source == "classic":
+                url = f'https://www.wowhead.com/classic/spell={item["id"]}'
+            elif source == "retail":
+                url = f'https://www.wowhead.com/spell={item["id"]}'
+            entries[item["es"]] = {"file": item["file"], "url": url}
+    extra = os.path.join(SOURCE, "spells_extra.json")
+    if os.path.exists(extra):
+        for item in json.loads(read_text(extra)).get("spells", {}).values():
+            if item.get("es") and item.get("file"):
+                entries.setdefault(item["es"], {
+                    "file": item["file"],
+                    "url": f'https://www.wowhead.com/classic/spell={item["id"]}',
+                })
+    return entries
+
+
+def linkify(markup, registry, prefix):
+    """Icono + enlace de Wowhead cada vez que aparece un hechizo del catálogo.
+
+    Solo toca nodos de texto: nunca atributos ni el interior de un enlace, un
+    bloque de código o un título de sección."""
+    if not registry:
+        return markup
+    names = sorted(registry, key=len, reverse=True)
+    pattern = re.compile("|".join(re.escape(n) for n in names), re.IGNORECASE)
+    by_lower = {n.lower(): n for n in names}
+
+    out = []
+    skipping = 0
+    for chunk in re.split(r"(<[^>]+>)", markup):
+        if not chunk:
+            continue
+        if chunk.startswith("<"):
+            tag = re.match(r"</?\s*([a-zA-Z0-9]+)", chunk)
+            name = tag.group(1).lower() if tag else ""
+            if name in SKIP_TAGS:
+                if chunk.startswith("</"):
+                    skipping = max(0, skipping - 1)
+                elif not chunk.endswith("/>"):
+                    skipping += 1
+            out.append(chunk)
+            continue
+        if skipping:
+            out.append(chunk)
+            continue
+
+        def swap(match):
+            canonical = by_lower[match.group(0).lower()]
+            info = registry[canonical]
+            icon = f'<img class="spell-ico" src="{prefix}{info["file"]}" alt="" width="18" height="18" loading="lazy">'
+            if info.get("url"):
+                return (f'<a class="spell-ref" href="{info["url"]}" target="_blank" '
+                        f'rel="noopener" title="{esc(canonical)} en Wowhead">{icon}'
+                        f'<span>{canonical}</span></a>')
+            return f'<span class="spell-ref plain">{icon}<span>{canonical}</span></span>'
+
+        out.append(pattern.sub(swap, chunk))
+    return "".join(out)
+
+
+def apply_aliases(markup):
+    for old, new in ALIASES.items():
+        markup = markup.replace(old, new)
+    return markup
+
+
 # ----------------------------------------------------------------- dungeons
 
 def dungeon_card(d):
@@ -291,6 +382,7 @@ def main():
     except ValueError as error:
         raise SystemExit(f"boss_portraits.json is not valid JSON: {error}") from error
     bgs = load_json("battlegrounds.json")["battlegrounds"]
+    registry = spell_registry()
     pages = site["pages"]
     moment = datetime.datetime.now().strftime("%d/%m/%Y")
     stamp = f"Guía del Sacerdote · Wiki v2 · {moment} · {len(pages)} secciones + {len(dungeons)} mazmorras + {len(bgs)} campos"
@@ -309,6 +401,7 @@ def main():
         body = body.replace("<!--BG_CARDS-->", "\n".join(bg_card(b) for b in bgs))
         # Las páginas de docs/wiki/ llegan a los assets con un nivel arriba.
         body = body.replace('src="assets/', 'src="../assets/')
+        body = linkify(apply_aliases(body), registry, "../")
         crumbs = ('      <span>Portada</span>' if page["key"] == "portada"
                   else '      <a href="index.html">Portada</a> <span aria-hidden="true">›</span> '
                        f'<span>{esc(page["title"])}</span>')
@@ -319,7 +412,7 @@ def main():
 
     # Una página por mazmorra.
     for d in dungeons:
-        body = dungeon_page(d, portraits)
+        body = linkify(apply_aliases(dungeon_page(d, portraits)), registry, "../../")
         crumbs = ('      <a href="../index.html">Portada</a> <span aria-hidden="true">›</span> '
                   '<a href="../pve-mazmorras.html">Mazmorras</a> '
                   f'<span aria-hidden="true">›</span> <span>{esc(d["name"])}</span>')
@@ -329,7 +422,7 @@ def main():
 
     # Una página por campo de batalla.
     for b in bgs:
-        body = bg_page(b)
+        body = linkify(apply_aliases(bg_page(b)), registry, "../../")
         crumbs = ('      <a href="../index.html">Portada</a> <span aria-hidden="true">›</span> '
                   '<a href="../pvp-campos.html">JcJ: campos</a> '
                   f'<span aria-hidden="true">›</span> <span>{esc(b["name"])}</span>')

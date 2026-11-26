@@ -238,3 +238,10 @@ figure.hero figcaption{font-family:var(--ui);font-size:.68rem;letter-spacing:.05
 .boss-tip{background:rgba(20,16,9,.6);border:1px solid var(--edge-soft);border-left:3px solid var(--gold-dim);border-radius:0 var(--r) var(--r) 0;padding:.6rem .85rem}
 .boss-tip .tag{display:inline-block;font-family:var(--ui);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold-dim);margin-bottom:.25rem}
 .boss-tip p{margin:0;font-size:.93rem;color:var(--parch)}
+
+/* --- hechizo mencionado: icono + enlace a Wowhead --- */
+.spell-ref{display:inline-flex;align-items:center;gap:.28em;text-decoration:none;color:var(--gold-soft);border-bottom:1px dotted rgba(216,178,92,.45);padding-bottom:1px;white-space:nowrap}
+.spell-ref:hover{color:#fff3d2;border-bottom-color:var(--gold-soft)}
+.spell-ref.plain{color:var(--parch);border-bottom-style:dashed;border-bottom-color:var(--edge-soft)}
+.spell-ico{width:18px;height:18px;border-radius:2px;border:1px solid var(--edge);object-fit:cover;background:#0d0a06;vertical-align:-3px}
+@media print{.spell-ref{border-bottom:0}}
