@@ -184,3 +184,44 @@ ul.check li::before{content:"☐";position:absolute;left:.1rem;color:var(--gold-
   th,td{border-color:#ccc}
   a{color:#111}
 }
+
+/* --- fichas de mazmorra y campo (índices y páginas hijas) --- */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.9rem;margin:1.1rem 0;align-items:start}
+.dcard{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--edge-soft);border-radius:var(--r);overflow:hidden;transition:border-color .12s ease,transform .12s ease}
+.dcard:hover{border-color:var(--gold);transform:translateY(-2px)}
+.dcard:hover h3{color:#fff3d2}
+.dcard h3{margin:0;font-size:.98rem;color:var(--gold-soft);font-variant:small-caps;letter-spacing:.02em}
+.card-thumb{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--edge-soft);background:#0c0906}
+.card-thumb.empty{background:radial-gradient(circle at 50% 40%,#241b0e,#0c0906 70%);position:relative}
+.card-thumb.empty::after{content:"◆";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--edge);font-size:1.4rem}
+.dcard-body{padding:.7rem .8rem .85rem}
+.dcard .meta{margin:.15rem 0 .1rem;font-family:var(--ui);font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-dim)}
+.dcard .count{margin:0;font-size:.82rem;color:var(--parch-faint)}
+
+ul.dmeta{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin:.6rem 0 1rem;padding:0;font-family:var(--ui);font-size:.76rem;letter-spacing:.03em}
+ul.dmeta li{background:rgba(34,26,14,.7);border:1px solid var(--edge-soft);border-radius:2px;padding:.22rem .55rem;color:var(--parch-dim);margin:0}
+ul.dmeta strong{color:var(--gold-dim);text-transform:uppercase;font-size:.92em;letter-spacing:.08em;margin-right:.3rem}
+
+figure.hero{margin:1rem 0 1.2rem;border:1px solid var(--edge);border-radius:var(--r);overflow:hidden;background:#0c0906;box-shadow:0 8px 26px rgba(0,0,0,.5)}
+figure.hero img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover}
+figure.hero figcaption{font-family:var(--ui);font-size:.68rem;letter-spacing:.05em;color:var(--parch-faint);padding:.45rem .7rem;border-top:1px solid var(--edge-soft)}
+
+.bosses{display:flex;flex-direction:column;gap:.55rem;margin:1rem 0}
+.boss{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.75rem;align-items:start;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--edge-soft);border-left:3px solid var(--gold-dim);border-radius:var(--r);padding:.7rem .85rem}
+.boss-n{display:flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;font-family:var(--ui);font-size:.72rem;font-weight:700;color:var(--gold-soft);background:radial-gradient(circle at 35% 25%,#3c2f16,#100c06 70%);border:1px solid var(--edge)}
+.boss h4{margin:0 0 .15rem;color:var(--gold-soft);font-size:.95rem}
+.boss p{margin:0;font-size:.89rem;color:var(--parch-dim)}
+
+/* --- iconos y chips de clase --- */
+.class-ico{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.65);box-shadow:0 0 0 1px var(--gold-dim);object-fit:cover;vertical-align:middle;margin-right:.5rem}
+.class-line{display:flex;align-items:center;gap:.6rem;margin:.4rem 0 .6rem}
+.class-chip{font-family:var(--ui);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:.12rem .55rem;border-radius:2px;color:#0d0a06}
+.cc-warrior{background:#c69b6d}.cc-rogue{background:#fff468}.cc-mage{background:#69ccf0}
+.cc-warlock{background:#9482c9}.cc-paladin{background:#f48cba}.cc-druid{background:#ff7c0a}
+.cc-priest{background:#f2ead6}.cc-shaman{background:#3b8fd4}.cc-hunter{background:#aad372}
+.card{border-left-width:3px}
+.card.ccb-warrior{border-left-color:#c69b6d}.card.ccb-rogue{border-left-color:#fff468}
+.card.ccb-mage{border-left-color:#69ccf0}.card.ccb-warlock{border-left-color:#9482c9}
+.card.ccb-paladin{border-left-color:#f48cba}.card.ccb-druid{border-left-color:#ff7c0a}
+.card.ccb-priest{border-left-color:#f2ead6}.card.ccb-shaman{border-left-color:#3b8fd4}
+.card.ccb-hunter{border-left-color:#aad372}

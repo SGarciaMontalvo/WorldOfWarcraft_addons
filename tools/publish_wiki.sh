@@ -33,14 +33,16 @@ fi
 echo "publicando $WIKI -> $TARGET"
 rm -rf "$TARGET"
 mkdir -p "$TARGET/assets"
-cp "$WIKI"/*.html "$WIKI"/wiki.css "$TARGET"/
+cp -r "$WIKI"/. "$TARGET"/
+rm -f "$TARGET/GENERADO.md"
 cp -r "$ASSETS/icons" "$TARGET/assets/icons"
 cp -r "$ASSETS/maps" "$TARGET/assets/maps"
+cp -r "$ASSETS/dungeons" "$TARGET/assets/dungeons"
 
-# Dentro de Alexandria la wiki vive en /warcraft/, así que sus imágenes suben un
-# nivel menos que en el repo (donde están en ../assets respecto a docs/wiki).
-for page in "$TARGET"/*.html; do
-  sed -i 's|\.\./assets/|assets/|g' "$page"
+# Dentro de Alexandria la wiki vive en /warcraft/ y sus subpáginas en
+# /warcraft/mazmorras/ y /warcraft/campos/, así que cada nivel baja una carpeta.
+find "$TARGET" -name '*.html' | while read -r page; do
+  sed -i 's|\.\./\.\./assets/|../assets/|g; s|\.\./assets/|assets/|g' "$page"
 done
 
 cat > "$TARGET/GENERADO.md" <<'TXT'

@@ -1,0 +1,103 @@
+{
+  "source": "Reglas y tamaños: Blizzard (análisis JcJ y anuncio del 20-oct-2026) y guías de Forever. Mapas: los oficiales del cliente, con los rótulos originales en inglés.",
+  "battlegrounds": [
+    {
+      "key": "garganta-grito-guerra",
+      "name": "Garganta Grito de Guerra",
+      "size": "10 contra 10",
+      "objective": "Tres capturas de bandera",
+      "levels": "10–60",
+      "map": "assets/maps/warsong-gulch.jpg",
+      "intro": "Un barranco con dos bases y un campo abierto en medio. Gana el primero que lleve tres veces la bandera enemiga a su base.",
+      "layout": [
+        "Bastión Ala de Plata (Alianza) al norte y Aserradero Grito de Guerra (Horda) al sur.",
+        "El túnel central y las rampas laterales son los dos caminos: quien controle el túnel controla el ritmo.",
+        "El campo abierto del medio es donde se ven las banderas y donde se montan las emboscadas."
+      ],
+      "specs": [
+        { "spec": "disc", "title": "Disciplina", "text": "Eres el sanador del portador. Escuda al que lleva la bandera antes de que salga y Penitencia en cuanto reciba. Colócate en la rampa, nunca en el campo abierto: el miedo cubre la subida." },
+        { "spec": "holy", "title": "Sagrado", "text": "Curas más que nadie, pero te matan antes. Quédate detrás del portador y usa Rezo de alivio en él: si le focusan, el rezo hace el trabajo mientras tú lanzas otra cosa." },
+        { "spec": "shadow", "title": "Sombras", "text": "Tu trabajo es que el portador enemigo no llegue. Daño en el tiempo al portador, Silencio al sanador que le sigue y miedo en el túnel cuando vienen varios." }
+      ],
+      "tips": [
+        "El flag carrier enemigo va con sanador: silencia al sanador, no al portador.",
+        "No persigas solo por el campo abierto: en Garganta, el que persigue muere.",
+        "Si tu equipo pierde el túnel, defiende en la rampa con el miedo y espera refuerzos."
+      ]
+    },
+    {
+      "key": "cuenca-arathi",
+      "name": "Cuenca de Arathi",
+      "size": "15 contra 15",
+      "objective": "Cinco bases: Granja, Herrería, Establo, Mina y Molino",
+      "levels": "20–60",
+      "map": "assets/maps/arathi-basin.jpg",
+      "intro": "Cinco puntos que dan recursos con el tiempo. Gana el primero que llega a la puntuación objetivo, así que se trata de tener más bases durante más tiempo.",
+      "layout": [
+        "La Herrería está en el centro y concentra las peleas: quien la tiene, gana el mapa.",
+        "Granja y Establo son las bases de cada facción; Molino y Mina son los extremos.",
+        "Los caminos entre bases son estrechos: es donde se montan las emboscadas de 2 contra 1."
+      ],
+      "specs": [
+        { "spec": "disc", "title": "Disciplina", "text": "En defesa de base eres el mejor: escudos en el que aguanta el punto y Penitencia al que llega. Un Disciplina en la Herrería obliga al enemigo a traer tres." },
+        { "spec": "holy", "title": "Sagrado", "text": "En grupos grandes, tu Rezo de alivio y el Rezo de sanación al grupo del objetivo sostienen la línea. Nunca te quedes en el punto solo: te matan y pierdes la base." },
+        { "spec": "shadow", "title": "Sombras", "text": "Presión constante en las peleas de punto: daño en el tiempo a todo el que entra y Silencio al sanador enemigo. El miedo en el banderín despeja la base." }
+      ],
+      "tips": [
+        "La Herrería se gana con control, no con daño: miedo y silencio valen más que un crítico.",
+        "Nunca dejes una base sin defensor: una base vacía se pierde gratis.",
+        "Cuando el equipo va ganando, no persigas kills: mantén las bases."
+      ]
+    },
+    {
+      "key": "valle-alterac",
+      "name": "Valle de Alterac",
+      "size": "40 contra 40",
+      "objective": "Empujar hasta el general enemigo",
+      "levels": "51–60",
+      "map": "assets/maps/alterac-valley.jpg",
+      "intro": "El campo grande: dos bases, torres, minas y un general al fondo de cada lado. Es una guerra de desgaste con objetivos.",
+      "layout": [
+        "Cada facción tiene su base, con el general dentro.",
+        "Las torres y bunkers se destruyen para quitar refuerzos al enemigo.",
+        "Las minas dan refuerzos y las guaridas de lobos o yetis dan ventaja si se controlan.",
+        "El paso central es donde chocan las dos líneas."
+      ],
+      "specs": [
+        { "spec": "disc", "title": "Disciplina", "text": "En la línea del frente, curando al que aguanta el paso. Escudo y Penitencia sostienen a un tanque de guerra que, sin ti, se retira." },
+        { "spec": "holy", "title": "Sagrado", "text": "Aquí el Rezo de sanación al grupo del objetivo es oro: la línea recibe daño en área constante. Renovar a todos y curar solo lo que baja de verdad." },
+        { "spec": "shadow", "title": "Sombras", "text": "Presión en la línea enemiga y Silencio a sus sanadores. En 40 contra 40, el daño en el tiempo a cinco objetivos a la vez vale más que matar a uno." }
+      ],
+      "tips": [
+        "Mazmorra de desgaste: lleva pociones de maná o te retiras en cinco minutos.",
+        "No gastes curación en quien está en medio de la línea enemiga: se va a morir igual.",
+        "Defender una torre es más rentable que perseguir kills."
+      ]
+    },
+    {
+      "key": "islas-darkspear",
+      "name": "Islas Darkspear",
+      "size": "15 contra 15",
+      "objective": "Cuatro bases más bandera central; primer equipo a 2.000 puntos",
+      "levels": "30–60",
+      "map": null,
+      "intro": "El campo nuevo de Forever: dos islas unidas por puentes, cuatro bases y una bandera en el centro. El agua mata, así que los puentes son el campo de batalla real.",
+      "layout": [
+        "Isla norte (base de la Alianza) e isla sur (base de la Horda), unidas por dos puentes.",
+        "Cuatro bases repartidas por las dos islas; la bandera está en el centro.",
+        "El agua tiene tiburones: cruzar por el agua es morir, y los puentes son el único paso."
+      ],
+      "specs": [
+        { "spec": "disc", "title": "Disciplina", "text": "El puente es tu sitio: escudos al que aguanta el paso y Penitencia al que se queda corto. Un Disciplina en el puente convierte un 3 contra 3 en una victoria." },
+        { "spec": "holy", "title": "Sagrado", "text": "Cura al grupo que sostiene el puente, desde detrás. Si te focusan, el miedo y el agua son tu escape: nadie te sigue al agua." },
+        { "spec": "shadow", "title": "Sombras", "text": "El miedo en el puente vale un punto entero: tira a tres al agua o fuera de la pasarela. Silencio al sanador que cura al portador de la bandera." }
+      ],
+      "tips": [
+        "El miedo en el puente es la jugada más rentable del campo.",
+        "Deja uno o dos defensores por base: una base vacía se pierde gratis.",
+        "Cuando vayas ganando, lleva la bandera a tu base más segura, no a la más cercana.",
+        "Se entra por el maestro de batalla de la capital o por tu base en los Baldíos (Costa Mercante / Atalaya Norte)."
+      ]
+    }
+  ]
+}

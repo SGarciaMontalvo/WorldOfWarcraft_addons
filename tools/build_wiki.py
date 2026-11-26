@@ -1,34 +1,35 @@
 #!/usr/bin/env python3
 """Build the Priest wiki for WoW: Forever.
 
-The wiki is a set of pages with one shared skin and one shared asset folder:
+Structure:
 
-    tools/wiki/*.html      body fragments, one per page (the only thing to edit)
-    tools/wiki/site.json   page order, titles and navigation labels
-    docs/wiki/assets/      shared CSS, spell icons and battleground maps
-    docs/wiki/*.html       generated pages
+    tools/wiki/*.html          hand-written body fragments (portada, configuraciones,
+                              duelos, fuentes) — the only pages edited by hand
+    tools/wiki/dungeons.json   28 dungeons: level, zone, art, bosses, advice
+    tools/wiki/battlegrounds.json  4 battlegrounds with map and plan per spec
+    tools/wiki/site.json       page order, titles, navigation labels
+    tools/wiki/wiki.css        shared skin
+
+    docs/wiki/*.html           generated pages
+    docs/wiki/mazmorras/<key>.html    one page per dungeon
+    docs/wiki/campos/<key>.html       one page per battleground
 
 Run from the repository root:
 
     python3 tools/build_wiki.py
-
-Every page gets the same header, navigation, breadcrumb and footer, so a change
-to the shell happens once. Fragments are plain HTML; the builder only wraps them.
 """
 
 import datetime
 import html
 import json
 import os
+import re
 import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE = os.path.join(ROOT, "tools", "wiki")
-SITE_FILE = os.path.join(SOURCE, "site.json")
-ASSETS_IN = os.path.join(ROOT, "docs", "assets")
 OUT = os.path.join(ROOT, "docs", "wiki")
-ASSETS_OUT = os.path.join(OUT, "assets")
 
 SHELL = """<!DOCTYPE html>
 <html lang="es">
@@ -37,14 +38,14 @@ SHELL = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · Guía del Sacerdote · WoW: Forever</title>
 <meta name="description" content="{description}">
-<link rel="stylesheet" href="wiki.css">
+<link rel="stylesheet" href="{root}wiki.css">
 </head>
 <body class="page-{key}">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <header class="topbar">
   <div class="brand">
-    <img class="brand-icon" src="../assets/icons/shadowform.jpg" alt="" width="34" height="34">
+    <img class="brand-icon" src="{root}../assets/icons/shadowform.jpg" alt="" width="34" height="34">
     <div>
       <p class="brand-title">Guía del Sacerdote</p>
       <p class="brand-sub">WoW: Forever · {spec_line}</p>
@@ -73,11 +74,13 @@ SHELL = """<!DOCTYPE html>
   <p class="foot-stamp">{stamp}</p>
   <p>Nombres de hechizos y zonas en la <strong>localización oficial de Blizzard en castellano</strong>;
   iconos y mapas son del cliente (<span class="copy">© Blizzard Entertainment</span>).</p>
-  <p><a href="fuentes.html">Fuentes y créditos</a> · <a href="index.html">Volver a la portada</a></p>
+  <p><a href="{root}fuentes.html">Fuentes y créditos</a> · <a href="{root}index.html">Volver a la portada</a></p>
 </footer>
 </body>
 </html>
 """
+
+SPEC_LABEL = {"disc": "Disciplina", "holy": "Sagrado", "shadow": "Sombras"}
 
 
 def read_text(path):
@@ -90,93 +93,236 @@ def read_text(path):
 
 def write_text(path, text):
     try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as handle:
             handle.write(text)
     except OSError as error:
         raise SystemExit(f"cannot write {path}: {error}") from error
 
 
-def copy_tree(source, target):
+def load_json(name):
+    path = os.path.join(SOURCE, name)
     try:
-        if os.path.isdir(target):
-            shutil.rmtree(target)
-        shutil.copytree(source, target)
-    except OSError as error:
-        raise SystemExit(f"cannot copy {source} to {target}: {error}") from error
+        return json.loads(read_text(path))
+    except ValueError as error:
+        raise SystemExit(f"{name} is not valid JSON: {error}") from error
 
 
-def count_files(path):
-    try:
-        return len(os.listdir(path))
-    except OSError:
-        return 0
+def esc(value):
+    return html.escape(str(value), quote=True)
 
 
 def build_toc(body):
-    """Contents list from the h2 ids the fragment declares."""
     items = []
     for line in body.splitlines():
-        if line.startswith("<h2 id="):
-            marker = line.split("<h2 id=\"", 1)[1]
-            anchor = marker.split('"', 1)[0]
-            label = marker.split(">", 1)[1].split("</h2>", 1)[0]
-            label = label.replace("<span", " ").split("<")[0].strip()
+        if line.strip().startswith("<h2 id="):
+            anchor = line.split('<h2 id="', 1)[1].split('"', 1)[0]
+            label = line.split(">", 1)[1].split("</h2>", 1)[0]
+            label = re.sub(r"<[^>]+>", "", label).strip()
             items.append((anchor, label))
     if not items:
         return '    <p class="side-empty">Página breve.</p>'
-    return "\n".join(f'    <a href="#{a}">{html.escape(t)}</a>' for a, t in items)
+    return "\n".join(f'    <a href="#{a}">{esc(t)}</a>' for a, t in items)
 
+
+def nav_html(pages, current, root=""):
+    return "\n".join(
+        f'    <a href="{root}{page["file"]}"'
+        + (' class="current" aria-current="page"' if page["key"] == current else "")
+        + f'>{page["label"]}</a>'
+        for page in pages
+    )
+
+
+def shell(title, description, spec_line, key, nav_current, crumbs, body, root, pages, stamp):
+    return SHELL.format(
+        title=esc(title), description=esc(description), spec_line=esc(spec_line),
+        key=key, nav=nav_html(pages, nav_current, root), toc=build_toc(body),
+        crumbs=crumbs, body=body, root=root, stamp=stamp,
+    )
+
+
+# ----------------------------------------------------------------- dungeons
+
+def dungeon_card(d):
+    thumb = (f'<img class="card-thumb" src="{d["image"]}" alt="" width="300" height="169">'
+             if d.get("image") else '<div class="card-thumb empty" aria-hidden="true"></div>')
+    bosses = len(d.get("bosses") or [])
+    meta = f'{d["level"]} · {esc(d["zone"])}'
+    count = f'{bosses} jefes' if bosses else "jefes sin publicar"
+    return f"""  <a class="dcard" href="mazmorras/{d['key']}.html">
+    {thumb}
+    <div class="dcard-body">
+      <h3>{esc(d['name'])}</h3>
+      <p class="meta">{meta}</p>
+      <p class="count">{count}</p>
+    </div>
+  </a>"""
+
+
+def sub(value):
+    """Ruta de imagen relativa a una página que vive un nivel por debajo de docs/wiki."""
+    return "../../" + value if value.startswith("assets/") else value
+
+
+def dungeon_page(d):
+    parts = [f'<h1>{esc(d["name"])}</h1>',
+             f'<p class="lede">{esc(d["intro"])}</p>',
+             '<ul class="dmeta">',
+             f'  <li><strong>Nivel</strong> {esc(d["level"])}</li>',
+             f'  <li><strong>Zona</strong> {esc(d["zone"])}</li>']
+    if d.get("faction"):
+        parts.append(f'  <li><strong>Faccción</strong> {esc(d["faction"])}</li>')
+    parts.append('</ul>')
+
+    if d.get("image"):
+        caption = ("Arte oficial de Blizzard." if d["image"].startswith("assets/dungeons/")
+                   else "Mapa del cliente (rótulos originales en inglés).")
+        parts.append(f'<figure class="hero"><img src="{sub(d["image"])}" alt="{esc(d["name"])}" '
+                     f'width="1009" height="673"><figcaption>{caption}</figcaption></figure>')
+
+    if d.get("access"):
+        parts.append(f'<div class="note note-warn"><p><span class="tag">Acceso</span>{esc(d["access"])}</p></div>')
+
+    parts.append('<h2 id="jefes">Los jefes</h2>')
+    if d.get("bosses"):
+        parts.append('<div class="bosses">')
+        for i, boss in enumerate(d["bosses"], 1):
+            parts.append(
+                f'  <div class="boss"><span class="boss-n">{i}</span>'
+                f'<div><h4>{esc(boss["name"])}</h4><p>{esc(boss["advice"])}</p></div></div>')
+        parts.append('</div>')
+    else:
+        parts.append(f'<div class="note note-warn"><p><span class="tag">Sin datos oficiales</span>'
+                     f'{esc(d.get("bossNote", "Blizzard no ha publicado la lista de jefes."))}</p></div>')
+
+    parts.append('<h2 id="sacerdote">Cómo afrontarla con el sacerdote</h2>')
+    parts.append('<ul class="check">')
+    for tip in d.get("tips", []):
+        parts.append(f'  <li>{esc(tip)}</li>')
+    parts.append('</ul>')
+
+    parts.append("""
+<div class="panel">
+  <p class="panel-title">Los cuatro deberes de siempre</p>
+  <ol class="steps">
+    <li><strong>Dispensa antes de curar.</strong> Magia, enfermedad o maldición: quitar es maná que no gastas.</li>
+    <li><strong>Renovar a todos</strong> al entrar en el pull; en Forever se acumula y puede hacer crítico.</li>
+    <li><strong>Rezo de alivio</strong> en cuanto salga de reutilización, sobre el que va a recibir.</li>
+    <li><strong>Fade</strong> al empezar los pulls grandes: en Forever quita el doble de amenaza.</li>
+  </ol>
+  <p class="footnote">Las diferencias entre Disciplina, Sagrado y Sombras están en
+  <a href="../configuraciones.html">Configuraciones</a>: qué talentos llevas y cómo cambia tu rotación.</p>
+</div>""")
+    return "\n".join(parts)
+
+
+# ------------------------------------------------------------ battlegrounds
+
+def bg_card(b):
+    thumb = (f'<img class="card-thumb" src="{b["map"]}" alt="" width="300" height="169">'
+             if b.get("map") else '<div class="card-thumb empty" aria-hidden="true"></div>')
+    return f"""  <a class="dcard" href="campos/{b['key']}.html">
+    {thumb}
+    <div class="dcard-body">
+      <h3>{esc(b['name'])}</h3>
+      <p class="meta">{esc(b['size'])}</p>
+      <p class="count">{esc(b['objective'])}</p>
+    </div>
+  </a>"""
+
+
+def bg_page(b):
+    parts = [f'<h1>{esc(b["name"])}</h1>',
+             f'<p class="lede">{esc(b["intro"])}</p>',
+             '<ul class="dmeta">',
+             f'  <li><strong>Tamaño</strong> {esc(b["size"])}</li>',
+             f'  <li><strong>Objetivo</strong> {esc(b["objective"])}</li>',
+             f'  <li><strong>Niveles</strong> {esc(b["levels"])}</li>',
+             '</ul>']
+    if b.get("map"):
+        parts.append(f'<figure class="hero"><img src="{sub(b["map"])}" alt="Mapa de {esc(b["name"])}" '
+                     'width="481" height="321"><figcaption>Mapa del cliente (rótulos originales en inglés).'
+                     '</figcaption></figure>')
+    parts.append('<h2 id="mapa">Cómo es el mapa</h2>')
+    parts.append('<ul>')
+    for line in b.get("layout", []):
+        parts.append(f'  <li>{esc(line)}</li>')
+    parts.append('</ul>')
+
+    parts.append('<h2 id="por-rama">Tu papel con cada configuración</h2>')
+    parts.append('<div class="grid">')
+    for spec in b.get("specs", []):
+        parts.append(
+            f'  <div class="card card-{spec["spec"]}">'
+            f'<h4><span class="spec spec-{spec["spec"]}">{SPEC_LABEL[spec["spec"]]}</span></h4>'
+            f'<p>{esc(spec["text"])}</p></div>')
+    parts.append('</div>')
+
+    parts.append('<h2 id="consejos">Consejos de campo</h2>')
+    parts.append('<ul class="check">')
+    for tip in b.get("tips", []):
+        parts.append(f'  <li>{esc(tip)}</li>')
+    parts.append('</ul>')
+    return "\n".join(parts)
+
+
+# --------------------------------------------------------------------- main
 
 def main():
-    try:
-        site = json.loads(read_text(SITE_FILE))
-    except ValueError as error:
-        raise SystemExit(f"site.json is not valid JSON: {error}") from error
+    site = load_json("site.json")
+    dungeons = load_json("dungeons.json")["dungeons"]
+    bgs = load_json("battlegrounds.json")["battlegrounds"]
     pages = site["pages"]
     moment = datetime.datetime.now().strftime("%d/%m/%Y")
+    stamp = f"Guía del Sacerdote · Wiki v2 · {moment} · {len(pages)} secciones + {len(dungeons)} mazmorras + {len(bgs)} campos"
 
     try:
         os.makedirs(OUT, exist_ok=True)
     except OSError as error:
         raise SystemExit(f"cannot create {OUT}: {error}") from error
 
-    write_text(os.path.join(OUT, "wiki.css"), read_text(os.path.join(SOURCE, "wiki.css")))
+    shutil.copyfile(os.path.join(SOURCE, "wiki.css"), os.path.join(OUT, "wiki.css"))
 
-    built = []
+    # Páginas escritas a mano.
     for page in pages:
-        site["_current"] = page["key"]
-        page_nav = "\n".join(
-            f'    <a href="{other["file"]}"'
-            + (' class="current" aria-current="page"' if other["key"] == page["key"] else "")
-            + f'>{other["label"]}</a>'
-            for other in pages
-        )
         body = read_text(os.path.join(SOURCE, page["fragment"])).strip()
-        # Las imágenes viven en un único almacén: docs/assets (una copia por archivo en el repo).
+        body = body.replace("<!--DUNGEON_CARDS-->", "\n".join(dungeon_card(d) for d in dungeons))
+        body = body.replace("<!--BG_CARDS-->", "\n".join(bg_card(b) for b in bgs))
+        # Las páginas de docs/wiki/ llegan a los assets con un nivel arriba.
         body = body.replace('src="assets/', 'src="../assets/')
-        output = SHELL.format(
-            title=page["title"],
-            description=page.get("description", "Guía del Sacerdote en WoW: Forever"),
-            spec_line=page.get("spec_line", "Disciplina · Sagrado · Sombras"),
-            key=page["key"],
-            nav=page_nav,
-            toc=build_toc(body),
-            crumbs=('      <span>Portada</span>' if page["key"] == "portada"
-                    else '      <a href="index.html">Portada</a> <span aria-hidden="true">›</span> '
-                         f'<span>{page["title"]}</span>'),
-            body=body,
-            stamp=f"Guía del Sacerdote · Wiki v1 · {moment} · {len(pages)} páginas",
-        )
-        write_text(os.path.join(OUT, page["file"]), output)
-        built.append((page["file"], len(output), len(body)))
+        crumbs = ('      <span>Portada</span>' if page["key"] == "portada"
+                  else '      <a href="index.html">Portada</a> <span aria-hidden="true">›</span> '
+                       f'<span>{esc(page["title"])}</span>')
+        write_text(os.path.join(OUT, page["file"]),
+                   shell(page["title"], page.get("description", "Guía del Sacerdote en WoW: Forever"),
+                         page.get("spec_line", "Disciplina · Sagrado · Sombras"), page["key"],
+                         page["key"], crumbs, body, "", pages, stamp))
 
-    print(f"{'página':<28} {'salida':>10}  {'cuerpo':>9}")
-    for name, size, body_size in built:
-        print(f"{name:<28} {size:>9,}B {body_size:>8,}B")
-    print(f"\n{len(built)} páginas -> {OUT}")
-    icons = count_files(os.path.join(ASSETS_IN, "icons"))
-    maps = count_files(os.path.join(ASSETS_IN, "maps"))
-    print(f"assets compartidos: {icons} iconos, {maps} mapas (docs/assets)")
+    # Una página por mazmorra.
+    for d in dungeons:
+        body = dungeon_page(d)
+        crumbs = ('      <a href="../index.html">Portada</a> <span aria-hidden="true">›</span> '
+                  '<a href="../pve-mazmorras.html">Mazmorras</a> '
+                  f'<span aria-hidden="true">›</span> <span>{esc(d["name"])}</span>')
+        write_text(os.path.join(OUT, "mazmorras", d["key"] + ".html"),
+                   shell(f'{d["name"]} · mazmorra', d["intro"], "PvE · ficha de mazmorra",
+                         "mazmorra", "mazmorras", crumbs, body, "../", pages, stamp))
+
+    # Una página por campo de batalla.
+    for b in bgs:
+        body = bg_page(b)
+        crumbs = ('      <a href="../index.html">Portada</a> <span aria-hidden="true">›</span> '
+                  '<a href="../pvp-campos.html">JcJ: campos</a> '
+                  f'<span aria-hidden="true">›</span> <span>{esc(b["name"])}</span>')
+        write_text(os.path.join(OUT, "campos", b["key"] + ".html"),
+                   shell(f'{b["name"]} · campo de batalla', b["intro"], "JcJ · ficha de campo",
+                         "campo", "pvp-campos", crumbs, body, "../", pages, stamp))
+
+    total = sum(os.path.getsize(os.path.join(dp, f))
+                for dp, _, files in os.walk(OUT) for f in files)
+    print(f"{len(pages)} secciones + {len(dungeons)} mazmorras + {len(bgs)} campos -> {OUT}")
+    print(f"{total:,} bytes en total · {len(dungeons) + len(bgs)} páginas generadas desde JSON")
     return 0
 
 
