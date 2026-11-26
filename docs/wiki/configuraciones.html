@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las tres configuraciones · Guía del Sacerdote · WoW: Forever</title>
+<meta name="description" content="Disciplina, Sagrado y Sombras en WoW: Forever: qué cambia en el sacerdote, raciales por raza, talentos clave, rotación, atributos y consumibles.">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body class="page-configuraciones">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-icon" src="../assets/icons/shadowform.jpg" alt="" width="34" height="34">
+    <div>
+      <p class="brand-title">Guía del Sacerdote</p>
+      <p class="brand-sub">WoW: Forever · qué cambia, raciales, talentos y rotación</p>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Secciones de la wiki">
+    <a href="index.html">Portada</a>
+    <a href="configuraciones.html" class="current" aria-current="page">Configuraciones</a>
+    <a href="pve-mazmorras.html">Mazmorras</a>
+    <a href="pve-bandas.html">Bandas</a>
+    <a href="pvp-campos.html">JcJ: campos</a>
+    <a href="pvp-duelos.html">JcJ: duelos</a>
+    <a href="fuentes.html">Fuentes</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="side" aria-label="Índice de la página">
+    <p class="side-title">En esta página</p>
+    <a href="#raciales">Tu raza importa más que en Classic</a>
+    <a href="#disc">Disciplina: prevenir el daño</a>
+    <a href="#holy">Sagrado: curar de verdad</a>
+    <a href="#shadow">Sombras: matar sin quedarte seco</a>
+    <a href="#atributos">Atributos, profesiones y bolsillos</a>
+    <a href="#elegir">Cuál elegir</a>
+  </aside>
+
+  <main id="contenido">
+    <nav class="crumbs" aria-label="Migas de pan">
+      <a href="index.html">Portada</a> <span aria-hidden="true">›</span> <span>Las tres configuraciones</span>
+    </nav>
+<h1>Las tres configuraciones</h1>
+<p class="lede">Qué cambia en el sacerdote de Forever, qué hechizos te da tu raza y cómo se juega cada
+rama: Disciplina para prevenir, Sagrado para curar, Sombras para matar. Con los talentos clave, su
+prioridad de rotación y lo que hay que tener en los bolsillos.</p>
+
+<div class="note note-warn">
+  <p><span class="tag">Antes de invertir puntos</span>
+  Forever cambió la forma de los árboles: cada rama tiene <strong>cuatro talentos especiales de un solo
+  punto</strong> en los escalones de <strong>11, 16, 21 y 31 puntos</strong>. Son los que definen la
+  configuración. Los nombres y puntos que verás aquí son los que Blizzard ha publicado; el reparto exacto
+  de los 51 puntos lo decides tú según el contenido.</p>
+</div>
+
+<h2 id="raciales">Tu raza importa más que en Classic</h2>
+<p>El sacerdote es la clase donde más pesa la raza, porque <strong>cada raza tiene dos hechizos propios de
+sacerdote</strong>. Y hay dos hechizos que ya no dependen de la raza: <strong>Resguardo de miedo</strong> y
+<strong>Peste devoradora</strong> los aprenden todos a nivel 20. Seis razas pueden ser sacerdote.</p>
+
+<div class="tbl">
+<table>
+  <caption>Hechizos de sacerdote por raza</caption>
+  <thead><tr><th>Raza</th><th>Sus dos hechizos</th><th>Sus raciales que te sirven</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Humano</strong> <span class="badge badge-ok">Alianza</span></td>
+      <td><strong>Gracia divina</strong> (nivel 10): cura al instante a un aliado por debajo de la mitad de
+      su vida y le quita <em>Alma debilitada</em>, así que puedes volver a escudarlo. No funciona sobre ti.
+      5 min de reutilización. <br><strong>Represalia</strong> (Feedback).</td>
+      <td><strong>Espíritu humano</strong> (+5 % de Espíritu, que para un sanador es maná) y
+      <strong>Voluntad de supervivencia</strong> (rompe aturdimientos).</td>
+    </tr>
+    <tr>
+      <td><strong>Enano</strong> <span class="badge badge-ok">Alianza</span></td>
+      <td><strong>Castigar</strong> (nivel 20): instantáneo, daña e <strong>inmoviliza 2 s</strong>. Solo
+      humanoides, 2 min. Se puede usar en Forma de las Sombras (hotfix del 23-nov).
+      <br><strong>Rezo desesperado</strong>.</td>
+      <td><strong>Forma de piedra</strong>: quita sangrados, venenos y enfermedades, te hace inmune 8 s y
+      reduce un 10 % el daño físico.</td>
+    </tr>
+    <tr>
+      <td><strong>Elfo de la noche</strong> <span class="badge badge-ok">Alianza</span></td>
+      <td><strong>Fragmentos estelares</strong> (Starshards): mucho más daño que antes, pero 30 s de
+      reutilización. <br><strong>Gracia de Elune</strong>: reduce a la mitad la probabilidad de que te
+      acierten, 15 s o hasta que fallen tres ataques.</td>
+      <td><strong>Luz de Elune</strong> (+10 % de crítico 15 s) y <strong>Fusión con las sombras</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Gnomo</strong> <span class="badge badge-ok">Alianza</span> <span class="badge badge-new">nuevo</span></td>
+      <td><strong>Destello confuso</strong> (nivel 10): <strong>confunde hasta a cinco enemigos cercanos
+      3 s</strong>; se rompe con daño. Funciona en Forma de las Sombras desde el 11-nov.
+      <br><strong>Plan de contingencia</strong> (nivel 20): guarda de 30 s sobre un aliado; si baja del
+      35 % de vida recibe al instante un escudo y una cura en el tiempo.</td>
+      <td><strong>Mente expansiva</strong> (+5 % de maná máximo) y <strong>¡Eureka!</strong> (tres hechizos
+      siguientes: −10 % de coste y +10 % de curación o daño; <em>no afecta a los efectos periódicos</em>).</td>
+    </tr>
+    <tr>
+      <td><strong>No-muerto</strong> <span class="badge badge-ok">Horda</span></td>
+      <td><strong>Sacrificio oscuro</strong> (nivel 20): convierte tu vida en maná con el tiempo, y el maná
+      escala con tu Espíritu. Desde el 24-sep ya no rompe los controles que se rompen con daño.
+      <br><strong>Toque de debilidad</strong>.</td>
+      <td><strong>Voluntad de los Renegados</strong>: quita miedo, encantamiento y sueño, pero
+      <strong>ya no da inmunidad</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Trol</strong> <span class="badge badge-ok">Horda</span></td>
+      <td><strong>Maleficio de debilidad</strong> y <strong>Guardia de las Sombras</strong>, sin cambios
+      respecto a Classic.</td>
+      <td><strong>Rabiar</strong>: +10 % de velocidad de lanzamiento y ataque durante 10 s.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="panel">
+  <p class="panel-title">Qué raza elegir, en corto</p>
+  <ul>
+    <li><strong>Sanador de banda</strong>: Humano (Espíritu = maná, y Gracia divina perdona un error) o
+    Gnomo (5 % de maná máximo y Eureka).</li>
+    <li><strong>JcJ</strong>: Enano (Castigar para frenar al melee y Forma de piedra contra venenos y
+    sangrados) o No-muerto (Voluntad de los Renegados contra miedo).</li>
+    <li><strong>Sombras</strong>: Trol (Rabiar acelera la ráfaga) o Gnomo (Destello confuso es control en
+    área gratis).</li>
+    <li><strong>Elfo de la noche</strong> es la opción más floja para sacerdote en PvE: sus dos hechizos
+    propios tienen reutilizaciones largas.</li>
+  </ul>
+</div>
+
+<h2 id="disc">Disciplina: prevenir el daño</h2>
+<p>Disciplina ya no es «el sacerdote a medias»: en Forever es una rama de sanación completa montada sobre
+escudos y Penitencia, con el mejor rendimiento de maná de las tres.</p>
+
+<div class="tbl">
+<table>
+  <caption>Talento clave de Disciplina</caption>
+  <thead><tr><th>Talento</th><th>Puntos</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Penitencia</strong></td><td class="num">21</td><td>Canalización de 2 s, 12 s de
+    reutilización. Sobre un enemigo hace daño cada segundo; sobre un aliado, <strong>cura cada
+    segundo</strong>. Es tu hechizo insignia.</td></tr>
+    <tr><td><strong>Custodia del alma</strong> (Soul Warding)</td><td class="num">16</td><td>Reduce
+    reutilización y coste de maná de Palabra de poder: escudo.</td></tr>
+    <tr><td><strong>Escudo divino</strong> (Divine Aegis)</td><td class="num">—</td><td>Cuando una cura
+    tuya hace crítico, deja en el objetivo un <strong>escudo de absorción de 12 s</strong> proporcional a
+    lo curado.</td></tr>
+    <tr><td><strong>Esperanza renovada</strong> (Renewed Hope)</td><td class="num">—</td><td>Más crítico en
+    tus curas sobre objetivos con <em>Alma debilitada</em>: escudas y luego curas mejor.</td></tr>
+    <tr><td><strong>Poder en la Luz</strong></td><td class="num">—</td><td>Más daño de Punición y Penitencia
+    contra objetivos que tengan tu Fuego sagrado.</td></tr>
+    <tr><td><strong>Disciplinas gemelas</strong></td><td class="num">—</td><td>Más daño y sanación con
+    hechizos instantáneos.</td></tr>
+    <tr><td><strong>Precisión sagrada</strong></td><td class="num">—</td><td>Hasta +18 % de golpe con
+    hechizos Sagrados.</td></tr>
+    <tr><td><strong>Resolución silenciosa</strong></td><td class="num">—</td><td>Absorbe a Voluntad
+    inquebrantable: además de la amenaza, <strong>acorta aturdimientos, miedos y silencios sobre
+    ti</strong>.</td></tr>
+    <tr><td><strong>Meditación</strong></td><td class="num">—</td><td>Mucho más maná del Espíritu: la base
+    de tu autonomía.</td></tr>
+    <tr><td><strong>Fuego interno mejorado</strong></td><td class="num">—</td><td>Más armadura y más
+    cargas.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Cómo se juega</h3>
+<ol class="steps">
+  <li><strong>Escuda antes del daño.</strong> El escudo de Disciplina no es un extra: es el motor de la rama
+  (Custodia del alma lo abarata) y el que activa Esperanza renovada.</li>
+  <li><strong>Penitencia en cuanto esté.</strong> Sobre el aliado con menos vida; sobre el enemigo cuando no
+  hay nada que curar, porque también hace daño.</li>
+  <li><strong>Deja que los críticos trabajen.</strong> Cada cura crítica planta un Escudo divino: no
+  malgastes maná curando a alguien que ya lleva escudo.</li>
+  <li><strong>Fuego sagrado + Punición</strong> para dañar cuando el grupo va sobrado: Poder en la Luz hace
+  que Penitencia pegue más sobre ese objetivo.</li>
+  <li><strong>Fade cuando te miren.</strong> En Forever quita el doble de amenaza que en Classic.</li>
+</ol>
+
+<h2 id="holy">Sagrado: curar de verdad</h2>
+<p>La rama que más cura y la que mejor sostiene a un grupo entero. Su talento de 31 puntos,
+<strong>Rezo de alivio</strong>, es el mejor hechizo de sanación en grupo del juego.</p>
+
+<div class="tbl">
+<table>
+  <caption>Talento clave de Sagrado</caption>
+  <thead><tr><th>Talento o hechizo</th><th>Puntos</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Rezo de alivio</strong> (Prayer of Mending)</td><td class="num">31</td><td>10 s de
+    reutilización. Pones sobre un aliado un efecto de 30 s: cuando recibe daño, <strong>se cura y salta a
+    otro</strong>, hasta cinco curas.</td></tr>
+    <tr><td><strong>Vinculación sagrada</strong> (Binding Heal)</td><td class="num">16</td><td>Hechizo
+    nuevo: sin reutilización, 1,5 s de lanzamiento, <strong>cura a tu objetivo y a ti</strong>. Perfecto
+    cuando te están pegando mientras curas.</td></tr>
+    <tr><td><strong>Letanía de la Luz</strong></td><td class="num">—</td><td>Te devuelve parte del maná si la
+    cura es <strong>distinta de la anterior</strong>: premia alternar hechizos, no machacar el mismo
+    botón.</td></tr>
+    <tr><td><strong>Enfoque crepuscular</strong> (Twilight Focus)</td><td class="num">3</td><td>Protección
+    contra el retroceso de lanzamiento para <strong>cualquier</strong> hechizo, no solo curas. Funciona
+    también en Forma de las Sombras (hotfix del 11-nov).</td></tr>
+    <tr><td><strong>Inspiración</strong></td><td class="num">—</td><td>Salta con cualquier cura crítica
+    directa.</td></tr>
+    <tr><td><strong>Recuperación bendita</strong></td><td class="num">—</td><td>También se activa con
+    cualquier golpe que te quite más del 30 % de tu vida: te salva de las aperturas.</td></tr>
+    <tr><td><strong>Guía espiritual</strong></td><td class="num">—</td><td>Sigue dando bonificación, pero la
+    de daño baja a un tercio de la de sanación.</td></tr>
+    <tr><td><strong>Luz abrasadora</strong></td><td class="num">—</td><td>Sube todo el daño Sagrado y Fuego
+    sagrado puede darte una <strong>Nova sagrada gratis</strong>.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Cómo se juega</h3>
+<ol class="steps">
+  <li><strong>Rezo de alivio fuera de reutilización, siempre.</strong> Lánzalo en el tanque al empezar la
+  pelea y en cuanto vuelva: hace más trabajo que tres curas tuyas.</li>
+  <li><strong>Alterna hechizos por Letanía.</strong> Renovar → Sanación relámpago → Renovar: no es capricho,
+  es maná gratis.</li>
+  <li><strong>Vinculación sagrada cuando te pegan.</strong> Cura a los dos y no te obliga a elegir.</li>
+  <li><strong>Renovar a todo el grupo</strong>, que en Forever se acumula con el de otros sacerdotes y puede
+  hacer crítico.</li>
+  <li><strong>Rezo de sanación al grupo del objetivo</strong>: ya no tienes que estar dentro del grupo que
+  curas. Es la herramienta de las peleas con daño en área.</li>
+</ol>
+
+<div class="note note-ok">
+  <p><span class="tag">Truco de banda</span>
+  Con Sagrado, tu trabajo no es curar más que nadie: es <strong>no gastar maná en lo que ya está
+  cubierto</strong>. Renovar en todos, Rezo de alivio en el tanque y curas directas solo cuando la barra
+  baja de verdad. Un Sagrado que alterna hechizos aguanta peleas que un Disciplina no aguanta.</p>
+</div>
+
+<h2 id="shadow">Sombras: matar sin quedarte seco</h2>
+<p>Sombras es la rama que más cambia y la que arregla el problema histórico del sacerdote: el maná.
+<strong>Forma de las Sombras</strong> reduce a la mitad el coste de tus hechizos de Sombra, duplica el bono
+de daño de los críticos y te deja lanzar <strong>todo lo que no sea una cura</strong>.</p>
+
+<div class="tbl">
+<table>
+  <caption>Talento clave de Sombras</caption>
+  <thead><tr><th>Talento</th><th>Puntos</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Forma de las Sombras</strong></td><td class="num">31</td><td>−50 % de maná en hechizos
+    de Sombra, doble bono de daño de los críticos, aumento de daño base algo menor que en Classic.
+    <strong>No puedes lanzar curas.</strong></td></tr>
+    <tr><td><strong>Abrazo vampírico</strong></td><td class="num">16</td><td>Tercera fila. 30 s de duración,
+    1 min de reutilización. Cura al grupo un 10 % de tu daño de Sombra; a ti, el doble (hotfix 16-nov).</td></tr>
+    <tr><td><strong>Contagio devorador</strong></td><td class="num">—</td><td>Quinta fila, nuevo. Abarata
+    Peste devoradora y, si el objetivo muere con ella, <strong>la peste salta a otro enemigo</strong> con la
+    duración que le quedaba. Es tu multiplicador al subir y en mazmorra.</td></tr>
+    <tr><td><strong>Muerte temprana</strong> (Early Demise)</td><td class="num">—</td><td>Sexta fila. Más
+    crítico de Palabra de las Sombras: muerte contra objetivos por debajo del 20 %. Tu remate.</td></tr>
+    <tr><td><strong>Tortura mental mejorada</strong></td><td class="num">—</td><td>Más daño y alcance de
+    Despelleje mental, pero <strong>ralentiza menos</strong>: en PvE es bueno; en JcJ, cuidado.</td></tr>
+    <tr><td><strong>Tejido de las Sombras</strong></td><td class="num">—</td><td>Ya <strong>solo te
+    beneficia a ti</strong> y sube algo menos. Deja de ser un buff de grupo.</td></tr>
+    <tr><td><strong>Enfoque de las Sombras</strong></td><td class="num">—</td><td>Sube tu golpe (antes
+    reducía resistencias).</td></tr>
+    <tr><td><strong>Alcance de las Sombras</strong></td><td class="num">2</td><td>Mismo alcance con dos
+    puntos.</td></tr>
+    <tr><td><strong>Inspiración oscura</strong></td><td class="num">—</td><td>Nuevo. Explosión mental y
+    Despelleje mental canalizado dan Espíritu a tu grupo. Ya no se acumula con otro sacerdote de Sombras.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Rotación</h3>
+<ol class="steps">
+  <li><strong>Forma de las Sombras</strong> antes de entrar en combate.</li>
+  <li><strong>Palabra de las Sombras: dolor</strong> en el objetivo (18 s, más con el talento).</li>
+  <li><strong>Peste devoradora</strong>: puede hacer crítico y con Contagio devorador salta al morir.</li>
+  <li><strong>Explosión mental</strong> en cuanto salga de reutilización.</li>
+  <li><strong>Despelleje mental</strong> para rellenar mientras esperas.</li>
+  <li><strong>Palabra de las Sombras: muerte</strong> para rematar, sobre todo por debajo del 20 % (Muerte
+  temprana). Si el objetivo sobrevive, pierdes un 10 % de vida: mide.</li>
+  <li><strong>Abrazo vampírico</strong> cada 30 s si necesitas sostén.</li>
+</ol>
+
+<div class="note note-bad">
+  <p><span class="tag">Si te matan en mazmorra</span>
+  Un Sombras no lleva curación de grupo. Si el sanador cae, <strong>sal de la forma</strong> y cura: es
+  mejor perder daño que perder la pelea. Y avisa antes de entrar en Forma de las Sombras si vas a curar.</p>
+</div>
+
+<h2 id="atributos">Atributos, profesiones y bolsillos</h2>
+<div class="tbl">
+<table>
+  <thead><tr><th>Configuración</th><th>Prioridad de atributos</th></tr></thead>
+  <tbody>
+    <tr><td><span class="spec spec-disc">Disciplina</span> / <span class="spec spec-holy">Sagrado</span></td>
+    <td>Intelecto y Espíritu (maná) → bonificación de sanación → crítico → golpe hasta el tope. En Forever
+    el golpe y el crítico son una sola estadística, y tu bonificación de sanación da además <strong>un
+    tercio de daño</strong>: no estás indefenso mientras subes.</td></tr>
+    <tr><td><span class="spec spec-shadow">Sombras</span></td>
+    <td>Golpe hasta el tope → daño de hechizo → crítico → Intelecto. Contra jefes de banda el tope de golpe
+    es del 16 % en la era clásica: <span class="badge badge-legacy">clásico</span>.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h4>Consumibles</h4>
+    <ul>
+      <li>Pociones de maná y de sanación; piedras de salud si las tienes.</li>
+      <li>Elixir de sabiduría y mejoras de Intelecto para curar.</li>
+      <li>Comida con Espíritu o Intelecto, según rama.</li>
+      <li>En JcJ: Poción de acción libre, siempre.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>Profesiones</h4>
+    <ul>
+      <li><strong>Sastrería</strong>: bonificaciones de tela para curar (y bolsas).</li>
+      <li><strong>Encantamiento</strong>: bonus a Intelecto, Espíritu y maná.</li>
+      <li><strong>Ingeniería</strong>: la mejor para JcJ (bombas y aparatos).</li>
+      <li><strong>Alquimia</strong>: elixires y pociones más baratas, útil si curas mucho.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>Macros que ahorran un wipe</h4>
+    <ul>
+      <li>Escudo sobre el objetivo del objetivo: <code>/cast [@targettarget] Palabra de poder: escudo</code></li>
+      <li>Dispensar al que curse: <code>/cast [@mouseover] Dispensar magia</code></li>
+      <li>Resguardo de miedo al tanque antes del pull: <code>/cast [@focus] Resguardo de miedo</code></li>
+      <li>Salir de Forma de las Sombras y curar: <code>/cancelform</code> + cura.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="elegir">Cuál elegir</h2>
+<div class="tbl">
+<table>
+  <thead><tr><th>Si quieres…</th><th>Juega</th></tr></thead>
+  <tbody>
+    <tr><td>Subir solo y hacer misiones rápido</td><td><span class="spec spec-shadow">Sombras</span>: la mitad de maná en Forma de las Sombras y la peste que salta de enemigo en enemigo.</td></tr>
+    <tr><td>Curar mazmorras de cinco</td><td><span class="spec spec-disc">Disciplina</span>: escudos, Penitencia y el mejor maná; perdona más errores.</td></tr>
+    <tr><td>Curar banda</td><td><span class="spec spec-holy">Sagrado</span>: Rezo de alivio y Rezo de sanación al grupo del objetivo.</td></tr>
+    <tr><td>JcJ</td><td><span class="spec spec-disc">Disciplina</span> para curar y aguantar; <span class="spec spec-shadow">Sombras</span> para matar; <span class="spec spec-holy">Sagrado</span> solo si tu equipo te protege.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="footnote">Forever tiene doble especialización, así que la respuesta práctica es
+<strong>Sagrado + Sombras</strong> (curar banda y farmear) o <strong>Disciplina + Sombras</strong>
+(curar cinco y farmear).</p>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-stamp">Guía del Sacerdote · Wiki v1 · 26/11/2026 · 7 páginas</p>
+  <p>Nombres de hechizos y zonas en la <strong>localización oficial de Blizzard en castellano</strong>;
+  iconos y mapas son del cliente (<span class="copy">© Blizzard Entertainment</span>).</p>
+  <p><a href="fuentes.html">Fuentes y créditos</a> · <a href="index.html">Volver a la portada</a></p>
+</footer>
+</body>
+</html>

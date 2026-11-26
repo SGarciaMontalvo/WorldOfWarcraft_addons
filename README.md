@@ -75,45 +75,53 @@ client restarted or a logout/login.
 | `InnerReminder` | Warns you when Inner Fire is not active on you, and shows the charges left on it. | v0.1.0, awaiting in-game check |
 | `Baglock` | Locks the objects in your bags so they are not sold or thrown away by mistake: the locked item gets a red frame, and a modal asks before selling it or dropping it. | v0.1.0, awaiting in-game check |
 
-## Guides
+## Priest wiki (WoW: Forever)
 
-| Guide | What it covers |
+The guide is a small wiki, not a single page. Open `docs/wiki/index.html`; it works offline and
+copies as a folder.
+
+| Page | What it covers |
 | --- | --- |
-| [`docs/Guia-JcJ-Sacerdote-de-las-Sombras.html`](docs/Guia-JcJ-Sacerdote-de-las-Sombras.html) | The same guide as **one self-contained HTML file**, skinned like the game client UI: the real client spell icons, official battleground maps, a quest-log index, collapsible panels and a print stylesheet. Every image is embedded as a `data:` URI, so this single file needs no `assets/` folder and no network: copy it anywhere, double click it. |
+| [`index.html`](docs/wiki/index.html) | The ten priest changes that matter in Forever, the three specs in one line, and where to start. |
+| [`configuraciones.html`](docs/wiki/configuraciones.html) | The three specs: racial priest spells for the six races, key talents, rotation, stats, consumables, macros. |
+| [`pve-mazmorras.html`](docs/wiki/pve-mazmorras.html) | All 28 dungeons by level band, what a priest does in each, and the nine new dungeons with Blizzard's access notes. |
+| [`pve-bandas.html`](docs/wiki/pve-bandas.html) | Barrow Deeps (10), Hyjal Summit (20) and Onyxia's Lair (40): attunement, boss counts and priest duties per spec. |
+| [`pvp-campos.html`](docs/wiki/pvp-campos.html) | The four battlegrounds with client maps, open world, Honor and ranks, and one role per spec. |
+| [`pvp-duelos.html`](docs/wiki/pvp-duelos.html) | All nine classes, one by one: what they do to you, your priority with each spec, and the mistake that kills you. |
+| [`fuentes.html`](docs/wiki/fuentes.html) | Every source: Kunen's videos chapter by chapter, Blizzard's Spanish notes, class guides and the tooltip service behind the names and icons. |
 
-The guide speaks the client's own Spanish: **Explosión mental** (Mind Blast), **Despelleje mental**
-(Mind Flay), **Palabra de las Sombras: dolor**, **Peste devoradora**, **Alarido psíquico**, **Forma de las
-Sombras**. Every name comes from Wowhead's tooltip service with `locale=6` (the esES localisation the
-game ships), never from a hand translation.
+The wiki speaks the client's own Spanish: **Explosión mental**, **Despelleje mental**, **Palabra de las
+Sombras: dolor**, **Peste devoradora**, **Alarido psíquico**, **Forma de las Sombras**, **Sima Ígnea**,
+**Cuenca de Arathi**. Names come from Wowhead's tooltip service with `locale=6` (the esES localisation
+the game ships) or from Blizzard's Spanish articles, never from a hand translation.
 
-## Guide sources and build
+## Wiki sources and build
 
 ```text
-tools/templates/guia-jcj.template.html              editable HTML, points at docs/assets/ (small diffs)
-docs/Guia-JcJ-Sacerdote-de-las-Sombras.html         THE guide (the only one): images inlined (~744 KB)
-tools/build_guide.py                                template + assets -> single file
+tools/wiki/site.json       page order, titles and navigation labels
+tools/wiki/01..07-*.html   one body fragment per page (the only thing to edit)
+tools/wiki/wiki.css        the shared skin
+tools/build_wiki.py        fragments + shell -> docs/wiki/*.html, and copies the assets
+docs/wiki/                 generated pages (never edit by hand)
 docs/assets/
-  build_icons.py         fetches every official name + icon and writes the manifest
-  manifest.json          key -> { id, es, icon, source, file }
-  icons/<key>.jpg        34 spell icons, 56x56, straight from the Wowhead CDN
-  maps/*.jpg             official Warsong Gulch, Arathi Basin and Alterac Valley maps
+  build_icons.py           fetches every official name + icon and writes the manifest
+  manifest.json            key -> { id, es, icon, source, file }
+  icons/<key>.jpg          34 spell icons, 56x56, from the client via the Wowhead CDN
+  maps/*.jpg               official Warsong Gulch, Arathi Basin and Alterac Valley maps
 ```
 
-Edit the **template**, then rebuild the single file:
+Edit a fragment, then rebuild:
 
 ```bash
-python3 tools/build_guide.py                 # template + assets -> docs/Guia-JcJ-...html
+python3 tools/build_wiki.py                  # fragments -> docs/wiki/*.html + assets
 python3 docs/assets/build_icons.py           # refresh names/icons (needs network once)
+tools/test/run.sh                            # addon suite, unrelated but cheap
 ```
-
-`build_guide.py` fails loudly if an image is missing or if any `src`/`href` still points at `assets/`,
-so a half-embedded file never reaches the docs folder. Never edit the generated HTML by hand: the next
-build overwrites it.
 
 Five talents exist only in Forever (`Despelleje mental mejorado`, `Contagio devorador`, `Muerte
 temprana`, `Inspiración oscura`, `Disciplinas gemelas`): Wowhead has no entity for them yet, so their
 name follows the official translation of the ability they improve and they borrow its icon. The
-manifest marks them `source: derived` and the guide says so.
+manifest marks them `source: derived` and the wiki says so.
 
 Icons and maps are © Blizzard Entertainment, kept locally as personal reference material.
 
