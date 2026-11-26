@@ -245,20 +245,82 @@ def apply_aliases(markup):
 
 # ----------------------------------------------------------------- dungeons
 
+BANDS = [
+    ("13-20", "Niveles 13 a 20", 13, 20),
+    ("20-30", "Niveles 20 a 30", 20, 30),
+    ("30-45", "Niveles 30 a 45", 30, 45),
+    ("45-60", "Niveles 45 a 60", 45, 60),
+]
+
+
+def band_of(level):
+    """Tramo al que pertenece una mazmorra, a partir de su nivel más bajo."""
+    numbers = [int(n) for n in re.findall(r"\d+", level or "")] or [60]
+    low = numbers[0]
+    for key, _label, start, end in BANDS:
+        if start <= low < end:
+            return key
+    return BANDS[-1][0]
+
+
 def dungeon_card(d):
-    thumb = (f'<img class="card-thumb" src="{d["image"]}" alt="" width="300" height="169">'
-             if d.get("image") else '<div class="card-thumb empty" aria-hidden="true"></div>')
+    image = d.get("image")
+    if image:
+        thumb = f'<img class="dg-img" src="{image}" alt="" width="400" height="225" loading="lazy">'
+    else:
+        initial = esc(d["name"][:1].upper())
+        thumb = f'<div class="dg-img emblem" aria-hidden="true">{initial}</div>'
     bosses = len(d.get("bosses") or [])
-    meta = f'{d["level"]} · {esc(d["zone"])}'
-    count = f'{bosses} jefes' if bosses else "jefes sin publicar"
-    return f"""  <a class="dcard" href="mazmorras/{d['key']}.html">
-    {thumb}
-    <div class="dcard-body">
-      <h3>{esc(d['name'])}</h3>
-      <p class="meta">{meta}</p>
-      <p class="count">{count}</p>
+    flags = []
+    if d["key"] in NEW_DUNGEONS:
+        flags.append('<span class="dg-flag new">nueva</span>')
+    if d.get("faction"):
+        flags.append(f'<span class="dg-flag faction">{esc(d["faction"])}</span>')
+    count = f"{bosses} jefes" if bosses else "jefes sin publicar"
+    return f"""    <a class="dg-card" href="mazmorras/{d['key']}.html" data-band="{band_of(d['level'])}">
+      <div class="dg-thumb">{thumb}
+        <span class="dg-level">{esc(d['level'])}</span>
+        {''.join(flags)}
+      </div>
+      <div class="dg-body">
+        <h3>{esc(d['name'])}</h3>
+        <p class="dg-zone">{esc(d['zone'])}</p>
+        <p class="dg-meta"><span>{count}</span><span>5 jugadores</span></p>
+      </div>
+    </a>"""
+
+
+NEW_DUNGEONS = {"salon-feudales", "ruinas-lordaeron", "excavacion", "dalaran",
+                "ciudad-sumergida", "kroldok", "alcaz", "faucenegra", "bancal-creador"}
+
+
+def dungeon_index(dungeons):
+    """Catálogo con filtro por tramo y una sección por tramo."""
+    counts = {}
+    for d in dungeons:
+        counts[band_of(d["level"])] = counts.get(band_of(d["level"]), 0) + 1
+    buttons = ['      <button type="button" class="dg-filter is-on" data-filter="all">'
+               f'Todas <em>{len(dungeons)}</em></button>']
+    for key, label, _start, _end in BANDS:
+        if not counts.get(key):
+            continue
+        buttons.append(f'      <button type="button" class="dg-filter" data-filter="{key}">'
+                       f'{label} <em>{counts[key]}</em></button>')
+    sections = []
+    for key, label, _start, _end in BANDS:
+        group = [d for d in dungeons if band_of(d["level"]) == key]
+        if not group:
+            continue
+        cards = "\n".join(dungeon_card(d) for d in group)
+        sections.append(f"""  <section class="dg-group" data-band="{key}">
+    <h3 class="dg-group-title">{label} <span>{len(group)}</span></h3>
+    <div class="dg-grid">
+{cards}
     </div>
-  </a>"""
+  </section>""")
+    return ("<div class=\"dindex\">\n  <div class=\"dg-filters\" role=\"group\" "
+            "aria-label=\"Filtrar mazmorras por nivel\">\n" + "\n".join(buttons) +
+            "\n  </div>\n" + "\n".join(sections) + "\n</div>")
 
 
 def sub(value):
@@ -407,7 +469,7 @@ def main():
     # Páginas escritas a mano.
     for page in pages:
         body = read_text(os.path.join(SOURCE, page["fragment"])).strip()
-        body = body.replace("<!--DUNGEON_CARDS-->", "\n".join(dungeon_card(d) for d in dungeons))
+        body = body.replace("<!--DUNGEON_CARDS-->", dungeon_index(dungeons))
         body = body.replace("<!--BG_CARDS-->", "\n".join(bg_card(b) for b in bgs))
         # Las páginas de docs/wiki/ llegan a los assets con un nivel arriba.
         body = body.replace('src="assets/', 'src="../assets/')

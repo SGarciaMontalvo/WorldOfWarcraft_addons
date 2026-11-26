@@ -14,11 +14,14 @@ cada una de las tres configuraciones.</p>
 <p>Cada mazmorra tiene su ficha: arte o mapa oficial, jefes con un consejo para cada uno y qué tiene que
 hacer el sacerdote dentro. Las nueve nuevas llevan además su nota de acceso.</p>
 
-<div class="dgrid">
 <!--DUNGEON_CARDS-->
-</div>
 
-<h2 id="tramos">Las 28, por tramos</h2>
+<h2 id="tramos">Vistazo rápido en tabla</h2>
+<p class="footnote">La misma información de las tarjetas, en una sola tabla y con una nota de sacerdote por mazmorra. Útil para imprimir o para consultar de un tirón.</p>
+<details class="collapse">
+  <summary>Todas las mazmorras, tramo por tramo</summary>
+  <div class="body">
+
 
 <div class="tbl">
 <table>
@@ -75,6 +78,9 @@ hacer el sacerdote dentro. Las nueve nuevas llevan además su nota de acceso.</p
 </table>
 </div>
 
+  </div>
+</details>
+
 <h2 id="curar">Reglas de oro para curar en mazmorra</h2>
 <ol class="steps">
   <li><strong>Dispensa antes de curar.</strong> Quitar una enfermedad o una maldición es maná que no gastas y
@@ -117,3 +123,23 @@ hacer el sacerdote dentro. Las nueve nuevas llevan además su nota de acceso.</p
     </ul>
   </div>
 </div>
+
+<script>
+(function(){
+  "use strict";
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.dg-filter'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.dg-group'));
+  if (!buttons.length) return;
+  function apply(filter){
+    groups.forEach(function(group){
+      group.hidden = filter !== 'all' && group.getAttribute('data-band') !== filter;
+    });
+    buttons.forEach(function(button){
+      button.classList.toggle('is-on', button.getAttribute('data-filter') === filter);
+    });
+  }
+  buttons.forEach(function(button){
+    button.addEventListener('click', function(){ apply(button.getAttribute('data-filter')); });
+  });
+})();
+</script>

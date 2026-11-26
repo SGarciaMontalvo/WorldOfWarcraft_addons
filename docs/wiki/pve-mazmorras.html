@@ -33,7 +33,7 @@
   <aside class="side" aria-label="Índice de la página">
     <p class="side-title">En esta página</p>
     <a href="#todas">Las 28, una por una</a>
-    <a href="#tramos">Las 28, por tramos</a>
+    <a href="#tramos">Vistazo rápido en tabla</a>
     <a href="#curar">Reglas de oro para curar en mazmorra</a>
     <a href="#sombras">Sombras en mazmorra</a>
   </aside>
@@ -58,234 +58,350 @@ cada una de las tres configuraciones.</p>
 <p>Cada mazmorra tiene su ficha: arte o mapa oficial, jefes con un consejo para cada uno y qué tiene que
 hacer el sacerdote dentro. Las nueve nuevas llevan además su nota de acceso.</p>
 
-<div class="dgrid">
-  <a class="dcard" href="mazmorras/sima-ignea.html">
-    <div class="card-thumb empty" aria-hidden="true"></div>
-    <div class="dcard-body">
-      <h3>Sima Ígnea</h3>
-      <p class="meta">13–18 · Orgrimmar</p>
-      <p class="count">4 jefes</p>
+<div class="dindex">
+  <div class="dg-filters" role="group" aria-label="Filtrar mazmorras por nivel">
+      <button type="button" class="dg-filter is-on" data-filter="all">Todas <em>28</em></button>
+      <button type="button" class="dg-filter" data-filter="13-20">Niveles 13 a 20 <em>6</em></button>
+      <button type="button" class="dg-filter" data-filter="20-30">Niveles 20 a 30 <em>7</em></button>
+      <button type="button" class="dg-filter" data-filter="30-45">Niveles 30 a 45 <em>6</em></button>
+      <button type="button" class="dg-filter" data-filter="45-60">Niveles 45 a 60 <em>9</em></button>
+  </div>
+  <section class="dg-group" data-band="13-20">
+    <h3 class="dg-group-title">Niveles 13 a 20 <span>6</span></h3>
+    <div class="dg-grid">
+    <a class="dg-card" href="mazmorras/sima-ignea.html" data-band="13-20">
+      <div class="dg-thumb"><div class="dg-img emblem" aria-hidden="true">S</div>
+        <span class="dg-level">13–18</span>
+        <span class="dg-flag faction">Horda</span>
+      </div>
+      <div class="dg-body">
+        <h3>Sima Ígnea</h3>
+        <p class="dg-zone">Orgrimmar</p>
+        <p class="dg-meta"><span>4 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/salon-feudales.html" data-band="13-20">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/dungeons/salon-feudales.png" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">13–18</span>
+        <span class="dg-flag new">nueva</span>
+      </div>
+      <div class="dg-body">
+        <h3>Salón de los Feudales</h3>
+        <p class="dg-zone">Dun Morogh (bajo Forjaz)</p>
+        <p class="dg-meta"><span>jefes sin publicar</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/minas-muerte.html" data-band="13-20">
+      <div class="dg-thumb"><div class="dg-img emblem" aria-hidden="true">L</div>
+        <span class="dg-level">15–20</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>Las Minas de la Muerte</h3>
+        <p class="dg-zone">Páramos del Oeste</p>
+        <p class="dg-meta"><span>7 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/ruinas-lordaeron.html" data-band="13-20">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/dungeons/ruinas-lordaeron.png" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">15–20</span>
+        <span class="dg-flag new">nueva</span>
+      </div>
+      <div class="dg-body">
+        <h3>Ruinas de Lordaeron</h3>
+        <p class="dg-zone">Claros de Tirisfal</p>
+        <p class="dg-meta"><span>jefes sin publicar</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/colmillo-oscuro.html" data-band="13-20">
+      <div class="dg-thumb"><div class="dg-img emblem" aria-hidden="true">C</div>
+        <span class="dg-level">15–25</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>Castillo de Colmillo Oscuro</h3>
+        <p class="dg-zone">Bosque de Argénteos</p>
+        <p class="dg-meta"><span>5 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/cuevas-lamentos.html" data-band="13-20">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/maps/dungeon-cuevas-lamentos.jpg" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">15–25</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>Cuevas de los Lamentos</h3>
+        <p class="dg-zone">Los Baldíos</p>
+        <p class="dg-meta"><span>6 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
     </div>
-  </a>
-  <a class="dcard" href="mazmorras/salon-feudales.html">
-    <img class="card-thumb" src="../assets/dungeons/salon-feudales.png" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>Salón de los Feudales</h3>
-      <p class="meta">13–18 · Dun Morogh (bajo Forjaz)</p>
-      <p class="count">jefes sin publicar</p>
+  </section>
+  <section class="dg-group" data-band="20-30">
+    <h3 class="dg-group-title">Niveles 20 a 30 <span>7</span></h3>
+    <div class="dg-grid">
+    <a class="dg-card" href="mazmorras/brazanegra.html" data-band="20-30">
+      <div class="dg-thumb"><div class="dg-img emblem" aria-hidden="true">C</div>
+        <span class="dg-level">20–27</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>Cavernas de Brazanegra</h3>
+        <p class="dg-zone">Valle de Tuercespina</p>
+        <p class="dg-meta"><span>6 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/las-mazmorras.html" data-band="20-30">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/maps/dungeon-las-mazmorras.jpg" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">20–30</span>
+        <span class="dg-flag faction">Alianza</span>
+      </div>
+      <div class="dg-body">
+        <h3>Las Mazmorras</h3>
+        <p class="dg-zone">Ciudad de Ventormenta</p>
+        <p class="dg-meta"><span>4 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/gnomeregan.html" data-band="20-30">
+      <div class="dg-thumb"><div class="dg-img emblem" aria-hidden="true">G</div>
+        <span class="dg-level">24–34</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>Gnomeregan</h3>
+        <p class="dg-zone">Kharanos, Dun Morogh</p>
+        <p class="dg-meta"><span>5 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/excavacion.html" data-band="20-30">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/dungeons/excavacion.png" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">24–29</span>
+        <span class="dg-flag new">nueva</span>
+      </div>
+      <div class="dg-body">
+        <h3>Excavación</h3>
+        <p class="dg-zone">Los Humedales (Excavación de Whelgar)</p>
+        <p class="dg-meta"><span>jefes sin publicar</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/horado-rajacieno.html" data-band="20-30">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/maps/dungeon-horado-rajacieno.jpg" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">25–35</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>Horado Rajacieno</h3>
+        <p class="dg-zone">Los Baldíos</p>
+        <p class="dg-meta"><span>5 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/monasterio-escarlata.html" data-band="20-30">
+      <div class="dg-thumb"><div class="dg-img emblem" aria-hidden="true">M</div>
+        <span class="dg-level">26–44</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>Monasterio Escarlata</h3>
+        <p class="dg-zone">Claros de Tirisfal</p>
+        <p class="dg-meta"><span>6 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/dalaran.html" data-band="20-30">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/dungeons/dalaran.png" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">28–33</span>
+        <span class="dg-flag new">nueva</span>
+      </div>
+      <div class="dg-body">
+        <h3>Ciudad de Dalaran</h3>
+        <p class="dg-zone">Montañas de Alterac</p>
+        <p class="dg-meta"><span>jefes sin publicar</span><span>5 jugadores</span></p>
+      </div>
+    </a>
     </div>
-  </a>
-  <a class="dcard" href="mazmorras/minas-muerte.html">
-    <div class="card-thumb empty" aria-hidden="true"></div>
-    <div class="dcard-body">
-      <h3>Las Minas de la Muerte</h3>
-      <p class="meta">15–20 · Páramos del Oeste</p>
-      <p class="count">7 jefes</p>
+  </section>
+  <section class="dg-group" data-band="30-45">
+    <h3 class="dg-group-title">Niveles 30 a 45 <span>6</span></h3>
+    <div class="dg-grid">
+    <a class="dg-card" href="mazmorras/zahurda-rojocieno.html" data-band="30-45">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/maps/dungeon-zahurda-rojocieno.jpg" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">35–45</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>Zahúrda Rojocieno</h3>
+        <p class="dg-zone">Los Baldíos</p>
+        <p class="dg-meta"><span>4 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/uldaman.html" data-band="30-45">
+      <div class="dg-thumb"><div class="dg-img emblem" aria-hidden="true">U</div>
+        <span class="dg-level">35–45</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>Uldaman</h3>
+        <p class="dg-zone">Las Tierras Baldías</p>
+        <p class="dg-meta"><span>6 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/ciudad-sumergida.html" data-band="30-45">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/dungeons/ciudad-sumergida.png" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">35–40</span>
+        <span class="dg-flag new">nueva</span>
+      </div>
+      <div class="dg-body">
+        <h3>La Ciudad Sumergida</h3>
+        <p class="dg-zone">Vega de Tuercespina (oeste de Grom&#x27;gol)</p>
+        <p class="dg-meta"><span>jefes sin publicar</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/kroldok.html" data-band="30-45">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/dungeons/kroldok.png" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">40–45</span>
+        <span class="dg-flag new">nueva</span>
+      </div>
+      <div class="dg-body">
+        <h3>Bastión Krol&#x27;dok</h3>
+        <p class="dg-zone">Clarofluvial</p>
+        <p class="dg-meta"><span>jefes sin publicar</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/maraudon.html" data-band="30-45">
+      <div class="dg-thumb"><div class="dg-img emblem" aria-hidden="true">M</div>
+        <span class="dg-level">40–50</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>Maraudon</h3>
+        <p class="dg-zone">Feralas</p>
+        <p class="dg-meta"><span>6 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/zul-farrak.html" data-band="30-45">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/maps/dungeon-zul-farrak.jpg" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">40–50</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>Zul&#x27;Farrak</h3>
+        <p class="dg-zone">Tanaris</p>
+        <p class="dg-meta"><span>7 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
     </div>
-  </a>
-  <a class="dcard" href="mazmorras/ruinas-lordaeron.html">
-    <img class="card-thumb" src="../assets/dungeons/ruinas-lordaeron.png" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>Ruinas de Lordaeron</h3>
-      <p class="meta">15–20 · Claros de Tirisfal</p>
-      <p class="count">jefes sin publicar</p>
+  </section>
+  <section class="dg-group" data-band="45-60">
+    <h3 class="dg-group-title">Niveles 45 a 60 <span>9</span></h3>
+    <div class="dg-grid">
+    <a class="dg-card" href="mazmorras/atal-hakkar.html" data-band="45-60">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/maps/dungeon-atal-hakkar.jpg" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">45–55</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>El Templo de Atal&#x27;Hakkar</h3>
+        <p class="dg-zone">Pantano de las Penas</p>
+        <p class="dg-meta"><span>5 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/alcaz.html" data-band="45-60">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/dungeons/alcaz.png" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">48–53</span>
+        <span class="dg-flag new">nueva</span>
+      </div>
+      <div class="dg-body">
+        <h3>Prisión de Alcaz</h3>
+        <p class="dg-zone">Isla de Alcaz, Marjal Revolcafango</p>
+        <p class="dg-meta"><span>jefes sin publicar</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/profundidades-rocanegra.html" data-band="45-60">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/maps/dungeon-profundidades-rocanegra.jpg" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">48–60</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>Profundidades de Roca Negra</h3>
+        <p class="dg-zone">Garganta de Fuego</p>
+        <p class="dg-meta"><span>5 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/cumbre-rocanegra.html" data-band="45-60">
+      <div class="dg-thumb"><div class="dg-img emblem" aria-hidden="true">C</div>
+        <span class="dg-level">52–60</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>Cumbre de Roca Negra</h3>
+        <p class="dg-zone">Garganta de Fuego</p>
+        <p class="dg-meta"><span>8 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/la-masacre.html" data-band="45-60">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/maps/dungeon-la-masacre.jpg" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">54–60</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>La Masacre</h3>
+        <p class="dg-zone">Feralas</p>
+        <p class="dg-meta"><span>8 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/stratholme.html" data-band="45-60">
+      <div class="dg-thumb"><div class="dg-img emblem" aria-hidden="true">S</div>
+        <span class="dg-level">55–60</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>Stratholme</h3>
+        <p class="dg-zone">Tierras de la Peste del Este</p>
+        <p class="dg-meta"><span>7 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/scholomance.html" data-band="45-60">
+      <div class="dg-thumb"><div class="dg-img emblem" aria-hidden="true">S</div>
+        <span class="dg-level">55–60</span>
+        
+      </div>
+      <div class="dg-body">
+        <h3>Scholomance</h3>
+        <p class="dg-zone">Tierras de la Peste del Oeste</p>
+        <p class="dg-meta"><span>7 jefes</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/faucenegra.html" data-band="45-60">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/dungeons/faucenegra.png" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">55–60</span>
+        <span class="dg-flag new">nueva</span>
+      </div>
+      <div class="dg-body">
+        <h3>Bastión Faucenegra</h3>
+        <p class="dg-zone">Azshara</p>
+        <p class="dg-meta"><span>jefes sin publicar</span><span>5 jugadores</span></p>
+      </div>
+    </a>
+    <a class="dg-card" href="mazmorras/bancal-creador.html" data-band="45-60">
+      <div class="dg-thumb"><img class="dg-img" src="../assets/dungeons/bancal-creador.png" alt="" width="400" height="225" loading="lazy">
+        <span class="dg-level">58–60</span>
+        <span class="dg-flag new">nueva</span>
+      </div>
+      <div class="dg-body">
+        <h3>Bancal del Creador</h3>
+        <p class="dg-zone">Cráter de Un&#x27;Goro</p>
+        <p class="dg-meta"><span>jefes sin publicar</span><span>5 jugadores</span></p>
+      </div>
+    </a>
     </div>
-  </a>
-  <a class="dcard" href="mazmorras/colmillo-oscuro.html">
-    <div class="card-thumb empty" aria-hidden="true"></div>
-    <div class="dcard-body">
-      <h3>Castillo de Colmillo Oscuro</h3>
-      <p class="meta">15–25 · Bosque de Argénteos</p>
-      <p class="count">5 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/cuevas-lamentos.html">
-    <img class="card-thumb" src="../assets/maps/dungeon-cuevas-lamentos.jpg" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>Cuevas de los Lamentos</h3>
-      <p class="meta">15–25 · Los Baldíos</p>
-      <p class="count">6 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/brazanegra.html">
-    <div class="card-thumb empty" aria-hidden="true"></div>
-    <div class="dcard-body">
-      <h3>Cavernas de Brazanegra</h3>
-      <p class="meta">20–27 · Valle de Tuercespina</p>
-      <p class="count">6 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/las-mazmorras.html">
-    <img class="card-thumb" src="../assets/maps/dungeon-las-mazmorras.jpg" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>Las Mazmorras</h3>
-      <p class="meta">20–30 · Ciudad de Ventormenta</p>
-      <p class="count">4 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/gnomeregan.html">
-    <div class="card-thumb empty" aria-hidden="true"></div>
-    <div class="dcard-body">
-      <h3>Gnomeregan</h3>
-      <p class="meta">24–34 · Kharanos, Dun Morogh</p>
-      <p class="count">5 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/excavacion.html">
-    <img class="card-thumb" src="../assets/dungeons/excavacion.png" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>Excavación</h3>
-      <p class="meta">24–29 · Los Humedales (Excavación de Whelgar)</p>
-      <p class="count">jefes sin publicar</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/horado-rajacieno.html">
-    <img class="card-thumb" src="../assets/maps/dungeon-horado-rajacieno.jpg" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>Horado Rajacieno</h3>
-      <p class="meta">25–35 · Los Baldíos</p>
-      <p class="count">5 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/monasterio-escarlata.html">
-    <div class="card-thumb empty" aria-hidden="true"></div>
-    <div class="dcard-body">
-      <h3>Monasterio Escarlata</h3>
-      <p class="meta">26–44 · Claros de Tirisfal</p>
-      <p class="count">6 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/dalaran.html">
-    <img class="card-thumb" src="../assets/dungeons/dalaran.png" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>Ciudad de Dalaran</h3>
-      <p class="meta">28–33 · Montañas de Alterac</p>
-      <p class="count">jefes sin publicar</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/zahurda-rojocieno.html">
-    <img class="card-thumb" src="../assets/maps/dungeon-zahurda-rojocieno.jpg" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>Zahúrda Rojocieno</h3>
-      <p class="meta">35–45 · Los Baldíos</p>
-      <p class="count">4 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/uldaman.html">
-    <div class="card-thumb empty" aria-hidden="true"></div>
-    <div class="dcard-body">
-      <h3>Uldaman</h3>
-      <p class="meta">35–45 · Las Tierras Baldías</p>
-      <p class="count">6 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/ciudad-sumergida.html">
-    <img class="card-thumb" src="../assets/dungeons/ciudad-sumergida.png" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>La Ciudad Sumergida</h3>
-      <p class="meta">35–40 · Vega de Tuercespina (oeste de Grom&#x27;gol)</p>
-      <p class="count">jefes sin publicar</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/kroldok.html">
-    <img class="card-thumb" src="../assets/dungeons/kroldok.png" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>Bastión Krol&#x27;dok</h3>
-      <p class="meta">40–45 · Clarofluvial</p>
-      <p class="count">jefes sin publicar</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/maraudon.html">
-    <div class="card-thumb empty" aria-hidden="true"></div>
-    <div class="dcard-body">
-      <h3>Maraudon</h3>
-      <p class="meta">40–50 · Feralas</p>
-      <p class="count">6 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/zul-farrak.html">
-    <img class="card-thumb" src="../assets/maps/dungeon-zul-farrak.jpg" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>Zul&#x27;Farrak</h3>
-      <p class="meta">40–50 · Tanaris</p>
-      <p class="count">7 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/atal-hakkar.html">
-    <img class="card-thumb" src="../assets/maps/dungeon-atal-hakkar.jpg" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>El Templo de Atal&#x27;Hakkar</h3>
-      <p class="meta">45–55 · Pantano de las Penas</p>
-      <p class="count">5 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/alcaz.html">
-    <img class="card-thumb" src="../assets/dungeons/alcaz.png" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>Prisión de Alcaz</h3>
-      <p class="meta">48–53 · Isla de Alcaz, Marjal Revolcafango</p>
-      <p class="count">jefes sin publicar</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/profundidades-rocanegra.html">
-    <img class="card-thumb" src="../assets/maps/dungeon-profundidades-rocanegra.jpg" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>Profundidades de Roca Negra</h3>
-      <p class="meta">48–60 · Garganta de Fuego</p>
-      <p class="count">5 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/cumbre-rocanegra.html">
-    <div class="card-thumb empty" aria-hidden="true"></div>
-    <div class="dcard-body">
-      <h3>Cumbre de Roca Negra</h3>
-      <p class="meta">52–60 · Garganta de Fuego</p>
-      <p class="count">8 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/la-masacre.html">
-    <img class="card-thumb" src="../assets/maps/dungeon-la-masacre.jpg" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>La Masacre</h3>
-      <p class="meta">54–60 · Feralas</p>
-      <p class="count">8 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/stratholme.html">
-    <div class="card-thumb empty" aria-hidden="true"></div>
-    <div class="dcard-body">
-      <h3>Stratholme</h3>
-      <p class="meta">55–60 · Tierras de la Peste del Este</p>
-      <p class="count">7 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/scholomance.html">
-    <div class="card-thumb empty" aria-hidden="true"></div>
-    <div class="dcard-body">
-      <h3>Scholomance</h3>
-      <p class="meta">55–60 · Tierras de la Peste del Oeste</p>
-      <p class="count">7 jefes</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/faucenegra.html">
-    <img class="card-thumb" src="../assets/dungeons/faucenegra.png" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>Bastión Faucenegra</h3>
-      <p class="meta">55–60 · Azshara</p>
-      <p class="count">jefes sin publicar</p>
-    </div>
-  </a>
-  <a class="dcard" href="mazmorras/bancal-creador.html">
-    <img class="card-thumb" src="../assets/dungeons/bancal-creador.png" alt="" width="300" height="169">
-    <div class="dcard-body">
-      <h3>Bancal del Creador</h3>
-      <p class="meta">58–60 · Cráter de Un&#x27;Goro</p>
-      <p class="count">jefes sin publicar</p>
-    </div>
-  </a>
+  </section>
 </div>
 
-<h2 id="tramos">Las 28, por tramos</h2>
+<h2 id="tramos">Vistazo rápido en tabla</h2>
+<p class="footnote">La misma información de las tarjetas, en una sola tabla y con una nota de sacerdote por mazmorra. Útil para imprimir o para consultar de un tirón.</p>
+<details class="collapse">
+  <summary>Todas las mazmorras, tramo por tramo</summary>
+  <div class="body">
+
 
 <div class="tbl">
 <table>
@@ -342,6 +458,9 @@ hacer el sacerdote dentro. Las nueve nuevas llevan además su nota de acceso.</p
 </table>
 </div>
 
+  </div>
+</details>
+
 <h2 id="curar">Reglas de oro para curar en mazmorra</h2>
 <ol class="steps">
   <li><strong>Dispensa antes de curar.</strong> Quitar una enfermedad o una maldición es maná que no gastas y
@@ -384,6 +503,26 @@ hacer el sacerdote dentro. Las nueve nuevas llevan además su nota de acceso.</p
     </ul>
   </div>
 </div>
+
+<script>
+(function(){
+  "use strict";
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.dg-filter'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.dg-group'));
+  if (!buttons.length) return;
+  function apply(filter){
+    groups.forEach(function(group){
+      group.hidden = filter !== 'all' && group.getAttribute('data-band') !== filter;
+    });
+    buttons.forEach(function(button){
+      button.classList.toggle('is-on', button.getAttribute('data-filter') === filter);
+    });
+  }
+  buttons.forEach(function(button){
+    button.addEventListener('click', function(){ apply(button.getAttribute('data-filter')); });
+  });
+})();
+</script>
   </main>
 </div>
 

@@ -245,3 +245,34 @@ figure.hero figcaption{font-family:var(--ui);font-size:.68rem;letter-spacing:.05
 .spell-ref.plain{color:var(--parch);border-bottom-style:dashed;border-bottom-color:var(--edge-soft)}
 .spell-ico{width:18px;height:18px;border-radius:2px;border:1px solid var(--edge);object-fit:cover;background:#0d0a06;vertical-align:-3px}
 @media print{.spell-ref{border-bottom:0}}
+
+/* --- catálogo de mazmorras: filtros + tarjetas --- */
+.dindex{margin:1.2rem 0 2rem}
+.dg-filters{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.4rem;padding-bottom:.9rem;border-bottom:1px solid var(--edge-soft)}
+.dg-filter{font-family:var(--ui);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--parch-dim);background:linear-gradient(180deg,#241b0e,#171208);border:1px solid var(--edge-soft);border-radius:2px;padding:.4rem .7rem;cursor:pointer}
+.dg-filter em{font-style:normal;color:var(--gold-dim);margin-left:.35rem}
+.dg-filter:hover{color:var(--gold-soft);border-color:var(--edge)}
+.dg-filter.is-on{color:#0f0b06;background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-color:var(--gold-dim);font-weight:700}
+.dg-filter.is-on em{color:#3a2c15}
+.dg-group{margin:0 0 1.8rem}
+.dg-group-title{display:flex;align-items:center;gap:.55rem;margin:0 0 .8rem;font-size:1rem;color:var(--gold);font-variant:small-caps;letter-spacing:.04em}
+.dg-group-title span{font-family:var(--ui);font-size:.66rem;letter-spacing:.1em;color:var(--gold-dim);border:1px solid var(--edge-soft);border-radius:10px;padding:.05rem .45rem}
+.dg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:1rem;align-items:stretch}
+.dg-card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;background:linear-gradient(180deg,#231b0f,#15110a);border:1px solid var(--edge-soft);border-radius:4px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease}
+.dg-card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(241,221,167,.05)}
+.dg-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.dg-thumb{position:relative;background:#0b0905}
+.dg-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.dg-img.emblem{display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:2.6rem;color:var(--gold-dim);background:radial-gradient(circle at 45% 35%,#2b2113,#0b0905 78%)}
+.dg-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,5,.05) 45%,rgba(10,8,5,.85) 100%)}
+.dg-level{position:absolute;top:.5rem;left:.5rem;z-index:2;font-family:var(--ui);font-size:.66rem;font-weight:700;letter-spacing:.06em;color:#120e07;background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-radius:2px;padding:.12rem .45rem}
+.dg-flag{position:absolute;top:.5rem;right:.5rem;z-index:2;font-family:var(--ui);font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;padding:.1rem .4rem;border:1px solid}
+.dg-flag.new{color:#e6dcff;background:rgba(75,63,114,.85);border-color:#9482c9}
+.dg-flag.faction{color:#ffd9c9;background:rgba(120,40,25,.8);border-color:#b0573a;top:2.1rem}
+.dg-body{padding:.8rem .85rem .9rem;display:flex;flex-direction:column;gap:.2rem;flex:1}
+.dg-body h3{margin:0;font-size:1.02rem;color:var(--gold-soft);font-variant:small-caps;letter-spacing:.02em;line-height:1.2}
+.dg-card:hover h3{color:#fff3d2}
+.dg-zone{margin:0;font-size:.8rem;color:var(--parch-faint)}
+.dg-meta{margin:.45rem 0 0;display:flex;gap:.5rem;flex-wrap:wrap;font-family:var(--ui);font-size:.64rem;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-dim)}
+.dg-meta span{border-top:1px solid var(--edge-soft);padding-top:.35rem}
+@media print{.dg-filters{display:none}.dg-card{break-inside:avoid;box-shadow:none}}
