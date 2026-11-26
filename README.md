@@ -79,8 +79,7 @@ client restarted or a logout/login.
 
 | Guide | What it covers |
 | --- | --- |
-| [`docs/guia-pvp-sacerdote-sombras.md`](docs/guia-pvp-sacerdote-sombras.md) | JcJ guide for a Shadow Priest on a Forever realm, in Spanish with Blizzard's official spell names: talent build, rotation, control chains, defensives, burst, mana, matchups, battlegrounds, open world, gear, consumables, common mistakes, a four-week practice plan and an English-to-Spanish glossary. |
-| [`docs/guia-pvp-sacerdote-sombras.html`](docs/guia-pvp-sacerdote-sombras.html) | The same guide as **one self-contained HTML file**, skinned like the game client UI: the real client spell icons, official battleground maps, a quest-log index, collapsible panels and a print stylesheet. Every image is embedded as a `data:` URI, so this single file needs no `assets/` folder and no network: copy it anywhere, double click it. |
+| [`docs/Guia-JcJ-Sacerdote-de-las-Sombras.html`](docs/Guia-JcJ-Sacerdote-de-las-Sombras.html) | The same guide as **one self-contained HTML file**, skinned like the game client UI: the real client spell icons, official battleground maps, a quest-log index, collapsible panels and a print stylesheet. Every image is embedded as a `data:` URI, so this single file needs no `assets/` folder and no network: copy it anywhere, double click it. |
 
 The guide speaks the client's own Spanish: **Explosión mental** (Mind Blast), **Despelleje mental**
 (Mind Flay), **Palabra de las Sombras: dolor**, **Peste devoradora**, **Alarido psíquico**, **Forma de las
@@ -91,7 +90,7 @@ game ships), never from a hand translation.
 
 ```text
 tools/templates/guia-jcj.template.html              editable HTML, points at docs/assets/ (small diffs)
-docs/guia-pvp-sacerdote-sombras.html                THE guide: same page, images inlined (~743 KB)
+docs/Guia-JcJ-Sacerdote-de-las-Sombras.html         THE guide (the only one): images inlined (~744 KB)
 tools/build_guide.py                                template + assets -> single file
 docs/assets/
   build_icons.py         fetches every official name + icon and writes the manifest
@@ -103,7 +102,7 @@ docs/assets/
 Edit the **template**, then rebuild the single file:
 
 ```bash
-python3 tools/build_guide.py                 # template + assets -> docs/guia-...html
+python3 tools/build_guide.py                 # template + assets -> docs/Guia-JcJ-...html
 python3 docs/assets/build_icons.py           # refresh names/icons (needs network once)
 ```
 

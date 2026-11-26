@@ -5,7 +5,7 @@ partidas en WoW: Forever (cliente `1.60.1`, interfaz `16001`, lanzado el 4 de
 noviembre de 2026): build, rotación, control, defensa, estallido, matchups, campos de batalla,
 mundo abierto, gear, consumables, errores típicos y un plan de práctica.
 
-**Versión con iconos y mapas:** [`guia-pvp-sacerdote-sombras.html`](guia-pvp-sacerdote-sombras.html) (iconos de hechizo del cliente y mapas de los campos de batalla)
+**Versión con iconos y mapas:** [`docs/Guia-JcJ-Sacerdote-de-las-Sombras.html`](../../docs/Guia-JcJ-Sacerdote-de-las-Sombras.html) (iconos de hechizo del cliente y mapas de los campos de batalla)
 
 **Fecha de redacción:** 2026-11-24 · **Versión del juego:** 1.60.1 (build 1.60.1.71037)
 

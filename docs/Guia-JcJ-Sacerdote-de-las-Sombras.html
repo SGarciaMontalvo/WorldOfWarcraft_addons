@@ -264,6 +264,7 @@ ol.steps > li::before{content:counter(s);position:absolute;left:0;top:.05rem;wid
 @media print{#img-warning{display:none!important}}
 
 
+.asset-status.build-stamp{background:rgba(216,178,92,.10);color:var(--gold-soft);border-bottom-color:var(--edge-soft);font-size:.7rem;letter-spacing:.06em}
 /* --- Barra de estado de las imagenes --- */
 .asset-status{
   font-family:var(--ui);font-size:.74rem;letter-spacing:.04em;
@@ -314,6 +315,7 @@ ol.steps > li::before{content:counter(s);position:absolute;left:0;top:.05rem;wid
     <button class="wow-btn" type="button" id="printBtn">Imprimir</button>
   </header>
 
+  <div class="asset-status build-stamp" id="build-stamp">Versión 3 · compilada el 26/11/2026 17:11 · build 0150be8c · 58 imágenes incrustadas · si esta línea no aparece, el archivo está obsoleto</div>
   <div id="asset-status" class="asset-status" role="status" aria-live="polite">Comprobando imágenes…</div>
   <div class="progress-rail" role="presentation"><div class="progress-fill" id="progressFill"></div></div>
 
