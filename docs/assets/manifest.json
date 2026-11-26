@@ -1,0 +1,316 @@
+{
+  "source": {
+    "names": "Wowhead tooltip API, locale=6 (esES): la localización oficial de Blizzard",
+    "icons": "https://wow.zamimg.com/images/wow/icons/large/{icon}.jpg",
+    "maps": "https://wow.zamimg.com/images/wow/maps/enus/original/<zoneId>.jpg",
+    "copyright": "Iconos y mapas son (c) Blizzard Entertainment; aquí se usan como material de consulta personal."
+  },
+  "spells": {
+    "blackout": {
+      "id": 15326,
+      "es": "Desmayo",
+      "icon": "spell_shadow_gathershadows",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/blackout.jpg",
+      "bytes": 1820
+    },
+    "darkness": {
+      "id": 15310,
+      "es": "Oscuridad",
+      "icon": "spell_shadow_twilight",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/darkness.jpg",
+      "bytes": 1258
+    },
+    "devouringplague": {
+      "id": 2944,
+      "es": "Peste devoradora",
+      "icon": "spell_shadow_blackplague",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/devouringplague.jpg",
+      "bytes": 1937
+    },
+    "fade": {
+      "id": 586,
+      "es": "Desvanecerse",
+      "icon": "spell_magic_lesserinvisibilty",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/fade.jpg",
+      "bytes": 1625
+    },
+    "improvedmindblast": {
+      "id": 15316,
+      "es": "Explosión mental mejorada",
+      "icon": "spell_shadow_unholyfrenzy",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/improvedmindblast.jpg",
+      "bytes": 2057
+    },
+    "improvedpsychicscream": {
+      "id": 15448,
+      "es": "Alarido psíquico mejorado",
+      "icon": "spell_shadow_psychicscream",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/improvedpsychicscream.jpg",
+      "bytes": 1714
+    },
+    "improvedpwshield": {
+      "id": 14769,
+      "es": "Palabra de poder mejorada: escudo",
+      "icon": "spell_holy_powerwordshield",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/improvedpwshield.jpg",
+      "bytes": 2165
+    },
+    "improvedswpain": {
+      "id": 15317,
+      "es": "Palabra de las Sombras: dolor mejorada",
+      "icon": "spell_shadow_shadowwordpain",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/improvedswpain.jpg",
+      "bytes": 2338
+    },
+    "innerfire": {
+      "id": 588,
+      "es": "Fuego interno",
+      "icon": "spell_holy_innerfire",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/innerfire.jpg",
+      "bytes": 1687
+    },
+    "innerfocus": {
+      "id": 14751,
+      "es": "Enfoque interno",
+      "icon": "spell_frost_windwalkon",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/innerfocus.jpg",
+      "bytes": 2338
+    },
+    "manaburn": {
+      "id": 8129,
+      "es": "Quemar maná",
+      "icon": "spell_shadow_manaburn",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/manaburn.jpg",
+      "bytes": 1859
+    },
+    "meditation": {
+      "id": 14777,
+      "es": "Meditación",
+      "icon": "spell_nature_sleep",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/meditation.jpg",
+      "bytes": 1580
+    },
+    "mentalagility": {
+      "id": 14781,
+      "es": "Agilidad mental",
+      "icon": "ability_hibernation",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/mentalagility.jpg",
+      "bytes": 1266
+    },
+    "mentalstrength": {
+      "id": 18555,
+      "es": "Fuerza mental",
+      "icon": "spell_nature_enchantarmor",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/mentalstrength.jpg",
+      "bytes": 1740
+    },
+    "mindblast": {
+      "id": 8092,
+      "es": "Explosión mental",
+      "icon": "spell_shadow_unholyfrenzy",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/mindblast.jpg",
+      "bytes": 2057
+    },
+    "mindflay": {
+      "id": 15407,
+      "es": "Despelleje mental",
+      "icon": "spell_shadow_siphonmana",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/mindflay.jpg",
+      "bytes": 2114
+    },
+    "mindvision": {
+      "id": 2096,
+      "es": "Visión mental",
+      "icon": "spell_holy_mindvision",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/mindvision.jpg",
+      "bytes": 2016
+    },
+    "psychicscream": {
+      "id": 8122,
+      "es": "Alarido psíquico",
+      "icon": "spell_shadow_psychicscream",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/psychicscream.jpg",
+      "bytes": 1714
+    },
+    "pwfortitude": {
+      "id": 21562,
+      "es": "Rezo de entereza",
+      "icon": "spell_holy_prayeroffortitude",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/pwfortitude.jpg",
+      "bytes": 1645
+    },
+    "pwshield": {
+      "id": 17,
+      "es": "Palabra de poder: escudo",
+      "icon": "spell_holy_powerwordshield",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/pwshield.jpg",
+      "bytes": 2165
+    },
+    "shadowfiend": {
+      "id": 34433,
+      "es": "Maligno de las Sombras",
+      "icon": "spell_shadow_shadowfiend",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/shadowfiend.jpg",
+      "bytes": 1979
+    },
+    "shadowfocus": {
+      "id": 15330,
+      "es": "Enfoque de las Sombras",
+      "icon": "spell_shadow_burningspirit",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/shadowfocus.jpg",
+      "bytes": 1815
+    },
+    "shadowform": {
+      "id": 15473,
+      "es": "Forma de las Sombras",
+      "icon": "spell_shadow_shadowform",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/shadowform.jpg",
+      "bytes": 1640
+    },
+    "shadowweaving": {
+      "id": 15332,
+      "es": "Tejido de las Sombras",
+      "icon": "spell_shadow_blackplague",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/shadowweaving.jpg",
+      "bytes": 1937
+    },
+    "silence": {
+      "id": 15487,
+      "es": "Silencio",
+      "icon": "spell_shadow_impphaseshift",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/silence.jpg",
+      "bytes": 2319
+    },
+    "silentresolve": {
+      "id": 14785,
+      "es": "Resolución silenciosa",
+      "icon": "spell_nature_manaregentotem",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/silentresolve.jpg",
+      "bytes": 2084
+    },
+    "swdeath": {
+      "id": 32379,
+      "es": "Palabra de las Sombras: muerte",
+      "icon": "spell_shadow_demonicfortitude",
+      "source": "retail",
+      "based_on": null,
+      "file": "assets/icons/swdeath.jpg",
+      "bytes": 2185
+    },
+    "swpain": {
+      "id": 589,
+      "es": "Palabra de las Sombras: dolor",
+      "icon": "spell_shadow_shadowwordpain",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/swpain.jpg",
+      "bytes": 2338
+    },
+    "vampiricembrace": {
+      "id": 15286,
+      "es": "Abrazo vampírico",
+      "icon": "spell_shadow_unsummonbuilding",
+      "source": "classic",
+      "based_on": null,
+      "file": "assets/icons/vampiricembrace.jpg",
+      "bytes": 2141
+    },
+    "improvedmindflay": {
+      "id": 1225139,
+      "es": "Despelleje mental mejorado",
+      "icon": "spell_shadow_siphonmana",
+      "source": "derived",
+      "based_on": "Despelleje mental",
+      "file": "assets/icons/improvedmindflay.jpg",
+      "bytes": 2114
+    },
+    "devouringcontagion": {
+      "id": 1309950,
+      "es": "Contagio devorador",
+      "icon": "spell_shadow_blackplague",
+      "source": "derived",
+      "based_on": "Peste devoradora",
+      "file": "assets/icons/devouringcontagion.jpg",
+      "bytes": 1937
+    },
+    "earlydemise": {
+      "id": 1310076,
+      "es": "Muerte temprana",
+      "icon": "spell_shadow_demonicfortitude",
+      "source": "derived",
+      "based_on": "Palabra de las Sombras: muerte",
+      "file": "assets/icons/earlydemise.jpg",
+      "bytes": 2185
+    },
+    "darkinspiration": {
+      "id": 1326159,
+      "es": "Inspiración oscura",
+      "icon": "spell_shadow_burningspirit",
+      "source": "derived",
+      "based_on": "Enfoque de las Sombras",
+      "file": "assets/icons/darkinspiration.jpg",
+      "bytes": 1815
+    },
+    "twindisciplines": {
+      "id": 1225132,
+      "es": "Disciplinas gemelas",
+      "icon": "spell_holy_magicalsentry",
+      "source": "derived",
+      "based_on": "talento de Disciplina",
+      "file": "assets/icons/twindisciplines.jpg",
+      "bytes": 2139
+    }
+  }
+}

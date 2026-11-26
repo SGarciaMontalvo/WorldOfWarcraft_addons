@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de JcJ · Sacerdote de las Sombras · WoW: Forever</title>
+<meta name="description" content="Guía completa de JcJ (PvP) para Sacerdote de las Sombras en WoW: Forever 1.60.1, con los nombres oficiales en castellano de Blizzard, iconos de hechizo del cliente y mapas de los campos de batalla.">
+<style>
+/* ============================================================
+   WoW: Forever — hoja de estilo de la guía
+   Paleta de los marcos del cliente (obsidiana, pergamino, oro),
+   con los iconos y mapas oficiales servidos desde assets/.
+   Sin recursos externos: todo viaja dentro de docs/.
+   ============================================================ */
+:root{
+  --bg:#0a0805;
+  --panel:#191308;
+  --panel-2:#221a0e;
+  --edge:#5d4720;
+  --edge-soft:#3c2e16;
+  --gold:#d8b25c;
+  --gold-soft:#f1dda7;
+  --gold-dim:#9a7c38;
+  --parch:#e7d7b2;
+  --parch-dim:#b3a180;
+  --parch-faint:#8a7a5e;
+  --hp:#3f8f3f;
+  --mana:#2f5fa8;
+  --danger:#b02a2a;
+  --danger-soft:#e0574f;
+  --ok:#8fb84f;
+  --ok-soft:#b9d98a;
+  --warn:#d8a33c;
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+  --ui:"Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono","DejaVu Sans Mono",Consolas,monospace;
+  --r:3px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #1a1409 0%, transparent 60%),
+    radial-gradient(900px 600px at 600% 100%, #14100a 0%, transparent 55%),
+    var(--bg);
+  color:var(--parch);
+  font-family:var(--serif);
+  font-size:16px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+.skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--gold);color:var(--bg);padding:.6rem 1rem;font-family:var(--ui);font-weight:700}
+.skip:focus{left:.5rem;top:.5rem}
+a{color:var(--gold-soft);text-underline-offset:3px}
+a:hover{color:#fff2cf}
+:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+
+/* --- Marco de ventana --- */
+.frame{
+  max-width:1680px;margin:1.4rem auto;background:linear-gradient(180deg,#241c10 0%,#14100a 100%);
+  border:1px solid var(--edge);border-radius:var(--r);position:relative;overflow:hidden;
+  box-shadow:0 0 0 1px #000, 0 0 0 3px rgba(216,178,92,.10), 0 24px 70px rgba(0,0,0,.75);
+}
+.frame::before,.frame::after{content:"";position:absolute;pointer-events:none;width:14px;height:14px;border:1px solid var(--gold-dim);opacity:.75}
+.frame::before{top:6px;left:6px;border-right:0;border-bottom:0}
+.frame::after{bottom:6px;right:6px;border-left:0;border-top:0}
+
+.titlebar{
+  display:flex;align-items:center;gap:1rem;padding:.85rem 1.1rem;
+  background:linear-gradient(180deg,#3a2c15 0%,#241b0e 60%,#1a1409 100%);
+  border-bottom:1px solid var(--edge-soft);
+  box-shadow:inset 0 1px 0 rgba(241,221,167,.14), 0 2px 0 #000;
+}
+.crest{flex:0 0 auto;width:46px;height:46px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
+.titlebar h1{margin:0;font-size:1.32rem;letter-spacing:.02em;color:var(--gold-soft);font-variant:small-caps;text-shadow:0 1px 0 #000}
+.titlebar .sub{margin:.1rem 0 0;font-family:var(--ui);font-size:.76rem;color:var(--parch-faint);letter-spacing:.06em;text-transform:uppercase}
+.titlebar .spacer{flex:1}
+.wow-btn{
+  font-family:var(--ui);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--gold-soft);
+  background:linear-gradient(180deg,#3b2d16,#241a0c);border:1px solid var(--edge);border-radius:2px;
+  padding:.42rem .85rem;cursor:pointer;box-shadow:inset 0 1px 0 rgba(241,221,167,.18),0 2px 0 #000;
+}
+.wow-btn:hover{background:linear-gradient(180deg,#4a3919,#2c2010);color:#fff4d6}
+.wow-btn:active{transform:translateY(1px)}
+.progress-rail{height:6px;background:#0b0805;border-bottom:1px solid var(--edge-soft)}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#6d5419,var(--gold));transition:width .12s linear}
+
+/* --- Columnas --- */
+.window-body{display:grid;grid-template-columns:252px minmax(0,1fr) 296px;align-items:start}
+@media (max-width:1240px){.window-body{grid-template-columns:230px minmax(0,1fr)}.side-right{grid-column:1/-1;border-left:0;border-top:1px solid var(--edge-soft)}}
+@media (max-width:900px){.window-body{grid-template-columns:1fr}.side-left{border-right:0;border-bottom:1px solid var(--edge-soft)}}
+.side{padding:1rem .95rem;background:linear-gradient(180deg,rgba(34,26,14,.75),rgba(18,14,8,.75))}
+.side-left{border-right:1px solid var(--edge-soft)}
+.side-right{border-left:1px solid var(--edge-soft)}
+.side h2{
+  font-family:var(--ui);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dim);
+  margin:0 0 .7rem;font-weight:700;display:flex;align-items:center;gap:.5rem;
+}
+.side h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge-soft),transparent)}
+.toc{list-style:none;margin:0;padding:0;font-family:var(--ui);font-size:.82rem}
+.toc a{display:block;padding:.28rem .5rem;color:var(--parch-dim);text-decoration:none;border-left:2px solid transparent;border-radius:0 2px 2px 0}
+.toc a:hover{color:var(--gold-soft);background:rgba(216,178,92,.07)}
+.toc a.active{color:var(--gold-soft);border-left-color:var(--gold);background:rgba(216,178,92,.12)}
+.toc .lvl2{padding-left:1.4rem;font-size:.78rem}
+
+/* --- Contenido --- */
+main{padding:1.4rem 1.7rem 2.6rem;min-width:0}
+main > p:first-child{margin-top:0}
+h2.sec{font-size:1.5rem;color:var(--gold-soft);margin:2.2rem 0 .2rem;font-variant:small-caps;letter-spacing:.03em;text-shadow:0 1px 0 #000;display:flex;align-items:center;gap:.6rem}
+h2.sec::before{content:"◆";color:var(--gold-dim);font-size:.7em;transform:translateY(-.1em)}
+h2.sec + .rule{height:1px;background:linear-gradient(90deg,var(--edge),transparent);margin:.45rem 0 1rem}
+h3{font-size:1.14rem;color:var(--gold);margin:1.6rem 0 .5rem;font-variant:small-caps}
+h4{font-size:1rem;color:var(--parch);margin:1.1rem 0 .4rem;font-family:var(--ui);letter-spacing:.02em}
+p{margin:.65rem 0}
+ul,ol{margin:.6rem 0 .6rem 1.2rem;padding:0}
+li{margin:.3rem 0}
+strong{color:#f7ead0}
+em.official{color:var(--gold-soft);font-style:normal}
+code{font-family:var(--mono);font-size:.86em;background:#100d07;border:1px solid var(--edge-soft);border-radius:2px;padding:.05em .32em;color:var(--gold-soft)}
+hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--edge),transparent);margin:1.6rem 0}
+blockquote{margin:1rem 0;padding:.9rem 1.1rem;background:rgba(20,16,9,.75);border:1px solid var(--edge-soft);border-left:3px solid var(--gold-dim);border-radius:0 var(--r) var(--r) 0;color:var(--parch-dim);font-size:.95rem}
+blockquote p:first-child{margin-top:0}
+blockquote p:last-child{margin-bottom:0}
+
+/* --- Paneles --- */
+.panel{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--edge-soft);border-radius:var(--r);box-shadow:inset 0 1px 0 rgba(241,221,167,.07), 0 6px 22px rgba(0,0,0,.45);padding:1rem 1.15rem;margin:1rem 0;position:relative}
+.panel > h3:first-child,.panel > h4:first-child{margin-top:0}
+.panel-title{font-family:var(--ui);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dim);margin:0 0 .55rem;display:flex;align-items:center;gap:.55rem}
+.panel-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge-soft),transparent)}
+
+/* --- Avisos --- */
+.callout{padding:.85rem 1rem;border-radius:var(--r);margin:1rem 0;border:1px solid;font-size:.95rem}
+.callout p:first-child{margin-top:0}
+.callout p:last-child{margin-bottom:0}
+.callout .tag{display:inline-block;font-family:var(--ui);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding:.1rem .5rem;border-radius:2px;margin-bottom:.4rem;font-weight:700}
+.co-ok{background:rgba(63,143,63,.10);border-color:rgba(143,184,79,.45)}
+.co-ok .tag{background:rgba(143,184,79,.2);color:var(--ok-soft)}
+.co-legacy{background:rgba(216,163,60,.09);border-color:rgba(216,163,60,.42)}
+.co-legacy .tag{background:rgba(216,163,60,.18);color:#f0cf8e}
+.co-danger{background:rgba(176,42,42,.10);border-color:rgba(224,87,79,.45)}
+.co-danger .tag{background:rgba(224,87,79,.18);color:#f0a49e}
+
+/* --- Iconos de hechizo --- */
+.ico{
+  width:36px;height:36px;flex:0 0 auto;border-radius:2px;object-fit:cover;
+  border:1px solid var(--edge);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6), 0 2px 5px rgba(0,0,0,.6);
+  background:#0d0a06;vertical-align:middle;
+}
+.ico-lg{width:44px;height:44px}
+.spell-cell{display:flex;align-items:center;gap:.6rem}
+.spell-cell .nm{line-height:1.25}
+.spell-cell .nm b{display:block;color:var(--gold-soft);font-size:.95rem}
+
+/* --- Tablas --- */
+.table-wrap{overflow-x:auto;margin:1rem 0;border:1px solid var(--edge-soft);border-radius:var(--r);background:rgba(12,9,5,.55)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+caption{caption-side:top;text-align:left;font-family:var(--ui);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-dim);padding:.65rem .8rem;background:rgba(34,26,14,.6);border-bottom:1px solid var(--edge-soft)}
+th,td{padding:.5rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid rgba(92,72,34,.32)}
+thead th{font-family:var(--ui);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);background:linear-gradient(180deg,#2c2112,#1d160c);border-bottom:1px solid var(--edge);position:sticky;top:0}
+tbody tr:hover{background:rgba(216,178,92,.05)}
+tbody tr:last-child td{border-bottom:0}
+td strong{color:var(--gold-soft)}
+td.rank{font-family:var(--ui);font-size:.8rem;color:var(--gold-soft);white-space:nowrap}
+
+/* --- Medallones de clase --- */
+.crest-dot{
+  display:inline-flex;align-items:center;justify-content:center;width:2.05rem;height:2.05rem;border-radius:50%;
+  margin-right:.5rem;font-family:var(--ui);font-size:.6rem;font-weight:700;letter-spacing:.03em;color:#0d0a06;
+  text-shadow:0 1px 0 rgba(255,255,255,.35);border:2px solid rgba(0,0,0,.65);
+  box-shadow:0 0 0 1px var(--gold-dim), 0 2px 6px rgba(0,0,0,.7);vertical-align:middle;
+}
+.c-warrior{background:#c69b6d}.c-rogue{background:#fff468}.c-mage{background:#69ccf0}
+.c-warlock{background:#9482c9}.c-paladin{background:#f48cba}.c-druid{background:#ff7c0a}
+.c-priest{background:#f2ead6}.c-shaman{background:#3b8fd4}.c-hunter{background:#aad372}
+
+/* --- Barra de talentos --- */
+.talent-bar{display:flex;height:1.5rem;border:1px solid var(--edge);border-radius:2px;overflow:hidden;font-family:var(--ui);font-size:.66rem}
+.talent-bar div{display:flex;align-items:center;justify-content:center;color:#120e07;font-weight:700}
+.tb-disc{background:linear-gradient(180deg,#f2ead6,#c9bfa4)}
+.tb-holy{background:linear-gradient(180deg,#69ccf0,#3f8fbe)}
+.tb-shadow{background:linear-gradient(180deg,#9482c9,#5e4f8c);color:#f3eeff}
+
+/* --- Enfrentamientos --- */
+.matchups{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:.85rem;margin:1rem 0}
+.mu{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--edge-soft);border-left:3px solid var(--gold-dim);border-radius:var(--r);padding:.85rem .95rem}
+.mu h4{margin:0 0 .35rem;display:flex;align-items:center;font-size:1rem;color:var(--gold-soft)}
+.mu p{margin:.35rem 0;font-size:.89rem;color:var(--parch-dim)}
+.mu .risk{color:#f0a49e;font-size:.84rem}
+
+/* --- Cadena de control --- */
+.chain{display:flex;flex-wrap:wrap;gap:.6rem;align-items:stretch;margin:1.1rem 0}
+.chain .step{flex:1 1 150px;background:linear-gradient(180deg,#241b0e,#171208);border:1px solid var(--edge-soft);border-radius:var(--r);padding:.7rem .8rem;position:relative}
+.chain .step .n{font-family:var(--ui);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dim)}
+.chain .step .nm{font-size:.94rem;color:var(--gold-soft);margin:.2rem 0 .25rem;display:flex;align-items:center;gap:.5rem}
+.chain .step p{margin:0;font-size:.82rem;color:var(--parch-dim)}
+.chain .arrow{align-self:center;color:var(--gold-dim);font-size:1.4rem}
+
+/* --- Cooldowns --- */
+.cd-row{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0}
+.cd{position:relative;overflow:hidden;min-width:150px;background:radial-gradient(circle at 35% 25%,#3c2f16,#100c06 70%);border:1px solid var(--edge);border-radius:2px;padding:.55rem .7rem;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.55);display:flex;align-items:center;gap:.6rem}
+.cd .k{font-family:var(--ui);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim)}
+.cd .v{font-size:.95rem;color:var(--gold-soft);margin-top:.1rem}
+.cd .sweep{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.15));transform-origin:left;animation:sweep 22s linear infinite}
+.cd:nth-child(2) .sweep{animation-duration:5s}
+.cd:nth-child(3) .sweep{animation-duration:26s}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* --- Mapas de campo de batalla --- */
+.bg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin:1rem 0;align-items:start}
+.bg-card{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--edge-soft);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.bg-card figure{margin:0;position:relative;background:#0c0906}
+.bg-card img{display:block;width:100%;height:auto;aspect-ratio:1009/673;object-fit:cover}
+.bg-card figcaption{font-family:var(--ui);font-size:.72rem;letter-spacing:.06em;color:var(--parch-faint);padding:.45rem .7rem;border-top:1px solid var(--edge-soft);background:rgba(12,9,5,.6)}
+.bg-card .bg-body{padding:.8rem .9rem;flex:1}
+.bg-card h4{margin:0 0 .35rem;color:var(--gold-soft);font-size:1rem}
+.bg-card .meta{font-family:var(--ui);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dim);margin:0 0 .5rem}
+.bg-card ul{margin:.4rem 0 0 1.1rem;font-size:.88rem;color:var(--parch-dim)}
+
+/* --- Detalles plegables --- */
+details.collapse{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--edge-soft);border-radius:var(--r);margin:.7rem 0}
+details.collapse > summary{cursor:pointer;list-style:none;padding:.7rem 1rem;font-family:var(--ui);font-size:.82rem;letter-spacing:.06em;color:var(--gold-soft);display:flex;align-items:center;gap:.6rem}
+details.collapse > summary::-webkit-details-marker{display:none}
+details.collapse > summary::before{content:"▸";color:var(--gold-dim);transition:transform .15s ease;font-size:1rem}
+details.collapse[open] > summary::before{transform:rotate(90deg)}
+details.collapse > summary:hover{color:#fff3d2}
+details.collapse .body{padding:.2rem 1rem 1rem;border-top:1px solid var(--edge-soft)}
+
+/* --- Chat --- */
+.chatbar{border-top:1px solid var(--edge-soft);background:#0b0905;padding:.7rem 1.1rem;font-family:var(--ui);font-size:.84rem;line-height:1.7}
+.chatbar .line{margin:.1rem 0}
+.chatbar .say{color:#fff}
+.chatbar .ok{color:var(--ok-soft)}
+.chatbar .warn{color:var(--warn)}
+.chatbar .bad{color:var(--danger-soft)}
+.chatbar .meta{color:var(--parch-faint);font-size:.78rem;margin-top:.6rem;border-top:1px dashed var(--edge-soft);padding-top:.5rem}
+
+/* --- Listas --- */
+ul.check{list-style:none;margin-left:0;padding:0}
+ul.check li{padding-left:1.6rem;position:relative}
+ul.check li::before{content:"☐";position:absolute;left:.15rem;top:-.05rem;color:var(--gold-dim);font-size:1.05em}
+ol.steps{counter-reset:s;list-style:none;margin-left:0;padding:0}
+ol.steps > li{counter-increment:s;position:relative;padding-left:2.1rem;margin:.55rem 0}
+ol.steps > li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.55rem;height:1.55rem;display:flex;align-items:center;justify-content:center;font-family:var(--ui);font-size:.76rem;font-weight:700;color:var(--gold-soft);background:radial-gradient(circle at 35% 25%,#3c2f16,#100c06 70%);border:1px solid var(--edge);border-radius:50%}
+.skill-list{list-style:none;margin:0;padding:0;font-size:.88rem}
+.skill-list li{display:flex;gap:.55rem;align-items:center;margin:.5rem 0}
+.footnote{font-size:.86rem;color:var(--parch-faint)}
+.badge{display:inline-block;font-family:var(--ui);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;padding:.08rem .4rem;margin-left:.35rem;vertical-align:middle}
+.badge-ok{background:rgba(143,184,79,.16);color:var(--ok-soft);border:1px solid rgba(143,184,79,.4)}
+.badge-legacy{background:rgba(216,163,60,.16);color:#f0cf8e;border:1px solid rgba(216,163,60,.4)}
+.badge-derived{background:rgba(148,130,201,.18);color:#d9cffb;border:1px solid rgba(148,130,201,.45)}
+
+
+/* --- Aviso cuando las imagenes no cargan --- */
+#img-warning{
+  display:none;position:fixed;left:0;right:0;top:0;z-index:999;
+  background:linear-gradient(180deg,#7a1d1d,#4a1010);color:#ffe9e6;
+  border-bottom:2px solid #e0574f;padding:.7rem 1rem;font-family:var(--ui);font-size:.86rem;
+  box-shadow:0 4px 18px rgba(0,0,0,.6);
+}
+#img-warning strong{color:#fff}
+#img-warning code{background:rgba(0,0,0,.35);border-color:#e0574f;color:#ffe9e6}
+@media print{#img-warning{display:none!important}}
+
+
+/* --- Barra de estado de las imagenes --- */
+.asset-status{
+  font-family:var(--ui);font-size:.74rem;letter-spacing:.04em;
+  padding:.42rem 1.1rem;border-bottom:1px solid var(--edge-soft);
+  background:rgba(143,184,79,.10);color:var(--ok-soft);
+}
+.asset-status.bad{background:rgba(176,42,42,.16);color:#ffd9d4;border-bottom-color:#e0574f}
+@media print{.asset-status{display:none}}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cd .sweep{animation:none}*{transition:none!important}}
+@media print{
+  body{background:#fff;color:#111;font-size:11pt}
+  .frame{border:0;box-shadow:none;margin:0;max-width:none}
+  .side,.chatbar,.progress-rail,.titlebar .wow-btn,.skip{display:none}
+  .window-body{grid-template-columns:1fr}
+  details.collapse{break-inside:avoid}
+  details.collapse > summary{color:#111}
+  h2.sec{color:#5a3d12}
+  thead th{background:#eee;color:#111;position:static}
+  td,th{border-color:#ccc}
+  .bg-card img{max-height:9cm}
+}
+</style>
+</head>
+<body>
+<div id="img-warning" role="alert">
+  <strong>Estás viendo la plantilla, no la guía final.</strong> Las imágenes no cargan porque esta
+  página necesita la carpeta <code>docs/assets/</code> al lado. Abre
+  <code>docs/guia-pvp-sacerdote-sombras.html</code> (el archivo único, con los iconos y los mapas dentro) o ejecuta <code>python3 tools/build_guide.py</code>.
+</div>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<div class="frame">
+  <header class="titlebar">
+    <svg class="crest" viewBox="0 0 64 64" role="img" aria-label="Escudo del Sacerdote de las Sombras">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2f16"/><stop offset="1" stop-color="#14100a"/></linearGradient></defs>
+      <path d="M32 3 58 11v22c0 14-11 24-26 28C17 57 6 47 6 33V11z" fill="url(#g1)" stroke="#d8b25c" stroke-width="2"/>
+      <path d="M32 9 52 15v18c0 11-8.5 19-20 23C20.5 52 12 44 12 33V15z" fill="none" stroke="#5d4720"/>
+      <circle cx="32" cy="28" r="11" fill="none" stroke="#9482c9" stroke-width="2"/>
+      <circle cx="32" cy="28" r="4.5" fill="#0a0805" stroke="#d8b25c"/>
+      <path d="M32 39v12M26 45h12" stroke="#d8b25c" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>Sacerdote de las Sombras · Guía de JcJ</h1>
+      <p class="sub">WoW: Forever · cliente 1.60.1 · nombres oficiales en castellano</p>
+    </div>
+    <div class="spacer"></div>
+    <button class="wow-btn" type="button" id="printBtn">Imprimir</button>
+  </header>
+
+  <div id="asset-status" class="asset-status" role="status" aria-live="polite">Comprobando imágenes…</div>
+  <div class="progress-rail" role="presentation"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="window-body">
+
+    <nav class="side side-left" aria-label="Índice de la guía">
+      <h2>Índice</h2>
+      <ul class="toc" id="toc">
+        <li><a href="#resumen">0 · Resumen</a></li>
+        <li><a href="#kit">1 · Tu repertorio</a></li>
+        <li><a href="#build">2 · Talentos</a></li>
+        <li class="lvl2"><a href="#build-2">2.1 Build recomendado</a></li>
+        <li class="lvl2"><a href="#build-3">2.2 Alternativo</a></li>
+        <li class="lvl2"><a href="#build-5">2.5 Puntos de Legado</a></li>
+        <li><a href="#rotacion">3 · Rotación</a></li>
+        <li><a href="#control">4 · Control</a></li>
+        <li><a href="#defensa">5 · Defensa</a></li>
+        <li><a href="#burst">6 · Estallido</a></li>
+        <li><a href="#mana">7 · Maná</a></li>
+        <li><a href="#matchups">8 · Enfrentamientos</a></li>
+        <li><a href="#bg">9 · Campos de batalla</a></li>
+        <li><a href="#mundo">10 · Mundo abierto</a></li>
+        <li><a href="#gear">11 · Equipo y Honor</a></li>
+        <li><a href="#errores">12 · 10 errores</a></li>
+        <li><a href="#practica">13 · Plan de práctica</a></li>
+        <li><a href="#addons">14 · Addons</a></li>
+        <li><a href="#lexico">15 · Anexo en inglés</a></li>
+        <li><a href="#fuentes">16 · Fuentes</a></li>
+      </ul>
+    </nav>
+
+    <main id="contenido">
+
+      <div class="callout co-legacy">
+        <span class="tag">Cómo leer esta guía</span>
+        <p><strong>✅ Confirmado</strong>: verificado en los datos del cliente 1.60.1 o en guías de
+        Forever. <strong>🔶 Herencia clásica</strong>: mecánica de Classic/1.12 que se aplica en Forever
+        pero que no he podido confirmar en el cliente: <em>compruébala en el juego</em> antes de
+        apostar tu vida por ella.</p>
+        <p>Los nombres de hechizos y talentos son los de la <strong>localización oficial de Blizzard en
+        castellano</strong> (consultados en Wowhead con el idioma del juego en español de España), y los
+        iconos son los del cliente. Los hotfixes cambian números casi cada semana: cuando esta guía
+        contradiga tu cliente, <strong>el cliente manda</strong>.</p>
+      </div>
+
+      <h2 class="sec" id="resumen">Resumen en 60 segundos</h2>
+      <div class="rule"></div>
+
+      <div class="panel">
+        <p class="panel-title">Hoja de personaje</p>
+        <p><strong>1. Build JcJ:</strong> Disciplina 18 / Sagrado 0 / Sombras 33 (51 puntos). Las tres
+        fuentes de referencia coinciden en lo que importa: <strong>Desmayo 5/5</strong>,
+        <strong>Silencio 1/1</strong>, <strong>Alarido psíquico mejorado 2/2</strong>,
+        <strong>Forma de las Sombras 1/1</strong>, <strong>Resolución silenciosa 3/3</strong>,
+        <strong>Martirio 2/2</strong>, <strong>Disciplinas gemelas 5/5</strong>,
+        <strong>Enfoque interno 1/1</strong>.</p>
+
+        <div class="talent-bar" role="img" aria-label="Reparto de talentos: 18 Disciplina, 0 Sagrado, 33 Sombras">
+          <div class="tb-disc" style="flex:18">18 Disciplina</div>
+          <div class="tb-holy" style="flex:0.5;min-width:2px"></div>
+          <div class="tb-shadow" style="flex:33">33 Sombras</div>
+        </div>
+
+        <p><strong>2. Tu arma real es el control más los daños en el tiempo</strong>, no el daño directo.
+        Puntos de daño a todo el grupo, miedo para los cuerpo a cuerpo, silencio para los sanadores.</p>
+        <p><strong>3. Forma de las Sombras</strong> = +10 % daño de las Sombras, −50 % coste de maná,
+        −15 % daño físico recibido — <strong>pero no puedes lanzar hechizos de sanación</strong>. No
+        entres en la forma y luego te arrepientas.</p>
+        <p><strong>4. Desmayo</strong> da un 10 % de probabilidad de <strong>aturdir 3 s</strong> con tus
+        hechizos de las Sombras. Es un aturdimiento gratis que la mayoría de Sacerdotes de las Sombras no
+        usan.</p>
+        <p><strong>5. Silencia al sanador</strong>, no al sanador «a medias». El Silencio te da 5 s sin
+        sanación en el objetivo.</p>
+        <p><strong>6. Despelleje mental (−50 % de velocidad)</strong> es tu herramienta para matar a
+        distancia, más que tu hechizo de daño.</p>
+        <p><strong>7. En WoW: Forever no hay arenas ni campos de batalla con índice.</strong> El JcJ son
+        los campos de batalla, el mundo abierto y los eventos (Arena de Gurubashi).</p>
+        <p><strong>8. Los duelos se ganan con puntería, con no quedarte sin maná y por usar ni la mitad
+        de tus herramientas.</strong> La lista de errores del §12 es lo que más te va a subir el índice.</p>
+      </div>
+
+      <h2 class="sec" id="kit">1 · Tu repertorio en WoW: Forever</h2>
+      <div class="rule"></div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Hechizos, con su nombre oficial y su icono</caption>
+          <thead><tr><th>Hechizo</th><th>Qué hace</th><th>Uso en JcJ</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/mindblast.jpg" alt="" width="36" height="36"><div class="nm"><b>Explosión mental</b></div></div></td>
+              <td>Daño de las Sombras instantáneo con <strong>tiempo de reutilización</strong> (reducido 2,5 s por rango de <em class="official">Explosión mental mejorada</em>)</td>
+              <td>Tu estallido principal, en movimiento</td>
+            </tr>
+            <tr>
+              <td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/mindflay.jpg" alt="" width="36" height="36"><div class="nm"><b>Despelleje mental</b></div></div></td>
+              <td>Canalización de 3 s, 63 de daño de las Sombras, <strong>−50 % de velocidad de movimiento</strong></td>
+              <td>Matar a distancia y frenar; con <em class="official">Despelleje mental mejorado</em> el freno baja a −20 % (no lo lleves en JcJ)</td>
+            </tr>
+            <tr>
+              <td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/swpain.jpg" alt="" width="36" height="36"><div class="nm"><b>Palabra de las Sombras: dolor</b></div></div></td>
+              <td>Daño en el tiempo de 18 s base; <em class="official">Palabra de las Sombras: dolor mejorada</em> 2/2 → +12 s</td>
+              <td>Tu daño en el tiempo principal, se aplica en movimiento</td>
+            </tr>
+            <tr>
+              <td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/devouringplague.jpg" alt="" width="36" height="36"><div class="nm"><b>Peste devoradora</b></div></div></td>
+              <td>Daño en el tiempo instantáneo; <em class="official">Contagio devorador</em> → −50 % de maná y <strong>salta a un objetivo cercano cuando el portador muere</strong></td>
+              <td>¿Más de un enemigo? El contagio multiplica el daño</td>
+            </tr>
+            <tr>
+              <td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/swdeath.jpg" alt="" width="36" height="36"><div class="nm"><b>Palabra de las Sombras: muerte</b></div></div></td>
+              <td>Daño instantáneo; <em class="official">Muerte temprana</em> → +30 % de crítico por debajo del 20 % de salud</td>
+              <td>Remate de objetivos bajos</td>
+            </tr>
+            <tr>
+              <td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/psychicscream.jpg" alt="" width="36" height="36"><div class="nm"><b>Alarido psíquico</b></div></div></td>
+              <td>Miedo en área; <em class="official">Alarido psíquico mejorado</em> 2/2 → −4 s de reutilización (≈22 s)</td>
+              <td>Tu defensa número uno contra cuerpo a cuerpo</td>
+            </tr>
+            <tr>
+              <td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/silence.jpg" alt="" width="36" height="36"><div class="nm"><b>Silencio</b></div></div></td>
+              <td>Silencia 5 s e interrumpe el lanzamiento en curso 3 s</td>
+              <td>Contra sanadores y contra estallidos de hechizos</td>
+            </tr>
+            <tr>
+              <td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/pwshield.jpg" alt="" width="36" height="36"><div class="nm"><b>Palabra de poder: escudo</b></div></div></td>
+              <td>Escudo de absorción; <em class="official">Palabra de poder mejorada: escudo</em> 3/3 en el build alternativo</td>
+              <td>Antes de la apertura de un pícaro, no después</td>
+            </tr>
+            <tr>
+              <td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/shadowform.jpg" alt="" width="36" height="36"><div class="nm"><b>Forma de las Sombras</b></div></div></td>
+              <td>+10 % de daño de las Sombras, −50 % de maná de las Sombras, <strong>+100 % al bono de crítico</strong>, −15 % de daño físico recibido; <strong>no puedes lanzar hechizos de sanación</strong></td>
+              <td>Tu forma de sostén y de supervivencia</td>
+            </tr>
+            <tr>
+              <td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/vampiricembrace.jpg" alt="" width="36" height="36"><div class="nm"><b>Abrazo vampírico</b></div></div></td>
+              <td>Cura al grupo un porcentaje de tu daño de las Sombras durante 30 s</td>
+              <td>Sostén propio (ojo al nerfeo de la cura de grupo)</td>
+            </tr>
+            <tr>
+              <td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/shadowfiend.jpg" alt="" width="36" height="36"><div class="nm"><b>Maligno de las Sombras</b></div></div></td>
+              <td>Invoca un demonio que ataca al objetivo y te devuelve maná</td>
+              <td>En peleas largas y para recuperar maná</td>
+            </tr>
+            <tr>
+              <td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/mindvision.jpg" alt="" width="36" height="36"><div class="nm"><b>Visión mental</b></div></div></td>
+              <td>Ves a través de los ojos del objetivo</td>
+              <td>Útil en mundo abierto para seguir a alguien en sigilo</td>
+            </tr>
+            <tr>
+              <td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/manaburn.jpg" alt="" width="36" height="36"><div class="nm"><b>Quemar maná</b></div></div></td>
+              <td>Drena maná al enemigo</td>
+              <td>Contra sanadores que sobreviven a tu silencio</td>
+            </tr>
+            <tr>
+              <td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/fade.jpg" alt="" width="36" height="36"><div class="nm"><b>Desvanecerse</b></div></div></td>
+              <td>Reduce temporalmente la amenaza que generas</td>
+              <td>Para romper una persecución y para salir de un fuego cruzado</td>
+            </tr>
+            <tr>
+              <td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/innerfire.jpg" alt="" width="36" height="36"><div class="nm"><b>Fuego interno</b></div></div></td>
+              <td>En este cliente es el rediseño con cargas: +5 % de crítico, 20 cargas, sin reutilización, 10 min</td>
+              <td>Mantenlo siempre activo: se consume al lanzar hechizos</td>
+            </tr>
+            <tr>
+              <td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/pwfortitude.jpg" alt="" width="36" height="36"><div class="nm"><b>Rezo de entereza</b></div></div></td>
+              <td>Sube la resistencia al daño del grupo</td>
+              <td>El buff de grupo que más te alarga la vida</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout co-danger">
+        <span class="tag">Hotfixes recientes que te afectan · nov 2026</span>
+        <ul>
+          <li><strong>Abrazo vampírico</strong>: la cura al grupo baja del 20 % al <strong>10 %</strong> del daño de las Sombras; tu cura personal <strong>no</strong> cambia.</li>
+          <li><strong>Abrazo vampírico</strong> ya no puede salir en crítico.</li>
+          <li><strong>Contagio devorador</strong> ya no salta desde alimañas.</li>
+          <li><strong>Inspiración oscura</strong> tenía un fallo de acumulación con varios Sacerdotes de las Sombras en el grupo (corregido el 17/11).</li>
+          <li><strong>Curar enfermedad / Abolir enfermedad</strong> te sacaban de Forma de las Sombras (corregido).</li>
+        </ul>
+        <p><strong>Consecuencia táctica:</strong> tu curación de grupo es floja. Compensa con
+        <strong>control</strong> (que no se disipa) en vez de intentar sanar.</p>
+      </div>
+
+      <h2 class="sec" id="build">2 · Talentos JcJ</h2>
+      <div class="rule"></div>
+
+      <h3 id="build-2">2.1 Build recomendado: Disciplina 18 / Sagrado 0 / Sombras 33 <span class="badge badge-ok">confirmado</span></h3>
+      <p>51 puntos a nivel 60.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Sombras (33 puntos)</caption>
+          <thead><tr><th>Talento</th><th>Puntos</th><th>Por qué en JcJ</th></tr></thead>
+          <tbody>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/shadowfocus.jpg" alt="" width="36" height="36"><b>Enfoque de las Sombras</b></div></td><td class="rank">3/5</td><td>Puntería: un Silencio resistido puede perderte el duelo</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/blackout.jpg" alt="" width="36" height="36"><b>Desmayo</b></div></td><td class="rank"><strong>5/5</strong></td><td>10 % de probabilidad de <strong>aturdir 3 s</strong> con tus hechizos de las Sombras</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/improvedmindblast.jpg" alt="" width="36" height="36"><b>Explosión mental mejorada</b></div></td><td class="rank">3/5</td><td>−7,5 s de reutilización: más ventanas de estallido</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/improvedswpain.jpg" alt="" width="36" height="36"><b>Palabra de las Sombras: dolor mejorada</b></div></td><td class="rank">2/2</td><td>+12 s de daño en el tiempo a todo el que toques</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/shadowfocus.jpg" alt="" width="36" height="36"><b>Alcance de las Sombras</b></div></td><td class="rank">2/2</td><td>+20 % de alcance: sobrevives fuera del alcance del cuerpo a cuerpo</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/improvedpsychicscream.jpg" alt="" width="36" height="36"><b>Alarido psíquico mejorado</b></div></td><td class="rank"><strong>2/2</strong></td><td>−4 s de reutilización del miedo (≈22 s)</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/mindflay.jpg" alt="" width="36" height="36"><b>Despelleje mental</b></div></td><td class="rank">1/1</td><td>−50 % de velocidad: tu forma de matar a distancia</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/darkinspiration.jpg" alt="" width="36" height="36"><b>Inspiración oscura</b> <span class="badge badge-derived">nombre derivado</span></div></td><td class="rank">1/5</td><td>Explosión mental y Despelleje mental canalizado dan Espíritu al grupo</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/vampiricembrace.jpg" alt="" width="36" height="36"><b>Abrazo vampírico</b></div></td><td class="rank">1/1</td><td>Requisito de Forma de las Sombras y sostén propio</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/shadowweaving.jpg" alt="" width="36" height="36"><b>Tejido de las Sombras</b></div></td><td class="rank">3/3</td><td>+2 % de daño de las Sombras por acumulación (5 acumulaciones)</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/silence.jpg" alt="" width="36" height="36"><b>Silencio</b></div></td><td class="rank"><strong>1/1</strong></td><td>5 s sin hechizos: apaga al sanador</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/devouringcontagion.jpg" alt="" width="36" height="36"><b>Contagio devorador</b> <span class="badge badge-derived">nombre derivado</span></div></td><td class="rank">1/2</td><td>−50 % de maná de Peste devoradora y el salto al morir</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/earlydemise.jpg" alt="" width="36" height="36"><b>Muerte temprana</b> <span class="badge badge-derived">nombre derivado</span></div></td><td class="rank">2/2</td><td>Palabra de las Sombras: muerte con +30 % de crítico bajo el 20 %</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/darkness.jpg" alt="" width="36" height="36"><b>Oscuridad</b></div></td><td class="rank">5/5</td><td>+10 % de daño de las Sombras</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/shadowform.jpg" alt="" width="36" height="36"><b>Forma de las Sombras</b></div></td><td class="rank"><strong>1/1</strong></td><td>−15 % de daño físico recibido, −50 % de maná, +10 % de daño</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Disciplina (18 puntos)</caption>
+          <thead><tr><th>Talento</th><th>Puntos</th><th>Por qué en JcJ</th></tr></thead>
+          <tbody>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/twindisciplines.jpg" alt="" width="36" height="36"><b>Disciplinas gemelas</b> <span class="badge badge-derived">nombre derivado</span></div></td><td class="rank">5/5</td><td>+5 % a tus hechizos instantáneos, que es lo que lanzas en movimiento</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/silentresolve.jpg" alt="" width="36" height="36"><b>Resolución silenciosa</b></div></td><td class="rank"><strong>3/3</strong></td><td>−15 % a la duración de aturdimiento, miedo y silencio que te aplican</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/mentalstrength.jpg" alt="" width="36" height="36"><b>Fuerza mental</b></div></td><td class="rank">3/5</td><td>+Intelecto = más maná y más crítico</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/silentresolve.jpg" alt="" width="36" height="36"><b>Martirio</b></div></td><td class="rank"><strong>2/2</strong></td><td>Tras un crítico cuerpo a cuerpo: 6 s de <strong>lanzamiento enfocado</strong> (no pierdes tiempo de lanzamiento al recibir daño, +20 % contra interrupciones)</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/mentalagility.jpg" alt="" width="36" height="36"><b>Agilidad mental</b></div></td><td class="rank">3/3</td><td>−10 % de maná a los instantáneos: duelos largos</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/innerfocus.jpg" alt="" width="36" height="36"><b>Enfoque interno</b></div></td><td class="rank">1/1</td><td>Siguiente hechizo gratis y +25 % de crítico</td></tr>
+            <tr><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/meditation.jpg" alt="" width="36" height="36"><b>Meditación</b></div></td><td class="rank">1/3</td><td>Regeneras maná mientras lanzas</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="footnote">Los cinco talentos marcados como <span class="badge badge-derived">nombre derivado</span>
+      son exclusivos de Forever y todavía no tienen ficha pública en Wowhead: su nombre sigue la traducción
+      oficial del hechizo que mejoran y el icono es el de ese hechizo.</p>
+
+      <h3 id="build-3">2.2 Build alternativo: Disciplina 20 / Sagrado 0 / Sombras 31 <span class="badge badge-ok">confirmado</span></h3>
+      <p>Si prefieres <strong>más sostén y más escudo</strong> y menos control: sube <em>Fuerza mental</em> a
+      5/5 y <strong>Palabra de poder mejorada: escudo 3/3</strong>, y baja <em>Tejido de las Sombras</em> a
+      2/3 y <em>Inspiración oscura</em> a 1/5.</p>
+      <div class="panel">
+        <p class="panel-title">Elige así</p>
+        <ul>
+          <li><strong>18/0/33</strong> si juegas JcJ en serio: quieres el aturdimiento extra, el alcance extra y la cadena de control.</li>
+          <li><strong>20/0/31</strong> si te matan mucho en mundo abierto o vas a jugar campo de batalla con bandera: escudo e Intelecto más fiables.</li>
+        </ul>
+      </div>
+
+      <h3>2.3 Lo que NO debes llevar en JcJ <span class="badge badge-ok">confirmado</span></h3>
+      <ul>
+        <li><strong>Despelleje mental mejorado</strong> (+20 % de daño, +10 m, pero el freno pasa de −50 % a −20 %): en JcJ el freno vale más que el daño.</li>
+        <li>Los puntos de subida de nivel y los nodos de JcJ ineficaces (<em>Medicina de campo</em>, <em>Emoción de la aventura</em>: el cliente dice que no hacen nada en campos de batalla).</li>
+      </ul>
+
+      <h3>2.4 Raza <span class="badge badge-ok">confirmado</span></h3>
+      <p><strong>Horda:</strong> No-muerto. <strong>Alianza:</strong> Humano o Enano. (Humano por
+      <em>Voluntad de supervivencia</em>, No-muerto por <em>Voluntad del mártir</em>.)</p>
+
+      <h3 id="build-5">2.5 Puntos de Legado <span class="badge badge-ok">confirmado</span></h3>
+      <p>Son de <strong>cuenta</strong>: 16 por personaje y 65 por cuenta. Un reinicio en el instructor de
+      clase te los devuelve para repartirlos (el primero cuesta unos 10 de oro y cada uno siguiente más).</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Reparto recomendado para JcJ</caption>
+          <thead><tr><th>Orden</th><th>Nodo</th><th>Rango</th><th>Efecto</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Por el gran honor</strong><br><span class="footnote">For Great Honor</span></td><td class="rank">5/5</td><td>+10 % de Honor ganado: el nodo que más acelera la subida de rango</td></tr>
+            <tr><td>2</td><td><strong>El rápido y el muerto</strong><br><span class="footnote">The Quick and the Dead</span></td><td class="rank">2/2</td><td>+10 % de velocidad estando muerto y <strong>hechizos sin coste de recursos 2 min tras resucitar</strong></td></tr>
+            <tr><td>3</td><td><strong>Gourmet</strong><br><span class="footnote">Gourmand</span></td><td class="rank">1/1</td><td>+33 % de duración de la comida (requisito de <em>Permanencia</em>)</td></tr>
+            <tr><td>4</td><td><strong>Permanencia</strong><br><span class="footnote">Permanence</span></td><td class="rank">2/2</td><td>Los buffs de grupo duran el doble: el equipo aguanta entre peleas</td></tr>
+            <tr><td>5</td><td><strong>Economía de reactivos</strong><br><span class="footnote">Reagent Economy</span></td><td class="rank">1/1</td><td>Sin reactivos de vendedor: una sesión larga no se queda sin ellos</td></tr>
+            <tr><td>6</td><td>Gourmet</td><td class="rank">+2</td><td>+100 % de duración de la comida</td></tr>
+            <tr><td>7</td><td><strong>Guía de campo</strong><br><span class="footnote">Field Guide</span></td><td class="rank">1/1</td><td>−8 % a la reutilización de los campamentos</td></tr>
+            <tr><td>8</td><td><strong>Viajero frecuente</strong><br><span class="footnote">Frequent Flier</span></td><td class="rank">1/1</td><td>−50 % en rutas de vuelo: llegas antes a la zona de guerra</td></tr>
+            <tr><td>9</td><td><strong>Alerta máxima</strong><br><span class="footnote">High Alert</span></td><td class="rank">1/1</td><td>+1 nivel de detección de sigilo (<strong>ineficaz en campos de batalla</strong>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="sec" id="rotacion">3 · Rotación y prioridades</h2>
+      <div class="rule"></div>
+
+      <h3>3.1 Contra un solo objetivo <span class="badge badge-ok">confirmado</span></h3>
+      <ol class="steps">
+        <li><strong>Abre con Palabra de las Sombras: dolor</strong> (se aplica en movimiento y dura 18 s, más 12 s con el talento). Nunca entres en un duelo sin el daño en el tiempo puesto.</li>
+        <li><strong>Peste devoradora</strong> si tienes maná: el daño instantáneo más el daño en el tiempo cierra la ventana de estallido.</li>
+        <li><strong>Explosión mental</strong> en cuanto esté disponible (es tu estallido).</li>
+        <li><strong>Despelleje mental</strong> para rellenar y para frenar.</li>
+        <li><strong>Palabra de las Sombras: muerte</strong> para rematar, sobre todo por debajo del 20 % de salud (+30 % de crítico).</li>
+        <li><strong>Abrazo vampírico</strong> al principio del duelo (30 s de sostén).</li>
+      </ol>
+
+      <h3>3.2 Contra un grupo <span class="badge badge-ok">confirmado</span></h3>
+      <ul>
+        <li><strong>Aplica Palabra de las Sombras: dolor y Peste devoradora a todo el que puedas alcanzar</strong>: tu valor real es la presión sobre varios objetivos mientras te mueves.</li>
+        <li><strong>Contagio devorador</strong> hace que el daño en el tiempo salte a un objetivo cercano cuando uno muere: en un grupo apretado es un multiplicador de daño.</li>
+        <li><strong>No entres en el centro del grupo a por daño</strong>: tu miedo en área vale mucho más como <em>defensa</em> (romper a un cuerpo a cuerpo que viene a por ti) que como estallido (no mata a nadie).</li>
+      </ul>
+
+      <div class="panel">
+        <p class="panel-title">La rotación en una frase</p>
+        <p style="font-size:1.05rem;color:var(--gold-soft)">Daño en el tiempo primero → estallido en cuanto esté
+        disponible → miedo o silencio en la ventana correcta → daño en el tiempo a todo el grupo → nunca te
+        quedes sin maná.</p>
+      </div>
+
+      <h2 class="sec" id="control">4 · Control: tu identidad en JcJ</h2>
+      <div class="rule"></div>
+      <p>Tienes <strong>tres capas de control</strong> y la mayoría de jugadores usan solo una.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Capas de control</caption>
+          <thead><tr><th>Control</th><th>Habilidad</th><th>Dónde lo usas</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Aturdimiento</strong></td><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/blackout.jpg" alt="" width="36" height="36"><b>Desmayo</b> (10 %, 3 s)</div></td><td>Contra el cuerpo a cuerpo que ya está encima: tu siguiente aturdimiento después del miedo</td></tr>
+            <tr><td><strong>Miedo en área</strong></td><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/psychicscream.jpg" alt="" width="36" height="36"><b>Alarido psíquico</b> (≈22 s)</div></td><td>Rompe a los cuerpo a cuerpo que te persiguen y a los sanadores agrupados</td></tr>
+            <tr><td><strong>Silencio</strong></td><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/silence.jpg" alt="" width="36" height="36"><b>Silencio</b> (5 s)</div></td><td>Al sanador, <strong>antes</strong> de que empiece a curar</td></tr>
+            <tr><td><strong>Freno</strong></td><td><div class="spell-cell"><img class="ico" src="../../docs/assets/icons/mindflay.jpg" alt="" width="36" height="36"><b>Despelleje mental</b> (−50 %)</div></td><td>Permanente: tu «arma» contra quien te persigue</td></tr>
+            <tr><td><strong>Interrupción</strong></td><td>Patada / Contrahechizo sobre ti <span class="badge badge-legacy">herencia clásica</span></td><td>Ellos lo usan: prevénlo con el momento adecuado</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4.1 La cadena de control</h3>
+      <p class="footnote">Lo que separa a los buenos de los malos.</p>
+      <div class="chain">
+        <div class="step">
+          <div class="n">Paso 1</div>
+          <div class="nm"><img class="ico" src="../../docs/assets/icons/psychicscream.jpg" alt="" width="36" height="36">Alarido psíquico</div>
+          <p>Miedo en área: compras 3 s en los que no te pegan.</p>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step">
+          <div class="n">Paso 2</div>
+          <div class="nm"><img class="ico" src="../../docs/assets/icons/mindflay.jpg" alt="" width="36" height="36">Despelleje mental</div>
+          <p>Freno del −50 % mientras el enemigo sale del miedo.</p>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step">
+          <div class="n">Paso 3</div>
+          <div class="nm"><img class="ico" src="../../docs/assets/icons/blackout.jpg" alt="" width="36" height="36">Desmayo</div>
+          <p>Aturdimiento si sale el 10 %: interrumpe el ataque cuerpo a cuerpo.</p>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step">
+          <div class="n">Paso 4</div>
+          <div class="nm"><img class="ico" src="../../docs/assets/icons/silence.jpg" alt="" width="36" height="36">Silencio</div>
+          <p>5 s sin que te cure ni te lance nada grande.</p>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Miedo primero, daño después.</strong> El miedo compra 3 s en los que no te pegan.</li>
+        <li><strong>Silencio al sanador, no al que te pega.</strong> Si silencias al pícaro, te cura el paladín; si silencias al paladín, te mata el pícaro.</li>
+        <li><strong>No malgastes el miedo en un objetivo que ya está muerto.</strong> Guárdalo para cuando te van a matar o cuando vienen tres.</li>
+        <li><strong>Cuenta las reutilizaciones:</strong> Alarido psíquico ≈22 s, Silencio 5 s, Desmayo es aleatorio pero lo verás como el aturdimiento del impacto.</li>
+      </ul>
+
+      <h3>4.2 Las interrupciones enemigas que te matan <span class="badge badge-legacy">herencia clásica</span></h3>
+      <ul>
+        <li><strong>Patada (pícaro) y Contrahechizo (mago)</strong> interrumpen tu escuela de las Sombras: te dejan sin daño. <strong>Contramedida:</strong> no encadenes el daño detrás de una canalización larga si sabes que hay una interrupción cerca; alterna Explosión mental con daños en el tiempo; guarda maná y poción de acción libre.</li>
+        <li><strong>Silencio, miedo o cadena de aturdimientos de otros Sacerdotes de las Sombras</strong>: mismo talento, mismo juego. Por eso <strong>Resolución silenciosa 3/3</strong> es obligatorio: reduce tu tiempo incapacitado.</li>
+        <li><strong>Aturdimiento de guerrero, de paladín (Choque sagrado) o de druida (Ciclón)</strong>: el peor momento de un Sacerdote de las Sombras es la cadena de aturdimientos de un pícaro. Tu defensa es <strong>Palabra de poder: escudo antes</strong> y <strong>Martirio</strong> para no perder el lanzamiento.</li>
+      </ul>
+
+      <h2 class="sec" id="defensa">5 · Defensa: cómo dejar de morir</h2>
+      <div class="rule"></div>
+      <ol class="steps">
+        <li><strong>Forma de las Sombras siempre</strong> en JcJ: −15 % de daño físico recibido y −50 % de maná de las Sombras. El único coste real es <strong>no poder sanarte</strong>.</li>
+        <li><strong>Planifica la sanación.</strong> Si entras en la forma, cuenta con Ola de sanación, Sanación inferior o Sanación relámpago <strong>antes</strong> de activarla, o acepta que no te curas.</li>
+        <li><strong>Escudo antes de la apertura</strong>, no después del aturdimiento. Si esperas a un pícaro, escudado; si esperas magia, no.</li>
+        <li><strong>Resolución silenciosa</strong> acorta tus controles: un 15 % menos de tiempo muerto.</li>
+        <li><strong>Martirio</strong> te da lanzamiento enfocado (6 s) tras un crítico: sigues lanzando aunque te peguen.</li>
+        <li><strong>Alcance de las Sombras (+20 %)</strong> es defensa: peleas a distancia y no te alcanzan con el hacha.</li>
+        <li><strong>Abrazo vampírico</strong> al principio del duelo: cura por daño de las Sombras (la de grupo está nerfeada a la mitad).</li>
+        <li><strong>Poción de acción libre</strong>: contra miedo y desorientación es el consumible de los jugadores buenos. Llévala siempre.</li>
+        <li><strong>Desmayo como contraataque:</strong> cuando el cuerpo a cuerpo te está pegando, tus golpes tienen un 10 % de aturdirlo.</li>
+      </ol>
+
+      <h2 class="sec" id="burst">6 · Estallido: cómo matas en 5 segundos</h2>
+      <div class="rule"></div>
+      <ul>
+        <li><strong>Explosión mental</strong> es tu estallido (instantáneo con reutilización). <em>Disciplinas gemelas</em> (5/5) le da +5 % a tus instantáneos.</li>
+        <li><strong>Enfoque interno</strong> → siguiente hechizo <strong>gratis</strong> y con +25 % de crítico: úsalo en la Explosión mental del estallido o en la Palabra de las Sombras: muerte del remate.</li>
+        <li><strong>Muerte temprana</strong>: Palabra de las Sombras: muerte tiene +30 % de crítico bajo el 20 % de salud → remata.</li>
+        <li><strong>Tejido de las Sombras</strong> (5 acumulaciones) y <strong>Oscuridad (+10 %)</strong> multiplican todo lo anterior.</li>
+        <li><strong>Con grupo:</strong> no gastes el estallido en un objetivo que no vas a matar. El <strong>Silencio</strong> sobre el sanador mata más que tres Explosiones mentales.</li>
+      </ul>
+      <div class="cd-row" aria-label="Tiempos de reutilización">
+        <div class="cd"><div class="sweep" aria-hidden="true"></div><img class="ico" src="../../docs/assets/icons/mindblast.jpg" alt="" width="36" height="36"><div><div class="k">Explosión mental</div><div class="v">−7,5 s con talento</div></div></div>
+        <div class="cd"><div class="sweep" aria-hidden="true"></div><img class="ico" src="../../docs/assets/icons/silence.jpg" alt="" width="36" height="36"><div><div class="k">Silencio</div><div class="v">5 s</div></div></div>
+        <div class="cd"><div class="sweep" aria-hidden="true"></div><img class="ico" src="../../docs/assets/icons/psychicscream.jpg" alt="" width="36" height="36"><div><div class="k">Alarido psíquico</div><div class="v">≈22 s</div></div></div>
+      </div>
+
+      <h2 class="sec" id="mana">7 · Maná y recursos</h2>
+      <div class="rule"></div>
+      <ul>
+        <li><strong>Forma de las Sombras</strong> ya te reduce el maná de las Sombras a la mitad: no estás tan apretado como crees.</li>
+        <li><strong>Agilidad mental 3/3</strong> = −10 % de maná a los instantáneos.</li>
+        <li><strong>Meditación</strong> = regeneras maná mientras lanzas.</li>
+        <li><strong>Contagio devorador 1/2</strong> = Peste devoradora a mitad de precio.</li>
+        <li><strong>Maligno de las Sombras</strong> te devuelve maná: úsalo al principio de la pelea, no cuando ya estás seco.</li>
+        <li><strong>Pociones de maná</strong> y <strong>piedras de salud</strong>: en un campo de 40 contra 40 o en mundo abierto, el maná es la diferencia entre ganar y perder.</li>
+        <li><strong>Nunca entres en una pelea larga sin pociones.</strong> Un Sacerdote de las Sombras seco es un Sacerdote de las Sombras inútil, y eso lo sabe todo el mundo en la cola.</li>
+      </ul>
+
+      <h2 class="sec" id="matchups">8 · Enfrentamientos: qué hacer contra cada clase</h2>
+      <div class="rule"></div>
+
+      <div class="matchups">
+        <div class="mu">
+          <h4><span class="crest-dot c-rogue">PÍC</span>Pícaro</h4>
+          <p>Escudo antes de la apertura; miedo en cuanto salga del sigilo (no antes); daño en el tiempo para que no vuelva a esconderse.</p>
+          <p class="risk"><strong>Riesgo:</strong> cadena de aturdimientos: te matan antes de que tu control exista.</p>
+        </div>
+        <div class="mu">
+          <h4><span class="crest-dot c-warrior">GUE</span>Guerrero</h4>
+          <p>Alarido psíquico y Despelleje mental lo mantienen lejos; Forma de las Sombras reduce el daño que entra.</p>
+          <p class="risk"><strong>Riesgo:</strong> ejecución: si te queda menos del 30 % de salud, mueres en un instante.</p>
+        </div>
+        <div class="mu">
+          <h4><span class="crest-dot c-mage">MAG</span>Mago</h4>
+          <p>Silencia sus lanzamientos grandes (Polimorfia, Poder arcano); cuidado con Contrahechizo sobre tu escuela de las Sombras.</p>
+          <p class="risk"><strong>Riesgo:</strong> te borra el daño con una sola interrupción.</p>
+        </div>
+        <div class="mu">
+          <h4><span class="crest-dot c-warlock">BRU</span>Brujo</h4>
+          <p>Pelea larga de daños en el tiempo: aplica los tuyos pronto, elimina los suyos y silencia si va a lanzar Miedo.</p>
+          <p class="risk"><strong>Riesgo:</strong> sus daños en el tiempo más su curación: no dejes que se cure.</p>
+        </div>
+        <div class="mu">
+          <h4><span class="crest-dot c-paladin">PAL</span>Paladín</h4>
+          <p>Silencio y Quemar maná limitan su sanación; teme su estallido físico tras la burbuja.</p>
+          <p class="risk"><strong>Riesgo:</strong> cura constante: sin Silencio no hay muerte.</p>
+        </div>
+        <div class="mu">
+          <h4><span class="crest-dot c-druid">DRU</span>Druida</h4>
+          <p>Mismo plan que el paladín; su control en área (Ciclón) es lo que más daño te hace.</p>
+          <p class="risk"><strong>Riesgo:</strong> se cura en forma de oso si no lo controlas.</p>
+        </div>
+        <div class="mu">
+          <h4><span class="crest-dot c-priest">SAC</span>Sacerdote</h4>
+          <p><strong>Gana quien silencia primero</strong>; Resolución silenciosa te da ventaja en la cadena.</p>
+          <p class="risk"><strong>Riesgo:</strong> disipación: se lleva tus daños en el tiempo.</p>
+        </div>
+        <div class="mu">
+          <h4><span class="crest-dot c-shaman">CHA</span>Chamán</h4>
+          <p>Quemar maná y Silencio frenan su sanación; su interrupción te corta la escuela.</p>
+          <p class="risk"><strong>Riesgo:</strong> totems y ataques de la naturaleza.</p>
+        </div>
+        <div class="mu">
+          <h4><span class="crest-dot c-hunter">CAZ</span>Cazador</h4>
+          <p>Su mascota es cuerpo a cuerpo: miedo y Despelleje mental; céntrate en el cazador.</p>
+          <p class="risk"><strong>Riesgo:</strong> Disparo mortal te mata en un instante si no lo controlas.</p>
+        </div>
+      </div>
+
+      <div class="callout co-ok">
+        <span class="tag">Regla universal</span>
+        <p>El control que se usa a la defensiva (miedo para sobrevivir) <strong>siempre</strong> vale más que
+        el control que se usa a la ofensiva. Si dudas, lanza el miedo.</p>
+      </div>
+
+      <h2 class="sec" id="bg">9 · Campos de batalla</h2>
+      <div class="rule"></div>
+      <div class="callout co-danger">
+        <span class="tag">Ojo</span>
+        <p><strong>No hay arenas ni campos de batalla con índice en WoW: Forever (en el lanzamiento).</strong>
+        El JcJ organizado son los campos de batalla con el sistema de Honor y rangos.</p>
+      </div>
+
+      <div class="bg-grid">
+        <div class="bg-card">
+          <figure>
+            <img src="../../docs/assets/maps/warsong-gulch.jpg" alt="Mapa oficial de la Garganta Grito de Guerra con la base de la Alianza al norte y la de la Horda al sur" width="1009" height="673">
+            <figcaption>Mapa del cliente. Los rótulos del mapa están en inglés: abajo tienes los nombres oficiales en castellano.</figcaption>
+          </figure>
+          <div class="bg-body">
+            <h4>Garganta Grito de Guerra</h4>
+            <p class="meta">10 contra 10 · 3 capturas de bandera</p>
+            <ul>
+              <li><strong>Bastión Ala de Plata</strong> (Alianza) y <strong>Aserradero Grito de Guerra</strong> (Horda).</li>
+              <li>Empuja la línea central, usa el miedo en el punto y corre al bosque cuando tengas que desengancharte.</li>
+              <li>El túnel central y las rampas son donde se decide: ahí tu miedo en área vale doble.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-card">
+          <figure>
+            <img src="../../docs/assets/maps/arathi-basin.jpg" alt="Mapa oficial de la Cuenca de Arathi con el Salón Valle del Oso al norte y la Guarida del Rapiñador al sur" width="1009" height="673">
+            <figcaption>Mapa del cliente. Rótulos en inglés; los nombres oficiales en castellano van debajo.</figcaption>
+          </figure>
+          <div class="bg-body">
+            <h4>Cuenca de Arathi</h4>
+            <p class="meta">15 contra 15 · 5 bases</p>
+            <ul>
+              <li>Bases: <strong>Granja</strong>, <strong>Herrería</strong>, <strong>Establo</strong>, <strong>Mina</strong> y <strong>Molino</strong>.</li>
+              <li>Los grupos apretados son tu casa: daño en el tiempo a todo el grupo y miedo en la base disputada.</li>
+              <li>La Herrería concentra las peleas: es el mejor sitio para tu miedo en área.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-card">
+          <figure>
+            <img src="../../docs/assets/maps/alterac-valley.jpg" alt="Mapa oficial del Valle de Alterac" width="1009" height="673">
+            <figcaption>Mapa del cliente, con los rótulos en inglés.</figcaption>
+          </figure>
+          <div class="bg-body">
+            <h4>Valle de Alterac</h4>
+            <p class="meta">40 contra 40 · matar al general</p>
+            <ul>
+              <li>Lento y largo: <strong>maná y pociones</strong>, y no gastes el estallido en enemigos menores.</li>
+              <li>Aquí el Sacerdote de las Sombras sufre: si mueres mucho, déjalo para cuando controles el maná.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-card">
+          <figure style="background:#08151f;padding:.6rem">
+            <svg viewBox="0 0 320 220" role="img" aria-label="Esquema de las Islas Darkspear: dos islas unidas por puentes, cuatro bases y una bandera central" width="100%">
+              <defs><radialGradient id="sea" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#12324f"/><stop offset="1" stop-color="#08151f"/></radialGradient></defs>
+              <rect width="320" height="220" fill="url(#sea)"/>
+              <path d="M40 30 q70 -18 120 4 q30 12 18 34 q-14 24 -66 20 q-56 -4 -78 -22 q-14 -18 6 -36z" fill="#3b3221" stroke="#5d4720"/>
+              <path d="M96 176 q60 -16 104 6 q30 16 16 36 q-18 22 -66 14 q-52 -8 -72 -24 q-14 -16 18 -32z" fill="#3b3221" stroke="#5d4720"/>
+              <path d="M118 66 L150 172" stroke="#8a6c33" stroke-width="7" stroke-linecap="round"/>
+              <path d="M186 66 L156 172" stroke="#8a6c33" stroke-width="7" stroke-linecap="round"/>
+              <g fill="#1a1409" stroke="#d8b25c" stroke-width="2">
+                <circle cx="74" cy="44" r="9"/><circle cx="176" cy="44" r="9"/>
+                <circle cx="96" cy="186" r="9"/><circle cx="196" cy="196" r="9"/>
+              </g>
+              <g fill="#d8b25c" font-family="sans-serif" font-size="9" text-anchor="middle">
+                <text x="74" y="47">1</text><text x="176" y="47">2</text>
+                <text x="96" y="189">3</text><text x="196" y="199">4</text>
+              </g>
+              <path d="M147 118 l9 -14 l9 14 l-9 14z" fill="#b02a2a" stroke="#e0574f"/>
+              <text x="147" y="150" fill="#e7d7b2" font-family="sans-serif" font-size="9" text-anchor="middle">bandera</text>
+            </svg>
+            <figcaption>Esquema propio: las Islas Darkspear son nuevas de Forever y no hay mapa oficial publicado todavía.</figcaption>
+          </figure>
+          <div class="bg-body">
+            <h4>Islas Darkspear</h4>
+            <p class="meta">15 contra 15 · 4 bases y bandera · nivel 30–60</p>
+            <ul>
+              <li>Dos islas frente a Marjal Revolcafango unidas por puentes. Primer equipo a <strong>2.000 puntos</strong>.</li>
+              <li>Las bases dan puntos con el tiempo; llevar la bandera desde el centro da una ráfaga que crece con las bases que tengas.</li>
+              <li><strong>El agua mata</strong> (tiburones): los puentes son la única forma de cruzar y ahí se concentran las peleas.</li>
+              <li>Deja uno o dos defensores por base: una base vacía se pierde gratis.</li>
+              <li>Cuando vayas ganando, lleva la bandera a tu base <strong>más segura</strong>, no a la más cercana.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>9.1 Disciplina de campo que te va a subir el índice</h3>
+      <ul>
+        <li><strong>No entres en peleas de las que no puedas salir.</strong> El Sacerdote de las Sombras es un lanzador de distancia: si te meten en un pasillo dos contra cinco, has perdido el apoyo, no la pelea.</li>
+        <li><strong>Tu prioridad en una pelea de grupo:</strong> Silencio al sanador, miedo al que viene a por ti.</li>
+        <li><strong>Vigila los flancos.</strong> El 70 % de las muertes en campo de batalla no vienen del frente.</li>
+        <li><strong>Retirada con daños en el tiempo puestos.</strong> Si vas a morir, al menos deja la Palabra de las Sombras: dolor y la Peste devoradora: el intercambio sigue sumando.</li>
+        <li><strong>Entrada:</strong> por el maestro de batalla de la capital o por la base de tu facción en Los Baldíos (Costa Mercante para la Horda, Atalaya Norte para la Alianza).</li>
+      </ul>
+
+      <h2 class="sec" id="mundo">10 · Mundo abierto y reglas de JcJ</h2>
+      <div class="rule"></div>
+      <ul>
+        <li>WoW: Forever tiene <strong>cuatro reglas de servidor</strong>: <strong>Normal</strong>, <strong>JcJ</strong>, <strong>Juego de rol</strong> y <strong>Juego de rol JcJ</strong>. En la regla de JcJ toda tu cuenta juega <strong>una sola facción</strong>, hay <strong>combate abierto</strong> en zonas en disputa y Blizzard limita la densidad de jugadores por zona.</li>
+        <li>Las reputaciones de las Islas Darkspear (<strong>Incursores Darkspear</strong> para la Horda, con el intendente <em>Creeg Bothunk</em> en Costa Mercante 65,0 / 34,4; <strong>Fuerza Expedicionaria de Theramore</strong> para la Alianza, con <em>Bryanna Embreeze</em> en Atalaya Norte 63,4 / 58,6) venden <strong>abalorios (Cordial), anillos y collares (Honorable) y piezas épicas (Exaltado)</strong>, en versiones de nivel 28, 38, 48 y 58: equipo JcJ <strong>desde el nivel 28</strong>.</li>
+        <li><strong>Arena de Gurubashi</strong>: evento de mundo abierto con recompensas de Honor y de rango.</li>
+        <li>Los eventos de mundo abierto dan puntos de rango y Honor.</li>
+      </ul>
+      <div class="panel">
+        <p class="panel-title">Reglas de supervivencia en mundo abierto</p>
+        <ul class="check">
+          <li><strong>Nunca persigas a nadie solo.</strong> Persigue en grupo o no persigas.</li>
+          <li><strong>Vigila los puntos de resurrección</strong> y las rutas de emboscada.</li>
+          <li><strong>Escóndete para recargar la Forma de las Sombras</strong> antes de entrar en una pelea.</li>
+          <li><strong>Un jugador con el maná lleno es un jugador al que puedes desgastar.</strong></li>
+          <li><strong>Si te matan mucho, baja el riesgo</strong>: zonas menos concurridas y Desvanecerse para romper la persecución.</li>
+        </ul>
+      </div>
+
+      <h2 class="sec" id="gear">11 · Equipo, Honor y rangos</h2>
+      <div class="rule"></div>
+
+      <h3>11.1 El sistema <span class="badge badge-ok">confirmado</span></h3>
+      <ul>
+        <li><strong>Honor</strong> = moneda que compra equipo JcJ (conjunto azul y conjunto épico).</li>
+        <li><strong>Puntos de rango</strong> = suben los <strong>14 rangos</strong> originales (1–14), con <strong>tope semanal</strong> (del orden de 24.750 para el rango 14: la subida tarda meses).</li>
+        <li><strong>Marcas de Honor</strong>: 3 por victoria y 1 por derrota; 3 marcas = 100 de reputación de Darkspear.</li>
+        <li>Cada semana <strong>un campo de batalla está destacado</strong> y da Honor y puntos de rango extra: <strong>céntrate en ese</strong>.</li>
+        <li>Para comprar una pieza épica necesitas la azul más un <strong>Sello envalentonado</strong>, y los sellos requieren rango.</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Qué desbloquea cada rango</caption>
+          <thead><tr><th>Rango</th><th>Desbloquea</th></tr></thead>
+          <tbody>
+            <tr><td class="rank">1</td><td>Tabardo</td></tr>
+            <tr><td class="rank"><strong>2</strong></td><td><strong>Abalorio JcJ</strong></td></tr>
+            <tr><td class="rank">3</td><td>Capas</td></tr>
+            <tr><td class="rank">4</td><td>Collar</td></tr>
+            <tr><td class="rank">5</td><td>Pociones de combate</td></tr>
+            <tr><td class="rank">6</td><td>Tabardo</td></tr>
+            <tr><td class="rank">7</td><td>Estandarte de batalla</td></tr>
+            <tr><td class="rank">8</td><td>Brazales y cinturón épicos</td></tr>
+            <tr><td class="rank">9</td><td>Botas épicas</td></tr>
+            <tr><td class="rank">10</td><td>Guantes épicos</td></tr>
+            <tr><td class="rank">11</td><td>Monturas</td></tr>
+            <tr><td class="rank">12</td><td>Piernas y hombreras épicas</td></tr>
+            <tr><td class="rank">13</td><td>Pecho y yelmo épicos</td></tr>
+            <tr><td class="rank">14</td><td>Armas épicas · <strong>Gran Mariscal</strong> (Alianza) / <strong>Alto Señor de la Guerra</strong> (Horda)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>11.2 Conjuntos de Sacerdote <span class="badge badge-ok">confirmado</span></h3>
+      <p>Cuatro conjuntos «Investidura» (del Campeón, del Teniente Coronel, del Mariscal de Campo y del Señor
+      de la Guerra) con los mismos tres bonificaciones: <strong>+20 de aguante</strong>, <strong>+1 s de
+      duración de Alarido psíquico</strong> y hasta <strong>+44 de sanación y +15 de daño de hechizo</strong>.
+      Las tres te importan.</p>
+
+      <h3>11.3 Prioridad de atributos <span class="badge badge-ok">confirmado</span></h3>
+      <p><strong>Aguante → daño de hechizo → puntería de hechizo → Intelecto.</strong> El aguante primero es lo
+      que te mantiene vivo en JcJ; el Intelecto va al final porque en JcJ lo que te mata no es quedarte sin
+      maná, es que te revienten.</p>
+
+      <h3>11.4 Consumibles y profesiones</h3>
+      <ul>
+        <li><strong>Poción de acción libre</strong>: contra miedo y desorientación. Imprescindible.</li>
+        <li><strong>Pociones de maná</strong> y <strong>piedras de salud</strong>.</li>
+        <li><strong>Comida</strong>: con <em>Gourmet</em> y <em>Permanencia</em> los buffs duran el doble.</li>
+        <li><strong>Ingeniería</strong>: bombas y granadas. Comprueba qué aparatos vende el ingeniero en Forever.</li>
+        <li><strong>Sastrería o encantamiento</strong> como segunda profesión.</li>
+      </ul>
+
+      <h2 class="sec" id="errores">12 · Los 10 errores que te están costando las partidas</h2>
+      <div class="rule"></div>
+      <p>Este es el apartado que más te va a subir el índice. Léelo con la partida abierta al lado.</p>
+      <ol class="steps">
+        <li><strong>Entrar en la pelea sin daño en el tiempo.</strong> Palabra de las Sombras: dolor primero, siempre, aunque parezca que «no haces nada».</li>
+        <li><strong>Entrar en Forma de las Sombras y luego querer curarte.</strong> La forma no permite sanación. Si vas a necesitar curación, sal de la forma antes de activarla.</li>
+        <li><strong>No lanzar el miedo.</strong> Alarido psíquico no es «para cuando haya cuatro personas»: es para cuando te viene un guerrero encima. Su reutilización es de 22 s; usarlo tarde es perderlo.</li>
+        <li><strong>Silenciar al que te pega en vez de al que te cura.</strong> Silencio al sanador, siempre.</li>
+        <li><strong>Quedarte sin maná.</strong> La forma, Agilidad mental y las pociones existen para esto. Si una pelea dura más de 20 s y estás seco, has fallado la preparación.</li>
+        <li><strong>Ignorar Desmayo.</strong> 10 % de aturdimiento por impacto: úsalo contra el cuerpo a cuerpo que tienes encima.</li>
+        <li><strong>Ir al centro del grupo a hacer daño.</strong> Tu valor es el daño en el tiempo en área más el miedo defensivo. Morir en el medio es tirar la partida.</li>
+        <li><strong>No usar el escudo.</strong> La Palabra de poder: escudo se lanza <strong>antes</strong> de la apertura.</li>
+        <li><strong>Confiar solo en los daños en el tiempo.</strong> Paladines, Sacerdotes y Chamanes los disipan. Tu plan B es el control, que no se disipa.</li>
+        <li><strong>No medir nada.</strong> Si no sabes cuántas muertes por campo tienes ni cuánto maná te queda, no puedes mejorar.</li>
+      </ol>
+
+      <h2 class="sec" id="practica">13 · Plan de práctica (4 semanas)</h2>
+      <div class="rule"></div>
+
+      <details class="collapse" open>
+        <summary>Semana 1 — El repertorio</summary>
+        <div class="body">
+          <ul>
+            <li>Duelos uno contra uno en zona segura.</li>
+            <li>Objetivo: <strong>usar miedo, silencio y aturdimiento al menos una vez cada uno por duelo</strong>.</li>
+            <li>Aprende a ver las interrupciones (Patada, Contrahechizo, aturdimientos) y a parar de lanzar cuando te van a cortar.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="collapse">
+        <summary>Semana 2 — La presión sobre varios objetivos</summary>
+        <div class="body">
+          <ul>
+            <li>En la Cuenca de Arathi o en las Islas Darkspear, céntrate en <strong>aplicar Palabra de las Sombras: dolor y Peste devoradora a tres o más objetivos</strong>.</li>
+            <li>Practica <strong>Contagio devorador</strong>: mata a alguien y mira cómo salta el daño en el tiempo.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="collapse">
+        <summary>Semana 3 — La defensa</summary>
+        <div class="body">
+          <ul>
+            <li>Objetivo: <strong>no morir dos veces seguidas por la misma razón</strong>. Apunta en una libreta cada muerte: «me mató X porque no tenía Y».</li>
+            <li>Trabaja la Forma de las Sombras, el escudo y el momento de salir de la forma para curarte.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="collapse">
+        <summary>Semana 4 — La revisión</summary>
+        <div class="body">
+          <ul>
+            <li>Revisa las notas de la semana 3 y decide <strong>un solo cambio</strong> para la semana 5 (un talento, un consumible, un hábito). Cambiar cinco cosas a la vez no se puede medir.</li>
+          </ul>
+        </div>
+      </details>
+
+      <h3>Métricas que debes mirar</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Métrica</th><th>Objetivo</th></tr></thead>
+          <tbody>
+            <tr><td>Muertes por campo</td><td>Bajando semana a semana</td></tr>
+            <tr><td>% de peleas en las que usaste el miedo</td><td>Más del 80 %</td></tr>
+            <tr><td>% de peleas en las que silenciaste a un sanador</td><td>Más del 50 %</td></tr>
+            <tr><td>Maná al final de una pelea</td><td>Nunca por debajo del 20 %</td></tr>
+            <tr><td>Daños en el tiempo activos a la vez</td><td>Tres o más en peleas de grupo</td></tr>
+            <tr><td>Muertes asistidas</td><td>Sube cuando el control es correcto</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="sec" id="addons">14 · Addons y avisos en pantalla</h2>
+      <div class="rule"></div>
+      <div class="table-wrap">
+        <table>
+          <caption>Addons que ya tienes en el taller</caption>
+          <thead><tr><th>Addon</th><th>Estado</th><th>Para qué te sirve</th></tr></thead>
+          <tbody>
+            <tr><td><strong>InnerReminder</strong></td><td>v0.1.0, sin comprobar en el juego</td><td>Te avisa si <strong>Fuego interno</strong> no está activo. Ojo: en este cliente es el rediseño con cargas (+5 % de crítico, 20 cargas, sin reutilización, 10 min) y <strong>se consume al lanzar hechizos</strong>.</td></tr>
+            <tr><td><strong>FelWatch</strong></td><td>v0.1.0, sin comprobar en el juego</td><td>Salud y maná, zona, tiempo de sesión, contador de muertes y consumibles (piedra de salud).</td></tr>
+            <tr><td><strong>Baglock</strong></td><td>v0.1.0, sin comprobar en el juego</td><td>Bloquea objetos para no venderlos por error.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout co-legacy">
+        <span class="tag">Limitación real de la interfaz</span>
+        <p>En combate, la salud, el maná, las auras, las reutilizaciones y los lanzamientos llegan como
+        <em>valores secretos</em> (no se pueden comparar ni formatear). Por eso InnerReminder,
+        <strong>durante el combate, muestra «desconocido» en vez de regañarte</strong>: es el comportamiento
+        correcto, no un fallo.</p>
+      </div>
+
+      <h3>Siguientes candidatos, por orden</h3>
+      <ol class="steps">
+        <li><strong>Avisos de control enemigo</strong> (tipo BigDebuffs): el mayor avance en JcJ es saber <em>antes</em> que te van a aturdir. La búsqueda de aura por <em>identificador de hechizo</em> y por nombre sí funciona con auras secretas; lo que falla es la API por índice y la lectura de los campos del aura. Es decir: podemos saber <em>si</em> hay un aturdimiento, no leer sus números.</li>
+        <li><strong>Medidor de tiempo activo del daño en el tiempo</strong> (Palabra de las Sombras: dolor, Peste devoradora, Despelleje mental): el número que mejor explica tu daño. Para medir <em>cuánto</em> dura hace falta el marco de contenedores de auras.</li>
+        <li><strong>Medidor de reutilizaciones</strong> (Alarido psíquico, Silencio, Explosión mental): son secretas en combate pero <strong>se leen fuera de combate</strong>, justo donde un recordatorio previo vale.</li>
+        <li><strong>Aviso de Rezo de entereza</strong>: mismo patrón que InnerReminder, coste mínimo.</li>
+      </ol>
+      <p class="footnote">Se instalan en <code>World of Warcraft\_classic_beta_\Interface\AddOns\</code> y se
+      recargan con <code>/reload</code>.</p>
+      <div class="callout co-danger">
+        <span class="tag">Aviso honesto</span>
+        <p>Ninguno de los tres addons se ha visto todavía en el juego y sigue sin confirmarse si las barras
+        aceptan un valor secreto en Forever. No cuentes con que un addon te salve la partida:
+        <strong>la guía de arriba es la que decide tus peleas</strong>.</p>
+      </div>
+
+      <h2 class="sec" id="lexico">15 · Anexo: los nombres en inglés</h2>
+      <div class="rule"></div>
+      <p class="footnote">Esta es la única tabla con inglés de toda la guía, y está aquí solo por si consultas
+      una guía en inglés o hablas con alguien del servidor: es la correspondencia con la traducción oficial de
+      Blizzard que usa tu cliente en castellano. El resto de la guía está todo en castellano.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Hechizos y talentos</caption>
+          <thead><tr><th>Inglés</th><th>Castellano (oficial)</th></tr></thead>
+          <tbody>
+            <tr><td>Mind Blast</td><td>Explosión mental</td></tr>
+            <tr><td>Mind Flay</td><td>Despelleje mental</td></tr>
+            <tr><td>Shadow Word: Pain</td><td>Palabra de las Sombras: dolor</td></tr>
+            <tr><td>Shadow Word: Death</td><td>Palabra de las Sombras: muerte</td></tr>
+            <tr><td>Devouring Plague</td><td>Peste devoradora</td></tr>
+            <tr><td>Psychic Scream</td><td>Alarido psíquico</td></tr>
+            <tr><td>Silence</td><td>Silencio</td></tr>
+            <tr><td>Power Word: Shield</td><td>Palabra de poder: escudo</td></tr>
+            <tr><td>Power Word: Fortitude</td><td>Rezo de entereza</td></tr>
+            <tr><td>Shadowform</td><td>Forma de las Sombras</td></tr>
+            <tr><td>Vampiric Embrace</td><td>Abrazo vampírico</td></tr>
+            <tr><td>Shadowfiend</td><td>Maligno de las Sombras</td></tr>
+            <tr><td>Mind Vision</td><td>Visión mental</td></tr>
+            <tr><td>Fade</td><td>Desvanecerse</td></tr>
+            <tr><td>Mana Burn</td><td>Quemar maná</td></tr>
+            <tr><td>Inner Fire</td><td>Fuego interno</td></tr>
+            <tr><td>Inner Focus</td><td>Enfoque interno</td></tr>
+            <tr><td>Blackout</td><td>Desmayo</td></tr>
+            <tr><td>Shadow Focus</td><td>Enfoque de las Sombras</td></tr>
+            <tr><td>Shadow Reach</td><td>Alcance de las Sombras</td></tr>
+            <tr><td>Shadow Weaving</td><td>Tejido de las Sombras</td></tr>
+            <tr><td>Darkness</td><td>Oscuridad</td></tr>
+            <tr><td>Silent Resolve</td><td>Resolución silenciosa</td></tr>
+            <tr><td>Martyrdom</td><td>Martirio</td></tr>
+            <tr><td>Mental Strength</td><td>Fuerza mental</td></tr>
+            <tr><td>Mental Agility</td><td>Agilidad mental</td></tr>
+            <tr><td>Meditation</td><td>Meditación</td></tr>
+            <tr><td>Improved Mind Blast</td><td>Explosión mental mejorada</td></tr>
+            <tr><td>Improved Psychic Scream</td><td>Alarido psíquico mejorado</td></tr>
+            <tr><td>Improved Power Word: Shield</td><td>Palabra de poder mejorada: escudo</td></tr>
+            <tr><td>Improved Mind Flay</td><td>Despelleje mental mejorado <span class="badge badge-derived">derivado</span></td></tr>
+            <tr><td>Devouring Contagion</td><td>Contagio devorador <span class="badge badge-derived">derivado</span></td></tr>
+            <tr><td>Early Demise</td><td>Muerte temprana <span class="badge badge-derived">derivado</span></td></tr>
+            <tr><td>Dark Inspiration</td><td>Inspiración oscura <span class="badge badge-derived">derivado</span></td></tr>
+            <tr><td>Twin Disciplines</td><td>Disciplinas gemelas <span class="badge badge-derived">derivado</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Clases, campos de batalla y conceptos</caption>
+          <thead><tr><th>Inglés</th><th>Castellano (oficial)</th></tr></thead>
+          <tbody>
+            <tr><td>Warrior · Rogue · Mage · Warlock</td><td>Guerrero · Pícaro · Mago · Brujo</td></tr>
+            <tr><td>Paladin · Druid · Priest · Shaman · Hunter</td><td>Paladín · Druida · Sacerdote · Chamán · Cazador</td></tr>
+            <tr><td>Discipline · Holy · Shadow</td><td>Disciplina · Sagrado · Sombras</td></tr>
+            <tr><td>Warsong Gulch</td><td>Garganta Grito de Guerra</td></tr>
+            <tr><td>Arathi Basin</td><td>Cuenca de Arathi</td></tr>
+            <tr><td>Alterac Valley</td><td>Valle de Alterac</td></tr>
+            <tr><td>Darkspear Islands</td><td>Islas Darkspear <span class="badge badge-derived">sin traducción oficial publicada</span></td></tr>
+            <tr><td>Grand Marshal · High Warlord</td><td>Gran Mariscal · Alto Señor de la Guerra</td></tr>
+            <tr><td>Honor · Honor Points</td><td>Honor · puntos de Honor</td></tr>
+            <tr><td>Mark of Honor</td><td>Marca de Honor</td></tr>
+            <tr><td>Resilience <span class="footnote">(no existía en esta época)</span></td><td>Temple</td></tr>
+            <tr><td>Crowd control (CC)</td><td>Control de multitudes</td></tr>
+            <tr><td>Burst</td><td>Estallido</td></tr>
+            <tr><td>Cooldown</td><td>Tiempo de reutilización</td></tr>
+            <tr><td>Damage over time (DoT)</td><td>Daño en el tiempo</td></tr>
+            <tr><td>Kiting</td><td>Kiting (matar a distancia)</td></tr>
+            <tr><td>Trinket</td><td>Abalorio</td></tr>
+            <tr><td>Stamina · Intellect · Spell hit</td><td>Aguante · Intelecto · puntería de hechizo</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="sec" id="fuentes">16 · Fuentes y créditos</h2>
+      <div class="rule"></div>
+      <p class="footnote">Datos del cliente y guías de Forever consultadas el 2026-11-24:</p>
+      <ul>
+        <li>WoW: Forever Shadow Priest Talents (build del cliente 1.60.1.70338) — <a href="https://elitistgaming.com/guides/wow-forever-talents/priest/shadow">elitistgaming.com</a></li>
+        <li>Shadow Priest PvP guide (actualizado el 11/11/2026) — <a href="https://wowforeverbuilds.com/guide/shadow-priest-pvp-guide">wowforeverbuilds.com</a></li>
+        <li>Shadow Priest Guide &amp; Build: raid y JcJ (árboles del cliente 1.60.1.70862) — <a href="https://eternadex.com/en/klassen/priester/schatten/">eternadex.com</a></li>
+        <li>WoW Forever PvP Guide: Darkspear Islands, Honor y rangos — <a href="https://www.hardcorehelper.com/forever/guides/wow-forever-pvp-guide">hardcorehelper.com</a></li>
+        <li>Cómo funciona la progresión JcJ en WoW: Forever (Blizzard) — <a href="https://news.blizzard.com/en-us/article/24303316/how-pvp-progression-in-world-of-warcraft-forever-works">news.blizzard.com</a></li>
+        <li>WoW: Forever ya está disponible (Blizzard) — <a href="https://news.blizzard.com/en-us/article/24315820/world-of-warcraft-forever-now-live">news.blizzard.com</a></li>
+        <li>Hotfixes del Sacerdote de noviembre de 2026 — <a href="https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-23-2026">news.blizzard.com</a></li>
+      </ul>
+
+      <div class="panel">
+        <p class="panel-title">Créditos de los recursos gráficos</p>
+        <ul>
+          <li><strong>Iconos de hechizo</strong> (34 archivos en <code>docs/assets/icons/</code>): los del cliente, descargados de la CDN de Wowhead.</li>
+          <li><strong>Mapas de campo de batalla</strong> (3 archivos en <code>docs/assets/maps/</code>): mapas oficiales del cliente, con los rótulos en inglés grabados en la imagen; debajo de cada uno tienes los nombres en castellano.</li>
+          <li><strong>Islas Darkspear</strong>: sin mapa oficial publicado todavía, se muestra un esquema propio en español.</li>
+          <li>Todos los recursos son <strong>© Blizzard Entertainment</strong> y se usan aquí como material de consulta personal, sin ánimo comercial.</li>
+          <li>Los nombres los sirve el servicio de descripciones de Wowhead con el idioma del juego en español (esES), que es la localización oficial de Blizzard. El script <code>docs/assets/build_icons.py</code> los regenera.</li>
+        </ul>
+      </div>
+      <p class="footnote"><strong>Aviso:</strong> las guías de la web para Forever son <em>teoría</em> y cambian con
+      cada hotfix. Cuando algo de esta guía contradiga tu cliente, <strong>el cliente manda</strong>.</p>
+
+    </main>
+
+    <aside class="side side-right" aria-label="Ficha rápida">
+      <h2>Ficha rápida</h2>
+
+      <div class="panel" style="margin-top:0">
+        <p class="panel-title">Build</p>
+        <div class="talent-bar" role="img" aria-label="18 Disciplina, 0 Sagrado, 33 Sombras">
+          <div class="tb-disc" style="flex:18">18</div>
+          <div class="tb-holy" style="flex:0.4;min-width:2px"></div>
+          <div class="tb-shadow" style="flex:33">33</div>
+        </div>
+        <p style="font-size:.86rem;margin:.6rem 0 0"><strong>Disciplina 18 · Sagrado 0 · Sombras 33</strong><br>
+        Alternativa con escudo: <strong>20/0/31</strong>.</p>
+      </div>
+
+      <div class="panel">
+        <p class="panel-title">Talentos que te salvan</p>
+        <ul class="skill-list">
+          <li><img class="ico" src="../../docs/assets/icons/blackout.jpg" alt="" width="36" height="36"><span><strong>Desmayo</strong> 5/5 — aturde 3 s</span></li>
+          <li><img class="ico" src="../../docs/assets/icons/silence.jpg" alt="" width="36" height="36"><span><strong>Silencio</strong> 1/1 — 5 s</span></li>
+          <li><img class="ico" src="../../docs/assets/icons/psychicscream.jpg" alt="" width="36" height="36"><span><strong>Alarido psíquico</strong> 2/2 — ≈22 s</span></li>
+          <li><img class="ico" src="../../docs/assets/icons/shadowform.jpg" alt="" width="36" height="36"><span><strong>Forma de las Sombras</strong> 1/1 — −15 % físico</span></li>
+          <li><img class="ico" src="../../docs/assets/icons/silentresolve.jpg" alt="" width="36" height="36"><span><strong>Resolución silenciosa</strong> 3/3 — −15 % control</span></li>
+          <li><img class="ico" src="../../docs/assets/icons/twindisciplines.jpg" alt="" width="36" height="36"><span><strong>Disciplinas gemelas</strong> 5/5 — +5 % instantáneos</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <p class="panel-title">Atributos</p>
+        <p style="font-size:.9rem;margin:0">Aguante → daño de hechizo → puntería → Intelecto</p>
+      </div>
+
+      <div class="panel">
+        <p class="panel-title">Bolsa de JcJ</p>
+        <ul class="check" style="font-size:.88rem">
+          <li>Poción de acción libre</li>
+          <li>Pociones de maná y piedra de salud</li>
+          <li>Comida con <em>Gourmet</em></li>
+          <li>Abalorio JcJ (rango 2)</li>
+          <li>Conjunto «Investidura» (rango 12–14)</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <p class="panel-title">Antes de cada pelea</p>
+        <ul class="check" style="font-size:.88rem">
+          <li>Fuego interno activo</li>
+          <li>Forma de las Sombras activa</li>
+          <li>Poción de maná a mano</li>
+          <li>Rezo de entereza puesto</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <p class="panel-title">Puntos de Legado</p>
+        <p style="font-size:.88rem;margin:0"><strong>Por el gran honor</strong> 5/5 ·
+        <strong>El rápido y el muerto</strong> 2/2 · Gourmet 1+2 · Permanencia 2 · Economía de reactivos 1 ·
+        Alerta máxima 1</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="chatbar">
+    <p class="line"><span class="say">El Sacerdote de las Sombras entra en el mundo.</span></p>
+    <p class="line"><span class="bad">Has muerto.</span> <span class="warn">Terror, de Palabra de las Sombras: dolor.</span> <span class="bad">Muertes: 4</span></p>
+    <p class="line"><span class="ok">Has obtenido el logro «Muerto por no silenciar al sanador».</span></p>
+    <p class="line"><span class="say">Consejo:</span> <span class="ok">miedo primero, daño después.</span> <span class="warn">Forma de las Sombras sin plan de sanación = muerte.</span></p>
+    <p class="meta">Versión 2.0 · cliente 1.60.1 · 2026-11-26 · 34 iconos y 3 mapas oficiales embebidos en el propio archivo ·
+    los hotfixes cambian los números: el cliente manda.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var fill = document.querySelector('#progressFill');
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var sections = tocLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); })
+                          .filter(Boolean);
+  var printBtn = document.querySelector('#printBtn');
+
+  function onScroll(){
+    var doc = document.documentElement;
+    var max = (doc.scrollHeight - doc.clientHeight) || 1;
+    if (fill) fill.style.width = Math.min(100, Math.max(0, (doc.scrollTop / max) * 100)) + '%';
+    var active = null;
+    var line = doc.scrollTop + 140;
+    for (var i = 0; i < sections.length; i++){
+      if (sections[i].offsetTop <= line) active = sections[i];
+    }
+    tocLinks.forEach(function(a){
+      var on = active && a.getAttribute('href') === '#' + active.id;
+      a.classList.toggle('active', !!on);
+      if (on) { a.setAttribute('aria-current','true'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  // Si las imagenes no cargan (plantilla abierta sin su carpeta assets), avisa en pantalla.
+  function reportImages(){
+    var status = document.querySelector('#asset-status');
+    var total = document.images.length;
+    var ok = Array.prototype.filter.call(document.images, function(img){
+      return img.complete && img.naturalWidth > 0;
+    }).length;
+    if (!status) return;
+    if (ok === total && total > 0){
+      status.textContent = '✓ ' + ok + ' de ' + total + ' imágenes cargadas: iconos y mapas van dentro de este archivo, no necesita nada más.';
+      status.className = 'asset-status';
+    } else {
+      status.textContent = '✗ Solo se ven ' + ok + ' de ' + total + ' imágenes. Este archivo está incompleto o abriste la plantilla en vez de la guía: usa el archivo único de docs/ (guia-pvp-sacerdote-sombras.html).';
+      status.className = 'asset-status bad';
+    }
+  }
+
+  function warnIfImagesFailed(){
+    var failed = Array.prototype.filter.call(document.images, function(img){
+      return img.complete && img.naturalWidth === 0;
+    });
+    if (!failed.length) return;
+    var warning = document.querySelector('#img-warning');
+    if (!warning) return;
+    warning.style.display = 'block';
+    document.body.style.paddingTop = warning.offsetHeight + 'px';
+  }
+  if (document.readyState === 'complete') { reportImages(); warnIfImagesFailed(); }
+  else { window.addEventListener('load', function(){ reportImages(); warnIfImagesFailed(); }); }
+
+  if (printBtn){
+    printBtn.addEventListener('click', function(){
+      var closed = document.querySelectorAll('details.collapse:not([open])');
+      Array.prototype.forEach.call(closed, function(d){ d.open = true; });
+      window.print();
+      Array.prototype.forEach.call(closed, function(d){ d.open = false; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
