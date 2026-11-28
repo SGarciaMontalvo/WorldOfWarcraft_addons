@@ -61,7 +61,7 @@ the first addon (FelWatch) that proves the pipeline end to end.
 | T7 | S7, S3 | inline: InnerReminder, specs first, secret-safe aura reading | `pendiente` feat(innerreminder): recordatorio de Fuego Interno |
 | T8 | S8, S2, S3 | inline: pure core of Baglock, specs first | `b573a85` feat(baglock): nucleo puro con sus specs |
 | T9 | S8, S3, S4 | inline: client glue, red frame, modal, packaging | `61e9388` feat(baglock): marco rojo, modal y bloqueo en la bolsa |
-| T10 | S8, S9 | inline: lazy bag buttons, slot resolution, fake client harness, specs first | `pending` fix(baglock): envolver los botones de la bolsa cuando se abren |
+| T10 | S8, S9 | inline: lazy bag buttons, slot resolution, fake client harness, specs first | `8d1a258` fix(baglock): envolver los botones de la bolsa cuando se abren |
 
 ## Slices
 
