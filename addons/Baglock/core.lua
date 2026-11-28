@@ -124,6 +124,57 @@ function Core.Link.parseItemName(link)
   return nil
 end
 
+--- Bag and slot ids ---------------------------------------------------------
+
+Core.Slot = {}
+
+--- @param value any
+--- @return number|nil the value as an integer, nil when it is not one
+local function asInteger(value)
+  local number = tonumber(value)
+  if not number or number ~= math.floor(number) then
+    return nil
+  end
+  return number
+end
+
+--- Picks the bag id out of the candidates, in the order they are given.
+---
+--- The backpack is bag 0, the equipped bags are 1 to 4 and the bank bags are
+--- negative, so any integer is a candidate: the bag id is chosen for its
+--- position in the list, never for its range.
+---
+--- @param ... any
+--- @return number|nil
+function Core.Slot.pickBag(...)
+  for index = 1, select("#", ...) do
+    local number = asInteger((select(index, ...)))
+    if number then
+      return number
+    end
+  end
+  return nil
+end
+
+--- Picks the slot id out of the candidates, in the order they are given.
+---
+--- Bag slots are 1-based, so zero and the negative numbers are never a slot.
+--- That is what keeps the frame id of a slot button from being read as its
+--- slot, which is the trap the client sets for this addon: the button exposes
+--- the slot through GetSlotID, while GetID returns a frame id.
+---
+--- @param ... any
+--- @return number|nil
+function Core.Slot.pickSlot(...)
+  for index = 1, select("#", ...) do
+    local number = asInteger((select(index, ...)))
+    if number and number >= 1 then
+      return number
+    end
+  end
+  return nil
+end
+
 --- Action decisions --------------------------------------------------------
 
 Core.Action = {}
@@ -200,9 +251,10 @@ local STRINGS = {
     none = "no locked items",
     cleared = "locks cleared",
     list = "locked items:",
-    help = "/bl | list | clear | help",
+    help = "/bl | list | clear | scan | debug | help",
     hint = "Alt+click an item in your bags to lock or unlock it.",
     unknown = "unknown item",
+    scanned = "bags rescanned, slot buttons:",
     noConfirm = "no confirmation dialog available, the action was cancelled",
   },
   es = {
@@ -213,9 +265,10 @@ local STRINGS = {
     none = "no hay objetos bloqueados",
     cleared = "bloqueos borrados",
     list = "objetos bloqueados:",
-    help = "/bl | list | clear | help",
+    help = "/bl | list | clear | scan | debug | help",
     hint = "Alt+clic en un objeto de la bolsa para bloquearlo o desbloquearlo.",
     unknown = "objeto desconocido",
+    scanned = "bolsas reexploradas, botones de ranura:",
     noConfirm = "no se pudo mostrar la confirmación, acción cancelada",
   },
 }

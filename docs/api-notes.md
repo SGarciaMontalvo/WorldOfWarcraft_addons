@@ -192,20 +192,55 @@ How the bag UI is driven:
 
 - Since 10.0 the bag buttons are driven by the `ContainerFrameItemButtonMixin`
   mixin (`ContainerFrameItemButton_OnModifiedClick` no longer exists as a
-  global), and the mixin reads its slot with `self:GetBagID()` and
-  `self:GetID()`.
+  global). The bag comes from `self:GetBagID()` and the slot from
+  `self:GetSlotID()`; `self:GetID()` is a frame id, not the slot, and on a
+  slot button it is 0. Reading `GetID()` as the slot is the mistake that made
+  the first version of Baglock do nothing at all in the game.
 - `StaticPopupDialogs` plus `StaticPopup_Show` is the sanctioned way to put a
   modal in front of an action, and it is what Baglock uses.
 
 Open questions (verify in game):
 
-- Which of these resolves a bag button on this client: the `GetBagID`/`GetID`
-  methods, the `bagID`/`slotID` fields, or the `bagID`/`slotID` attributes.
-- Whether `Frame:GetScript` exists here, so the addon can capture the game's
-  own click handler instead of guessing it from the mixin.
-- Whether `ContainerFrameItemButtonMixin` is reachable as a global.
-- Which popup the game shows when an item is destroyed, in case the modal has
-  to move from the bag button to that popup.
+- Whether the wrapped handler of a slot button keeps its tooltip, since the
+  client rewrites the `OnEnter` script of the button when it repopulates a bag.
+- The exact invocation style of the cached handler in this client: the addon
+  calls it with the button first, which is how the client calls a frame
+  script, and it never captures its own wrapper as the original.
+- Whether the modal has to move from the bag button to the popup the client
+  shows when an item is destroyed.
+
+## Bag frames and slot buttons
+
+What the game does, and what an addon that touches the bags has to assume:
+
+- **The bag frames and their slot buttons are created lazily.** They do not
+  exist at `PLAYER_LOGIN`: the client creates them the first time the player
+  opens each bag, and it rewrites the scripts of a button when it repopulates
+  a bag. An addon that scans the bags only at login wraps nothing and its
+  wrappers are silently replaced on the next update. This was the first of
+  the two bugs of Baglock v0.1.0: the click reached the game, never the addon.
+- **The slot is `GetSlotID()` (or the `slotID` field), not `GetID()`.** `GetID()`
+  is a frame id and it is 0 on a slot button. Reading it as the slot resolves
+  a slot that holds no item, so the addon reads no item link and does nothing
+  without any error. That was the second bug.
+- **Slot ids are 1-based.** A bag slot is never 0 and never negative, so
+  rejecting those candidates is what keeps a frame id from being read as a
+  slot.
+- **Bag ids are 0 for the backpack, 1 to 4 for the equipped bags and negative
+  for the bank.** A bag id may therefore be any integer, and it is chosen by
+  the order of the candidates, not by its range.
+- **The slot buttons can be nested.** When the bag frames put their buttons in
+  a scroll box they are not direct children, so the scan walks children with a
+  depth limit instead of looking one level down.
+- **`hooksecurefunc` is the way to observe the client without replacing it.**
+  It takes a global function name or a mixin table plus the method name:
+  `hooksecurefunc("ContainerFrame_Update", fn)` and
+  `hooksecurefunc(ContainerFrameItemButtonMixin, "OnLoad", fn)` both leave the
+  client's own function in place and are what let Baglock see a bag that opens
+  after login.
+- **A hidden rescan is still needed.** The hooks cover the moments the client
+  announces; a throttled `OnUpdate` scan is the net for the rest, at 0.5s while
+  a bag frame is on screen and at 2s otherwise.
 
 ## Sources
 

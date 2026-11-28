@@ -41,6 +41,12 @@ the first addon (FelWatch) that proves the pipeline end to end.
   The third addon lets the player lock objects in the bags. A locked object
   shows a red frame, and any attempt to sell it or throw it away asks for
   confirmation in a modal with that exact wording.
+- **S9** — "Amigo, pues no funciona. Le doy alt+click y no lo bloqeua ni se pone
+  en rojo. Arréglalo"
+  Alt+click on a bag item must lock it and paint the red frame in a bag the
+  player opens after logging in, not only in the bags that existed at login.
+  A click on a slot whose item the addon cannot read must keep behaving exactly
+  like the game instead of being swallowed in silence.
 
 ## Tasks
 
@@ -55,6 +61,7 @@ the first addon (FelWatch) that proves the pipeline end to end.
 | T7 | S7, S3 | inline: InnerReminder, specs first, secret-safe aura reading | `pendiente` feat(innerreminder): recordatorio de Fuego Interno |
 | T8 | S8, S2, S3 | inline: pure core of Baglock, specs first | `b573a85` feat(baglock): nucleo puro con sus specs |
 | T9 | S8, S3, S4 | inline: client glue, red frame, modal, packaging | `61e9388` feat(baglock): marco rojo, modal y bloqueo en la bolsa |
+| T10 | S8, S9 | inline: lazy bag buttons, slot resolution, fake client harness, specs first | `pending` fix(baglock): envolver los botones de la bolsa cuando se abren |
 
 ## Slices
 
@@ -195,3 +202,29 @@ the boundary is recorded here and the delivery shape is chosen here:
   Verified at close: 89 specs pass, the four changed Lua files load under
   `lua5.1`, the working tree is clean and the generated guide rebuilds to a
   single file with no reference to `assets/`.
+- **L21** — Sergio, after installing `Baglock-0.1.0.zip` in the game: "Amigo,
+  pues no funciona. Le doy alt+click y no lo bloqeua ni se pone en rojo.
+  Arréglalo". Two root causes, both in the client glue and both silent: the bag
+  frames and their slot buttons are created lazily, the first time each bag is
+  opened, so the scan at `PLAYER_LOGIN` wrapped nothing that existed yet; and
+  the slot was resolved through `GetID()`, which on a slot button is a frame id
+  of 0, so even a click that reached the addon read the wrong slot, found no
+  item link and returned without a word.
+- **L22** — Fix for L21, test first: the new `test/baglock_client_spec.lua`
+  builds a fake client (frames with scripts and children, a bag opened after
+  login, slot buttons whose `GetID` is 0, item links, the confirmation dialog)
+  and reproduced the failure before any code changed — the wrapper was never
+  installed, exactly like in the game. The glue now observes the client with
+  `hooksecurefunc` on `ContainerFrame_Update` and on the `OnLoad` of
+  `ContainerFrameItemButtonMixin`/`ItemButtonMixin`, keeps a throttled rescan
+  as the net (0.5s while a bag frame is on screen, 2s otherwise), re-reads the
+  script before replacing it, takes the slot from `GetSlotID()`/`slotID` with
+  the frame id as the last resort through the new pure `Core.Slot`, walks
+  nested buttons with a depth limit, lets an unreadable slot fall through to
+  the game handler, prints the alt+click hint once at login and adds `/bl scan`
+  and `/bl debug` so the next failure arrives with numbers instead of a
+  description. Verified: 113 specs pass (89 before, 7 of `Core.Slot`, 17 of the
+  fake client), `luac5.1 -p` clean, no `C_Item.DeleteItem`,
+  `C_Item.ConfirmDeleteItem` or `UseContainerItem` anywhere, version bumped to
+  `0.2.0`. Still pending: the in-game check by Sergio, and the branch stays
+  unmerged until he confirms the behaviour.

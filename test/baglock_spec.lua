@@ -197,3 +197,35 @@ describe("Core.locale", function()
     assert_equal("en", Core.locale.pick("frFR"))
   end)
 end)
+
+describe("Core.Slot", function()
+  it("takes the first bag id it is given", function()
+    assert_equal(1, Core.Slot.pickBag(1, 3))
+  end)
+
+  it("accepts the backpack and the bank bags as bag ids", function()
+    assert_equal(0, Core.Slot.pickBag(0))
+    assert_equal(-1, Core.Slot.pickBag(-1))
+  end)
+
+  it("skips a bag id that is not a number", function()
+    assert_equal(4, Core.Slot.pickBag(nil, "4"))
+  end)
+
+  it("has no bag id when no candidate is one", function()
+    assert_nil(Core.Slot.pickBag(nil, "bag"))
+  end)
+
+  it("takes the slot before the frame id of the button", function()
+    assert_equal(3, Core.Slot.pickSlot(3, 0))
+  end)
+
+  it("never reads a frame id as a bag slot", function()
+    assert_equal(3, Core.Slot.pickSlot(nil, nil, 3))
+    assert_equal(3, Core.Slot.pickSlot(0, -1, 3))
+  end)
+
+  it("has no slot id when the only candidate is a frame id", function()
+    assert_nil(Core.Slot.pickSlot(0, nil))
+  end)
+end)

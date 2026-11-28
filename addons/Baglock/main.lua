@@ -22,6 +22,11 @@ local BAG_REFRESH_INTERVAL = 0.5
 local LOCK_COLOR = { 0.85, 0.1, 0.1 }
 local BORDER_THICKNESS = 2
 local POPUP_NAME = "BAGLOCK_CONFIRM"
+local SCAN_TICK = 0.1
+local OPEN_SCAN_INTERVAL = 0.5
+local IDLE_SCAN_INTERVAL = 2
+local MAX_BAG_DEPTH = 4
+local BAG_MIXIN_NAMES = { "ContainerFrameItemButtonMixin", "ItemButtonMixin" }
 
 local db = nil
 local strings = Core.strings("en")
@@ -30,6 +35,12 @@ local lastBagRefresh = nil
 local hoveredItem = nil
 local lastClickedItem = nil
 local pendingAction = nil
+local bagFrames = nil
+local installBagHooks = nil
+local scanAccumulator = 0
+local bagsDirty = false
+local hookedFrameUpdate = false
+local hookedMixinLoad = false
 
 --- Helpers -----------------------------------------------------------------
 
@@ -47,6 +58,33 @@ local function printMessage(message)
   elseif type(print) == "function" then
     print("Baglock: " .. message)
   end
+end
+
+--- Calls a method of a frame and returns its first value, or nil when the
+--- frame does not have the method or the call raises.
+---
+--- @param object table|nil
+--- @param methodName string
+--- @return any
+local function callMethod(object, methodName, ...)
+  if type(object) ~= "table" or type(object[methodName]) ~= "function" then
+    return nil
+  end
+  local ok, value = pcall(object[methodName], object, ...)
+  if not ok then
+    return nil
+  end
+  return value
+end
+
+--- @param frame table|nil
+--- @return string|nil name of the frame
+local function frameName(frame)
+  local name = callMethod(frame, "GetName")
+  if type(name) == "string" then
+    return name
+  end
+  return nil
 end
 
 --- Reads the script of a frame without ever raising an error.
@@ -107,29 +145,15 @@ local function resolveBagId(button)
   if type(button) ~= "table" then
     return nil
   end
-  if type(button.GetBagID) == "function" then
-    local ok, bagId = pcall(button.GetBagID, button)
-    if ok then
-      local number = tonumber(bagId)
-      if number then
-        return number
-      end
-    end
-  end
-  local field = tonumber(button.bagID)
-  if field then
-    return field
-  end
-  if type(button.GetAttribute) == "function" then
-    local ok, bagId = pcall(button.GetAttribute, button, "bagID")
-    if ok then
-      local number = tonumber(bagId)
-      if number then
-        return number
-      end
-    end
-  end
-  return nil
+  local parent = callMethod(button, "GetParent")
+
+  return Core.Slot.pickBag(
+    callMethod(button, "GetBagID"),
+    button.bagID,
+    callMethod(button, "GetAttribute", "bagID"),
+    callMethod(parent, "GetID"),
+    type(parent) == "table" and parent.ID or nil
+  )
 end
 
 --- @param button table
@@ -138,33 +162,18 @@ local function resolveSlotId(button)
   if type(button) ~= "table" then
     return nil
   end
-  if type(button.GetID) == "function" then
-    local ok, slotId = pcall(button.GetID, button)
-    if ok then
-      local number = tonumber(slotId)
-      if number then
-        return number
-      end
-    end
-  end
-  local field = tonumber(button.slotID)
-  if field then
-    return field
-  end
-  local identifier = tonumber(button.ID)
-  if identifier then
-    return identifier
-  end
-  if type(button.GetAttribute) == "function" then
-    local ok, slotId = pcall(button.GetAttribute, button, "slotID")
-    if ok then
-      local number = tonumber(slotId)
-      if number then
-        return number
-      end
-    end
-  end
-  return nil
+
+  -- The client of Forever exposes the slot through GetSlotID and keeps the
+  -- frame id in GetID, so the accessor comes first and the frame id is only a
+  -- last resort for the older bag frames, where the id of the button was the
+  -- slot.
+  return Core.Slot.pickSlot(
+    callMethod(button, "GetSlotID"),
+    button.slotID,
+    callMethod(button, "GetID"),
+    button.ID,
+    callMethod(button, "GetAttribute", "slotID")
+  )
 end
 
 --- @param frame table|nil
@@ -188,31 +197,32 @@ end
 
 --- Collects the frames that may hold the bag slot buttons.
 --
---- The main container frame is the global one; when the client does not
---- expose it, the bag frames are the children of UIParent whose name starts
---- with ContainerFrame.
+--- The bag frames are created by the client the first time the player opens
+--- each bag, so this list is empty at login and grows as the bags are used.
+--- The global container frame and the children of UIParent whose name starts
+--- with ContainerFrame are the frames the client has created so far.
 --
 --- @return table frames
 local function collectBagFrames()
   local frames = {}
+  local seen = {}
 
-  local container = rawget(_G, "ContainerFrame")
-  if type(container) == "table" then
-    frames[#frames + 1] = container
+  local function add(frame)
+    if type(frame) == "table" and not seen[frame] then
+      seen[frame] = true
+      frames[#frames + 1] = frame
+    end
   end
+
+  add(rawget(_G, "ContainerFrame"))
+  add(rawget(_G, "ContainerFrameCombinedBags"))
 
   local children = childrenOf(UIParent)
   if children then
     for _, child in ipairs(children) do
-      local name = nil
-      if type(child) == "table" and type(child.GetName) == "function" then
-        local ok, childName = pcall(child.GetName, child)
-        if ok and type(childName) == "string" then
-          name = childName
-        end
-      end
+      local name = frameName(child)
       if name and name:match("^ContainerFrame") then
-        frames[#frames + 1] = child
+        add(child)
       end
     end
   end
@@ -220,39 +230,49 @@ local function collectBagFrames()
   return frames
 end
 
+--- Collects the bag slot buttons that hang from one frame.
+--
+--- The buttons are not always direct children of the bag frame: the client
+--- nests them in a scroll box, so the walk goes down a bounded number of
+--- levels and stops at the first button it recognizes.
+--
+--- @param frame table
+--- @param buttons table
+--- @param seen table
+--- @param depth number
+local function walkSlotButtons(frame, buttons, seen, depth)
+  if depth > MAX_BAG_DEPTH then
+    return
+  end
+  local children = childrenOf(frame)
+  if not children then
+    return
+  end
+  for _, child in ipairs(children) do
+    if type(child) == "table" and not seen[child] then
+      seen[child] = true
+      if isSlotButton(child) then
+        buttons[#buttons + 1] = child
+      else
+        walkSlotButtons(child, buttons, seen, depth + 1)
+      end
+    end
+  end
+end
+
 --- Collects the bag slot buttons of the client.
 --
---- The children of the bag frame are the bag frames themselves, so the slot
--- buttons are one level deeper. A button is only kept when it resolves both
---- a bag id and a slot id.
+--- A button is only kept when it resolves both a bag id and a slot id: a
+--- button without them is not a bag slot, and the addon leaves it alone.
 --
+--- @param frames table|nil bag frames, collected when not given
 --- @return table buttons
-local function collectBagButtons()
+local function collectBagButtons(frames)
   local buttons = {}
   local seen = {}
 
-  for _, frame in ipairs(collectBagFrames()) do
-    local children = childrenOf(frame)
-    if children then
-      for _, child in ipairs(children) do
-        if isSlotButton(child) then
-          if not seen[child] then
-            seen[child] = true
-            buttons[#buttons + 1] = child
-          end
-        else
-          local grandchildren = childrenOf(child)
-          if grandchildren then
-            for _, grandchild in ipairs(grandchildren) do
-              if isSlotButton(grandchild) and not seen[grandchild] then
-                seen[grandchild] = true
-                buttons[#buttons + 1] = grandchild
-              end
-            end
-          end
-        end
-      end
-    end
+  for _, frame in ipairs(frames or collectBagFrames()) do
+    walkSlotButtons(frame, buttons, seen, 1)
   end
 
   return buttons
@@ -527,8 +547,12 @@ local function handleBagClick(button, buttonName)
   local style = button.__baglockGameClickStyle
 
   if decision.action == Core.Action.ACTIONS.TOGGLE then
-    toggleLock(itemId, itemName)
-    return
+    if itemId then
+      toggleLock(itemId, itemName)
+      return
+    end
+    -- The slot holds nothing the addon can read: the click keeps doing what
+    -- the game always did with it.
   end
 
   if decision.action == Core.Action.ACTIONS.PROMPT then
@@ -644,14 +668,39 @@ local function resolveDragHandler(button)
   return nil
 end
 
+--- Puts one of the wrappers of the addon on the button, unless it is already
+--- the script the client would call.
+--
+--- @param button table
+--- @param scriptName string
+--- @param wrapperField string name of the field that keeps the wrapper
+--- @param handler function the wrapper, called with the button first
+--- @return boolean installed
+local function installScript(button, scriptName, wrapperField, handler)
+  if type(button[wrapperField]) ~= "function" then
+    button[wrapperField] = handler
+  end
+  if getScript(button, scriptName) == button[wrapperField] then
+    return true
+  end
+  local ok = pcall(button.SetScript, button, scriptName, button[wrapperField])
+  return ok == true
+end
+
 --- Installs the wrappers on a bag slot button.
 --
 --- A button without a resolvable handler is left alone: the addon never
---- breaks the bag UI.
+--- breaks the bag UI. The client rewrites the scripts of a button when it
+--- repopulates a bag, so this runs again on every refresh and checks the
+--- script it reads back before replacing it.
 --
 --- @param button table
 --- @return boolean wrapped
 local function installWrappers(button)
+  if type(button.SetScript) ~= "function" then
+    return false
+  end
+
   local clickHandler = resolveClickHandler(button)
   if not clickHandler then
     return false
@@ -660,48 +709,34 @@ local function installWrappers(button)
   button.__baglockGameClick = clickHandler.fn
   button.__baglockGameClickStyle = clickHandler.style
 
-  if type(button.SetScript) ~= "function" then
-    return false
-  end
-
-  if type(button.__baglockClickWrapper) ~= "function" then
-    button.__baglockClickWrapper = function(self, buttonName)
-      handleBagClick(self, buttonName)
-    end
-  end
-  pcall(button.SetScript, button, "OnClick", button.__baglockClickWrapper)
+  installScript(button, "OnClick", "__baglockClickWrapper", function(self, buttonName)
+    handleBagClick(self, buttonName)
+  end)
 
   local dragHandler = resolveDragHandler(button)
   if dragHandler then
     button.__baglockGameDrag = dragHandler.fn
     button.__baglockGameDragStyle = dragHandler.style
 
-    if type(button.__baglockDragWrapper) ~= "function" then
-      button.__baglockDragWrapper = function(self)
-        handleBagDragStart(self)
-      end
-    end
-    pcall(button.SetScript, button, "OnDragStart", button.__baglockDragWrapper)
+    installScript(button, "OnDragStart", "__baglockDragWrapper", function(self)
+      handleBagDragStart(self)
+    end)
   end
 
   -- The hover tracking is only safe when the script of the button can be
   -- read back, so the tooltip of the game keeps working.
-  if type(button.GetScript) == "function" then
-    local enterScript = getScript(button, "OnEnter")
-    if type(enterScript) == "function" and enterScript ~= button.__baglockEnterWrapper then
-      button.__baglockGameEnter = enterScript
-      button.__baglockGameEnterStyle = "script"
-    end
-    if type(button.__baglockGameEnter) == "function" then
-      if type(button.__baglockEnterWrapper) ~= "function" then
-        button.__baglockEnterWrapper = function(self)
-          handleBagEnter(self)
-        end
-      end
-      pcall(button.SetScript, button, "OnEnter", button.__baglockEnterWrapper)
-    end
+  local enterScript = getScript(button, "OnEnter")
+  if type(enterScript) == "function" and enterScript ~= button.__baglockEnterWrapper then
+    button.__baglockGameEnter = enterScript
+    button.__baglockGameEnterStyle = "script"
+  end
+  if type(button.__baglockGameEnter) == "function" then
+    installScript(button, "OnEnter", "__baglockEnterWrapper", function(self)
+      handleBagEnter(self)
+    end)
   end
 
+  button.__baglockWrapped = true
   return true
 end
 
@@ -717,18 +752,158 @@ local function shouldRefreshBags()
   return false
 end
 
---- Reinstalls the wrappers and repaints the red frames.
+--- Looks at the bags again: wraps the buttons, repaints the red frames and
+--- refreshes the cached list of bag frames.
+---
+--- @return number how many slot buttons the bags hold
 local function refreshBags()
   if not db then
-    return
+    return 0
   end
 
-  local buttons = collectBagButtons()
+  bagFrames = collectBagFrames()
+
+  local buttons = collectBagButtons(bagFrames)
   for _, button in ipairs(buttons) do
     installWrappers(button)
   end
   for _, button in ipairs(buttons) do
     updateBorder(button)
+  end
+
+  return #buttons
+end
+
+--- @return boolean true when at least one bag frame is on screen
+local function anyBagFrameShown()
+  for _, frame in ipairs(bagFrames or {}) do
+    local shown = callMethod(frame, "IsShown")
+    if shown == nil then
+      shown = callMethod(frame, "IsVisible")
+    end
+    if shown == true then
+      return true
+    end
+  end
+  return false
+end
+
+--- Keeps the addon in step with the client.
+---
+--- The bag frames and their buttons do not exist at login: the client creates
+--- them the first time the player opens each bag, and it rewrites the scripts
+--- of a button when it repopulates one. The hooks catch the moments the client
+--- announces; this scan is the safety net for the rest, and it repaints the
+--- slots of a bag that is on screen.
+---
+--- @param _ table the event frame, unused
+--- @param elapsed number seconds since the previous frame
+local function onUpdate(_, elapsed)
+  if not db then
+    return
+  end
+
+  scanAccumulator = scanAccumulator + (tonumber(elapsed) or 0)
+  if scanAccumulator < SCAN_TICK then
+    return
+  end
+
+  if not (hookedFrameUpdate and hookedMixinLoad) and installBagHooks then
+    installBagHooks()
+  end
+
+  if bagsDirty then
+    scanAccumulator = 0
+    bagsDirty = false
+    refreshBags()
+    return
+  end
+
+  -- A bag that is on screen is repainted twice a second; the rescan of a
+  -- client that says nothing about its bags is the slower net.
+  local interval = OPEN_SCAN_INTERVAL
+  if not anyBagFrameShown() then
+    interval = IDLE_SCAN_INTERVAL
+  end
+  if scanAccumulator < interval then
+    return
+  end
+  scanAccumulator = 0
+
+  refreshBags()
+end
+
+--- Watches the moments in which the client builds or repopulates a bag.
+---
+--- The bag frames and their buttons are created lazily, so the addon has to
+--- observe the client instead of assuming that a button it did not see at
+--- login will never exist.
+installBagHooks = function()
+  if type(hooksecurefunc) ~= "function" then
+    return
+  end
+  if hookedFrameUpdate and hookedMixinLoad then
+    return
+  end
+
+  if not hookedFrameUpdate and type(rawget(_G, "ContainerFrame_Update")) == "function" then
+    hooksecurefunc("ContainerFrame_Update", function()
+      if db then
+        pcall(refreshBags)
+      end
+    end)
+    hookedFrameUpdate = true
+  end
+
+  if not hookedMixinLoad then
+    for _, name in ipairs(BAG_MIXIN_NAMES) do
+      local mixin = rawget(_G, name)
+      if type(mixin) == "table" and type(mixin.OnLoad) == "function" then
+        hooksecurefunc(mixin, "OnLoad", function()
+          bagsDirty = true
+        end)
+        hookedMixinLoad = true
+        break
+      end
+    end
+  end
+end
+
+--- Prints what the addon sees, so a failure in the game can be reported with
+--- numbers instead of with a description.
+local function debugReport()
+  local frames = collectBagFrames()
+  local buttons = collectBagButtons(frames)
+  local wrapped = 0
+  for _, button in ipairs(buttons) do
+    if type(button.__baglockClickWrapper) == "function"
+      and getScript(button, "OnClick") == button.__baglockClickWrapper then
+      wrapped = wrapped + 1
+    end
+  end
+
+  printMessage(string.format(
+    "debug: loaded=%s locks=%d frames=%d buttons=%d wrapped=%d",
+    tostring(db ~= nil), Core.Lock.count(db and db.locks), #frames, #buttons, wrapped))
+
+  local names = {}
+  for _, frame in ipairs(frames) do
+    names[#names + 1] = frameName(frame) or "?"
+  end
+  printMessage("debug: frames: " .. (#names > 0 and table.concat(names, ", ") or "none"))
+
+  local button = buttons[1]
+  if button then
+    local bagId = resolveBagId(button)
+    local slotId = resolveSlotId(button)
+    local itemId, itemName = getSlotItem(bagId, slotId)
+    local handler = resolveClickHandler(button)
+    printMessage(string.format(
+      "debug: sample name=%s bag=%s slot=%s item=%s label=%s handler=%s",
+      tostring(frameName(button)), tostring(bagId), tostring(slotId),
+      tostring(itemId), tostring(itemName), handler and handler.style or "none"))
+  else
+    printMessage("debug: no bag buttons found, open a bag and run /bl scan")
   end
 end
 
@@ -770,6 +945,11 @@ if type(SlashCmdList) == "table" then
       end
       refreshBags()
       printMessage(strings.cleared)
+    elseif command == "scan" then
+      local total = refreshBags()
+      printMessage(strings.scanned .. " " .. total)
+    elseif command == "debug" then
+      debugReport()
     elseif command == "help" then
       printMessage(strings.help)
     else
@@ -818,12 +998,19 @@ local function onEvent(frame, event, ...)
   elseif event == "PLAYER_LOGIN" then
     strings = Core.strings(Core.locale.pick(type(GetLocale) == "function" and GetLocale() or nil))
     registerDialog()
+    installBagHooks()
 
     owner:RegisterEvent("BAG_UPDATE")
+    owner:RegisterEvent("BAG_UPDATE_DELAYED")
     owner:RegisterEvent("PLAYER_ENTERING_WORLD")
 
     refreshBags()
-  elseif event == "BAG_UPDATE" then
+
+    if db and not db.hintShown then
+      db.hintShown = true
+      printMessage(strings.hint)
+    end
+  elseif event == "BAG_UPDATE" or event == "BAG_UPDATE_DELAYED" then
     if shouldRefreshBags() then
       refreshBags()
     end
@@ -839,7 +1026,13 @@ if type(CreateFrame) == "function" then
   if ok and type(created) == "table" then
     eventFrame = created
     eventFrame:SetScript("OnEvent", onEvent)
+    eventFrame:SetScript("OnUpdate", onUpdate)
     eventFrame:RegisterEvent("ADDON_LOADED")
     eventFrame:RegisterEvent("PLAYER_LOGIN")
+
+    -- The bag frames and the buttons of the client do not exist yet at this
+    -- point: they are created the first time each bag is opened. Watching the
+    -- client is what lets the addon wrap them when they appear.
+    installBagHooks()
   end
 end
