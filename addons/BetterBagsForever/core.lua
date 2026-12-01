@@ -1,8 +1,8 @@
--- Baglock core.
+-- Better Bags Forever core.
 --
--- Baglock protects items in the bags: the player marks an item as locked and
--- the addon puts a confirmation modal in front of the destructive actions on
--- it, selling it at a vendor or throwing it away.
+-- Better Bags Forever protects items in the bags: the player marks an item as
+-- locked and the addon puts a confirmation modal in front of the destructive
+-- actions on it, selling it at a vendor or throwing it away.
 --
 -- The locks are kept per item id, so a lock survives moving the item between
 -- bags, changing the bag size and logging in again. Locking one Healthstone
@@ -175,6 +175,106 @@ function Core.Slot.pickSlot(...)
   return nil
 end
 
+--- Equipment sets ----------------------------------------------------------
+
+Core.Sets = {}
+
+--- Records the item ids of one saved equipment set.
+---
+--- The client hands the item ids of a set as a plain array, so anything that
+--- is not a positive integer is not an item and is dropped here instead of
+--- reaching the lookup the bag slots query on every repaint.
+---
+--- @param registry table|nil
+--- @param itemIds table|nil array of item ids
+--- @return table the registry
+function Core.Sets.add(registry, itemIds)
+  local sets = registry or {}
+  if type(itemIds) ~= "table" then
+    return sets
+  end
+  for _, value in ipairs(itemIds) do
+    local id = tonumber(value)
+    if id and id > 0 then
+      sets[id] = true
+    end
+  end
+  return sets
+end
+
+--- Merges every saved equipment set into one item id lookup.
+---
+--- @param lists table|nil array of arrays of item ids, one per set
+--- @return table registry
+function Core.Sets.build(lists)
+  local sets = {}
+  if type(lists) ~= "table" then
+    return sets
+  end
+  for _, itemIds in ipairs(lists) do
+    Core.Sets.add(sets, itemIds)
+  end
+  return sets
+end
+
+--- @param registry table|nil
+--- @param itemId number|nil
+--- @return boolean
+function Core.Sets.isIn(registry, itemId)
+  if type(registry) ~= "table" then
+    return false
+  end
+  local id = tonumber(itemId)
+  if not id then
+    return false
+  end
+  return registry[id] == true
+end
+
+--- @param registry table|nil
+--- @return number
+function Core.Sets.count(registry)
+  if type(registry) ~= "table" then
+    return 0
+  end
+  local total = 0
+  for _ in pairs(registry) do
+    total = total + 1
+  end
+  return total
+end
+
+--- Markers -----------------------------------------------------------------
+
+Core.Marker = {}
+
+Core.Marker.CORNERS = {
+  TOPRIGHT = "TOPRIGHT",
+  TOPLEFT = "TOPLEFT",
+}
+
+--- Decides where each marker of a bag slot goes.
+---
+--- A locked item shows the red cross on the top right corner, and the cross
+--- replaces the four red borders of the old version instead of adding to
+--- them. An item that belongs to a saved equipment set shows the armor in the
+--- same corner, so when the item is both the armor moves to the top left:
+--- that keeps the two signals visible at the same time without stacking one
+--- on top of the other.
+---
+--- @param inSet boolean|nil
+--- @param locked boolean|nil
+--- @return table plan with the fields set, locked and setCorner
+function Core.Marker.plan(inSet, locked)
+  local isSet = inSet == true
+  local isLocked = locked == true
+  local corner = Core.Marker.CORNERS.TOPRIGHT
+  if isSet and isLocked then
+    corner = Core.Marker.CORNERS.TOPLEFT
+  end
+  return { set = isSet, locked = isLocked, setCorner = corner }
+end
+
 --- Action decisions --------------------------------------------------------
 
 Core.Action = {}
@@ -251,7 +351,7 @@ local STRINGS = {
     none = "no locked items",
     cleared = "locks cleared",
     list = "locked items:",
-    help = "/bl | list | clear | scan | debug | help",
+    help = "/bbf | list | clear | scan | debug | help",
     hint = "Alt+click an item in your bags to lock or unlock it.",
     unknown = "unknown item",
     scanned = "bags rescanned, slot buttons:",
@@ -265,7 +365,7 @@ local STRINGS = {
     none = "no hay objetos bloqueados",
     cleared = "bloqueos borrados",
     list = "objetos bloqueados:",
-    help = "/bl | list | clear | scan | debug | help",
+    help = "/bbf | list | clear | scan | debug | help",
     hint = "Alt+clic en un objeto de la bolsa para bloquearlo o desbloquearlo.",
     unknown = "objeto desconocido",
     scanned = "bolsas reexploradas, botones de ranura:",
@@ -279,6 +379,6 @@ function Core.strings(language)
   return STRINGS[language] or STRINGS.en
 end
 
-_G.BaglockCore = Core
+_G.BetterBagsForeverCore = Core
 
 return Core

@@ -1,12 +1,12 @@
--- Specs for the pure core of the Baglock addon.
+-- Specs for the pure core of the Better Bags Forever addon.
 --
--- Baglock protects items in the bags: the player marks an item as locked and
--- the addon puts a confirmation modal in front of the destructive actions on
--- it (selling it at a vendor, throwing it away). The core holds the lock
--- registry, the item link parsing and the decision about what a click or a
+-- Better Bags Forever protects items in the bags: the player marks an item as
+-- locked and the addon puts a confirmation modal in front of the destructive
+-- actions on it (selling it at a vendor, throwing it away). The core holds the
+-- lock registry, the item link parsing and the decision about what a click or a
 -- drag means, so all of it can be checked without the game.
 
-local Core = dofile("addons/Baglock/core.lua")
+local Core = dofile("addons/BetterBagsForever/core.lua")
 
 describe("Core.Lock", function()
   it("reports an item as unlocked when the registry is empty", function()
@@ -227,5 +227,68 @@ describe("Core.Slot", function()
 
   it("has no slot id when the only candidate is a frame id", function()
     assert_nil(Core.Slot.pickSlot(0, nil))
+  end)
+end)
+
+describe("Core.Sets", function()
+  it("records the item ids of a saved equipment set", function()
+    local sets = Core.Sets.build({ { 168185, 168187 } })
+    assert_true(Core.Sets.isIn(sets, 168185))
+    assert_true(Core.Sets.isIn(sets, 168187))
+  end)
+
+  it("keeps an item that belongs to no set out of the registry", function()
+    local sets = Core.Sets.build({ { 168185 } })
+    assert_false(Core.Sets.isIn(sets, 5512))
+  end)
+
+  it("merges several sets into one lookup", function()
+    local sets = Core.Sets.build({ { 168185 }, { 168187, 168189 } })
+    assert_equal(3, Core.Sets.count(sets))
+  end)
+
+  it("ignores an entry that is not an item id", function()
+    local sets = Core.Sets.build({ { 168185, "not an id", 0 } })
+    assert_equal(1, Core.Sets.count(sets))
+    assert_true(Core.Sets.isIn(sets, 168185))
+  end)
+
+  it("survives a client that returns nothing", function()
+    assert_equal(0, Core.Sets.count(Core.Sets.build(nil)))
+    assert_false(Core.Sets.isIn(nil, 168185))
+    assert_false(Core.Sets.isIn({}, nil))
+  end)
+end)
+
+describe("Core.Marker.plan", function()
+  it("marks nothing on a plain item", function()
+    local plan = Core.Marker.plan(false, false)
+    assert_false(plan.set)
+    assert_false(plan.locked)
+  end)
+
+  it("puts the armor of a set item on the top right corner", function()
+    local plan = Core.Marker.plan(true, false)
+    assert_true(plan.set)
+    assert_equal("TOPRIGHT", plan.setCorner)
+  end)
+
+  it("puts the cross of a locked item on the top right corner", function()
+    local plan = Core.Marker.plan(false, true)
+    assert_true(plan.locked)
+  end)
+
+  it("moves the armor to the top left when the item is locked as well", function()
+    local plan = Core.Marker.plan(true, true)
+    assert_true(plan.set)
+    assert_true(plan.locked)
+    assert_equal("TOPLEFT", plan.setCorner)
+  end)
+
+  it("reads a missing flag as false", function()
+    local plan = Core.Marker.plan(nil, nil)
+    assert_false(plan.set)
+    assert_false(plan.locked)
+    assert_equal("TOPRIGHT", Core.Marker.plan(true, nil).setCorner)
   end)
 end)

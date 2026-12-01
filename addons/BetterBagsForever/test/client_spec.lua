@@ -1,4 +1,4 @@
--- Specs for the client glue of Baglock.
+-- Specs for the client glue of Better Bags Forever.
 --
 -- The bug these specs exist for: the addon wrapped the bag slot buttons only
 -- at login, but the client creates the bag frames and their buttons lazily,
@@ -11,7 +11,7 @@
 -- whose GetID is not the bag slot, the item links of the slots, the
 -- confirmation dialog and the events the addon listens to.
 
-local Core = dofile("addons/Baglock/core.lua")
+local Core = dofile("addons/BetterBagsForever/core.lua")
 
 --- Fake client --------------------------------------------------------------
 
@@ -20,6 +20,22 @@ local function newTexture(owner)
 
   function texture:SetColorTexture(red, green, blue)
     self.color = { red, green, blue }
+  end
+
+  function texture:SetTexture(path)
+    self.texturePath = path
+  end
+
+  function texture:SetSize(width, height)
+    self.size = { width, height }
+  end
+
+  function texture:ClearAllPoints()
+    self.point = nil
+  end
+
+  function texture:IsShown()
+    return self.shown == true
   end
 
   function texture:SetHeight(value)
@@ -158,7 +174,7 @@ local function loadClient(options)
 
   local env = setmetatable({}, { __index = _G })
   env._G = env
-  env.BaglockCore = Core
+  env.BetterBagsForeverCore = Core
   env.UIParent = newFrame("Frame", "UIParent", nil)
   env.UIParent:Show()
   env.DEFAULT_CHAT_FRAME = {
@@ -187,6 +203,21 @@ local function loadClient(options)
   env.StaticPopup_Show = function(name)
     table.insert(client.popups, name)
   end
+  if options.sets then
+    env.C_EquipmentSet = {
+      GetEquipmentSetIDs = function()
+        local ids = {}
+        for index = 1, #options.sets do
+          ids[#ids + 1] = index
+        end
+        return ids
+      end,
+      GetItemIDs = function(setID)
+        return options.sets[setID]
+      end,
+    }
+  end
+
   env.C_Container = {
     GetContainerItemLink = function(bagId, slotId)
       local bag = client.items[bagId]
@@ -230,12 +261,12 @@ local function loadClient(options)
 
   client.env = env
 
-  local chunk = assert(loadfile("addons/Baglock/main.lua"))
+  local chunk = assert(loadfile("addons/BetterBagsForever/main.lua"))
   setfenv(chunk, env)
   chunk()
 
   local function db()
-    return env.BaglockDB or {}
+    return env.BetterBagsForeverDB or {}
   end
 
   function client.db()
@@ -251,7 +282,7 @@ local function loadClient(options)
   end
 
   function client.login()
-    client.fire("ADDON_LOADED", "Baglock")
+    client.fire("ADDON_LOADED", "BetterBagsForever")
     client.fire("PLAYER_LOGIN")
   end
 
@@ -338,7 +369,7 @@ local function loadClient(options)
   end
 
   function client.slash(message)
-    local handler = env.SlashCmdList.BAGLOCK
+    local handler = env.SlashCmdList.BETTERBAGS
     assert(handler, "the addon did not register its slash command")
     handler(message)
   end
@@ -346,13 +377,17 @@ local function loadClient(options)
   return client
 end
 
-local function borderShown(button)
-  return button.__baglockBorder ~= nil and button.__baglockBorder:IsShown() == true
+local function markerShown(button, field)
+  local marker = button[field]
+  return marker ~= nil and marker:IsShown() == true
 end
+
+local ARMOR = "Interface\\Icons\\INV_Chest_Plate_01"
+local CROSS = "Interface\\Buttons\\UI-GroupLoot-Pass-Up"
 
 --- Specs --------------------------------------------------------------------
 
-describe("Baglock client: wrapping the bag buttons", function()
+describe("Better Bags Forever client: wrapping the bag buttons", function()
   it("wraps the buttons of a bag the player opens after logging in", function()
     local client = loadClient()
     client.login()
@@ -395,7 +430,7 @@ describe("Baglock client: wrapping the bag buttons", function()
   end)
 end)
 
-describe("Baglock client: alt+click", function()
+describe("Better Bags Forever client: alt+click", function()
   it("locks the item in the slot the click lands on", function()
     local client = loadClient()
     client.login()
@@ -412,7 +447,7 @@ describe("Baglock client: alt+click", function()
       "the game handler must not run when the click only toggles the lock")
   end)
 
-  it("paints the locked slot red", function()
+  it("marks the locked slot with the red cross and no red frame", function()
     local client = loadClient()
     client.login()
     client.openBag(1)
@@ -422,10 +457,14 @@ describe("Baglock client: alt+click", function()
     client.alt = true
     client.click(button, "LeftButton")
 
-    assert_true(borderShown(button), "a locked item must carry the red frame")
+    assert_true(markerShown(button, "__bbfLockIcon"),
+      "a locked item must carry the red cross")
+    assert_equal(CROSS, button.__bbfLockIcon.texturePath)
+    assert_equal("TOPRIGHT", button.__bbfLockIcon.point[1])
+    assert_nil(button.__bbfBorder, "the cross replaces the four red borders")
   end)
 
-  it("unlocks the item and removes the red frame", function()
+  it("unlocks the item and removes the red cross", function()
     local client = loadClient()
     client.login()
     client.openBag(1)
@@ -437,7 +476,7 @@ describe("Baglock client: alt+click", function()
     client.click(button, "LeftButton")
 
     assert_false(client.db().locks[5512] == true)
-    assert_false(borderShown(button))
+    assert_false(markerShown(button, "__bbfLockIcon"))
   end)
 
   it("tells the player what happened", function()
@@ -469,7 +508,7 @@ describe("Baglock client: alt+click", function()
   end)
 end)
 
-describe("Baglock client: the protected gestures", function()
+describe("Better Bags Forever client: the protected gestures", function()
   it("lets a plain click use the item", function()
     local client = loadClient()
     client.login()
@@ -497,10 +536,10 @@ describe("Baglock client: the protected gestures", function()
     client.alt = false
     client.click(button, "RightButton")
 
-    assert_equal("BAGLOCK_CONFIRM", client.popups[1])
+    assert_equal("BETTER_BAGS_FOREVER_CONFIRM", client.popups[1])
     assert_equal(0, #button.gameCalls, "the game gesture waits for the answer")
 
-    client.env.StaticPopupDialogs.BAGLOCK_CONFIRM.OnAccept()
+    client.env.StaticPopupDialogs.BETTER_BAGS_FOREVER_CONFIRM.OnAccept()
 
     assert_table_equal({ "RightButton" }, button.gameCalls)
   end)
@@ -517,7 +556,7 @@ describe("Baglock client: the protected gestures", function()
     client.alt = false
     client.click(button, "RightButton")
 
-    local text = client.env.StaticPopupDialogs.BAGLOCK_CONFIRM.text
+    local text = client.env.StaticPopupDialogs.BETTER_BAGS_FOREVER_CONFIRM.text
     assert_true(text:find("El objeto está bloqueado, seguro que quieres seguir con esta acción?",
       1, true) ~= nil, "the modal must keep the exact wording")
   end)
@@ -535,7 +574,7 @@ describe("Baglock client: the protected gestures", function()
     client.alt = false
     client.click(button, "RightButton")
 
-    client.env.StaticPopupDialogs.BAGLOCK_CONFIRM.OnCancel()
+    client.env.StaticPopupDialogs.BETTER_BAGS_FOREVER_CONFIRM.OnCancel()
 
     assert_equal(0, #button.gameCalls, "nothing happens when the answer is no")
   end)
@@ -553,12 +592,12 @@ describe("Baglock client: the protected gestures", function()
 
     button.scripts.OnDragStart(button)
 
-    assert_equal("BAGLOCK_CONFIRM", client.popups[1])
+    assert_equal("BETTER_BAGS_FOREVER_CONFIRM", client.popups[1])
     assert_equal(0, #button.gameCalls)
   end)
 end)
 
-describe("Baglock client: loading", function()
+describe("Better Bags Forever client: loading", function()
   it("tells the player once how to lock an item", function()
     local client = loadClient()
     client.login()
@@ -608,5 +647,87 @@ describe("Baglock client: loading", function()
     client.slash("")
 
     assert_true(client.db().locks[5512] == true)
+  end)
+end)
+
+describe("Better Bags Forever client: the equipment sets", function()
+  it("puts the armor on an item of a saved set", function()
+    local client = loadClient({ sets = { { 168185, 168187 } } })
+    client.login()
+    client.openBag(1)
+    local button = client.addItem(1, 1, 168185, "Devout Mantle")
+    client.updateBag(1)
+
+    assert_true(markerShown(button, "__bbfSetIcon"),
+      "an item of a saved set must carry the armor")
+    assert_equal(ARMOR, button.__bbfSetIcon.texturePath)
+    assert_equal("TOPRIGHT", button.__bbfSetIcon.point[1])
+    assert_false(markerShown(button, "__bbfLockIcon"))
+  end)
+
+  it("leaves an item that is in no saved set unmarked", function()
+    local client = loadClient({ sets = { { 168187 } } })
+    client.login()
+    client.openBag(1)
+    local button = client.addItem(1, 1, 168185, "Devout Mantle")
+    client.updateBag(1)
+
+    assert_false(markerShown(button, "__bbfSetIcon"))
+  end)
+
+  it("moves the armor to the top left when the item is locked as well", function()
+    local client = loadClient({ sets = { { 168185 } } })
+    client.login()
+    client.openBag(1)
+    local button = client.addItem(1, 1, 168185, "Devout Mantle")
+    client.updateBag(1)
+
+    client.alt = true
+    client.click(button, "LeftButton")
+
+    assert_true(markerShown(button, "__bbfSetIcon"))
+    assert_true(markerShown(button, "__bbfLockIcon"))
+    assert_equal("TOPLEFT", button.__bbfSetIcon.point[1],
+      "the armor must step aside so the cross keeps the top right corner")
+    assert_equal("TOPRIGHT", button.__bbfLockIcon.point[1])
+  end)
+
+  it("leaves the bags untouched when the client has no equipment manager", function()
+    local client = loadClient()
+    client.login()
+    client.openBag(1)
+    local button = client.addItem(1, 1, 168185, "Devout Mantle")
+    client.updateBag(1)
+
+    assert_false(markerShown(button, "__bbfSetIcon"))
+  end)
+
+  it("reads the sets again when the player saves one", function()
+    local options = { sets = {} }
+    local client = loadClient(options)
+    client.login()
+    client.openBag(1)
+    local button = client.addItem(1, 1, 168185, "Devout Mantle")
+    client.updateBag(1)
+
+    assert_false(markerShown(button, "__bbfSetIcon"))
+
+    options.sets = { { 168185 } }
+    client.fire("EQUIPMENT_SETS_CHANGED")
+
+    assert_true(markerShown(button, "__bbfSetIcon"),
+      "the marker must follow a set the player saved after logging in")
+  end)
+end)
+
+describe("Better Bags Forever client: the rename", function()
+  it("adopts the locks saved under the old name", function()
+    local client = loadClient()
+    client.env.BaglockDB = { locks = { [5512] = true } }
+    client.login()
+
+    assert_true(client.db().locks[5512] == true,
+      "a lock made before the rename must survive it")
+    assert_true(client.env.BetterBagsForeverDB == client.env.BaglockDB)
   end)
 end)

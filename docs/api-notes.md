@@ -24,8 +24,8 @@ what is *different* in Forever, plus the rules that constrain addon code.
 
 ```text
 ## Interface: 16001
-## Title: Baglock
-## SavedVariables: BaglockDB
+## Title: Better Bags Forever
+## SavedVariables: BetterBagsForeverDB
 ```
 
 - `## Interface:` must match the client, otherwise the client skips the addon
@@ -153,9 +153,9 @@ second: `handler(frame, event, ...)`. An `OnEvent` handler written as
 `onEvent(event, ...)` reads the frame as if it were the event name, never
 matches a branch and leaves the addon loaded but inert. This is not a Forever
 quirk, but it is the trap that left the earlier addons loaded and inert until
-Baglock forced the question.
+Better Bags Forever forced the question.
 
-Two traps of the same family, both found while verifying Baglock:
+Two traps of the same family, both found while verifying Better Bags Forever:
 
 - A local function used **before** its declaration resolves to a global, not
   to the local that comes later: `refreshSpell` calling `applyIcon` raised
@@ -168,7 +168,7 @@ Two traps of the same family, both found while verifying Baglock:
 
 ## Bag items in Forever
 
-The bag surface was the only part of the client still unverified when Baglock
+The bag surface was the only part of the client still unverified when Better Bags Forever
 was written, so this is what the addon relies on and what still has to be
 checked in game.
 
@@ -176,15 +176,15 @@ What the API documentation says exists in this client:
 
 - `C_Container.GetContainerItemLink(containerIndex, slotIndex)` returns the
   link of the item in a bag slot. The wiki lists the game type `forever` for
-  it, so it is the primary lookup Baglock uses, with the legacy global
+  it, so it is the primary lookup Better Bags Forever uses, with the legacy global
   `GetContainerItemLink` as the fallback.
 - `C_Item.DeleteItem(itemGUID)` and `C_Item.ConfirmDeleteItem(itemGUID)` exist
   in `forever`, and both carry restrictions. They are the game's own destroy
-  path. Baglock does not call or override them: the modal goes in front of the
+  path. Better Bags Forever does not call or override them: the modal goes in front of the
   gesture that starts that path, in the bag button, and not in front of the
   protected call.
 - `C_Item.GetItemGUID` and `C_Item.GetItemIDByGUID` exist, so the identity of
-  a single item instance is reachable. Baglock does not use them yet: it locks
+  a single item instance is reachable. Better Bags Forever does not use them yet: it locks
   by item id, which already survives moving the item between bags and
   logging in again.
 
@@ -195,9 +195,9 @@ How the bag UI is driven:
   global). The bag comes from `self:GetBagID()` and the slot from
   `self:GetSlotID()`; `self:GetID()` is a frame id, not the slot, and on a
   slot button it is 0. Reading `GetID()` as the slot is the mistake that made
-  the first version of Baglock do nothing at all in the game.
+  the first version of Better Bags Forever do nothing at all in the game.
 - `StaticPopupDialogs` plus `StaticPopup_Show` is the sanctioned way to put a
-  modal in front of an action, and it is what Baglock uses.
+  modal in front of an action, and it is what Better Bags Forever uses.
 
 Open questions (verify in game):
 
@@ -218,7 +218,8 @@ What the game does, and what an addon that touches the bags has to assume:
   opens each bag, and it rewrites the scripts of a button when it repopulates
   a bag. An addon that scans the bags only at login wraps nothing and its
   wrappers are silently replaced on the next update. This was the first of
-  the two bugs of Baglock v0.1.0: the click reached the game, never the addon.
+  the two bugs of v0.1.0, when the addon was still called Baglock: the click
+  reached the game, never the addon.
 - **The slot is `GetSlotID()` (or the `slotID` field), not `GetID()`.** `GetID()`
   is a frame id and it is 0 on a slot button. Reading it as the slot resolves
   a slot that holds no item, so the addon reads no item link and does nothing
@@ -236,11 +237,35 @@ What the game does, and what an addon that touches the bags has to assume:
   It takes a global function name or a mixin table plus the method name:
   `hooksecurefunc("ContainerFrame_Update", fn)` and
   `hooksecurefunc(ContainerFrameItemButtonMixin, "OnLoad", fn)` both leave the
-  client's own function in place and are what let Baglock see a bag that opens
+  client's own function in place and are what let Better Bags Forever see a bag that opens
   after login.
 - **A hidden rescan is still needed.** The hooks cover the moments the client
   announces; a throttled `OnUpdate` scan is the net for the rest, at 0.5s while
   a bag frame is on screen and at 2s otherwise.
+
+## Equipment sets and the bag markers
+
+Better Bags Forever marks two things on a bag slot: a red cross when the item
+is locked, and the armor of the equipment manager when the item belongs to a
+set the player saved. Both are textures anchored to the slot button, never
+frames, so the tooltip, the click and the drag of the slot keep working.
+
+- The sets come from `C_EquipmentSet.GetEquipmentSetIDs()` and
+  `C_EquipmentSet.GetItemIDs(setID)`, both read inside `pcall`. The addon never
+  creates, edits or equips a set: it only reads what the player saved.
+- The item ids are cached in one lookup and rebuilt when the client fires
+  `EQUIPMENT_SETS_CHANGED`, so a repaint of the bags never walks the sets again.
+- When the client does not expose `C_EquipmentSet`, the armor marker simply
+  never appears and the rest of the addon works as before.
+- The two icons ship with the client: `Interface\Icons\INV_Chest_Plate_01` for
+  the armor and `Interface\Buttons\UI-GroupLoot-Pass-Up` for the red cross.
+  The marker is one `CreateTexture` per slot and adds no frame to the bag.
+
+Open questions (verify in game):
+
+- Whether `C_EquipmentSet` exists in this client under that exact name, and
+  whether `GetItemIDs` returns the item ids of a set whose items carry random
+  suffixes.
 
 ## Sources
 

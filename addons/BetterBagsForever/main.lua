@@ -1,4 +1,4 @@
--- Baglock: the WoW client side of the addon.
+-- Better Bags Forever: the WoW client side of the addon.
 --
 -- The core decides what a click or a drag on a bag item means. This file is
 -- the glue with the client: it finds the bag slot buttons, wraps the scripts
@@ -15,13 +15,14 @@
 
 ---@diagnostic disable: undefined-global
 
-local Core = BaglockCore
+local Core = BetterBagsForeverCore
 
-local ADDON_NAME = "Baglock"
+local ADDON_NAME = "BetterBagsForever"
 local BAG_REFRESH_INTERVAL = 0.5
-local LOCK_COLOR = { 0.85, 0.1, 0.1 }
-local BORDER_THICKNESS = 2
-local POPUP_NAME = "BAGLOCK_CONFIRM"
+local MARKER_SIZE = 12
+local MARKER_ARMOR = "Interface\\Icons\\INV_Chest_Plate_01"
+local MARKER_LOCK = "Interface\\Buttons\\UI-GroupLoot-Pass-Up"
+local POPUP_NAME = "BETTER_BAGS_FOREVER_CONFIRM"
 local SCAN_TICK = 0.1
 local OPEN_SCAN_INTERVAL = 0.5
 local IDLE_SCAN_INTERVAL = 2
@@ -42,6 +43,10 @@ local bagsDirty = false
 local hookedFrameUpdate = false
 local hookedMixinLoad = false
 
+--- Item ids of the saved equipment sets, as a lookup. Nil until the client is
+--- read for the first time, and rebuilt whenever the player saves a set.
+local setItems = nil
+
 --- Helpers -----------------------------------------------------------------
 
 local function now()
@@ -54,9 +59,9 @@ end
 local function printMessage(message)
   local chat = rawget(_G, "DEFAULT_CHAT_FRAME")
   if chat and type(chat.AddMessage) == "function" then
-    chat:AddMessage("|cff66ccffBaglock|r: " .. message)
+    chat:AddMessage("|cff66ccffBetter Bags Forever|r: " .. message)
   elseif type(print) == "function" then
-    print("Baglock: " .. message)
+    print("Better Bags Forever: " .. message)
   end
 end
 
@@ -314,76 +319,105 @@ local function getSlotItem(bagId, slotId)
   return Core.Link.parseItemId(link), Core.Link.parseItemName(link)
 end
 
---- The red frame -----------------------------------------------------------
+--- The markers -------------------------------------------------------------
 
---- Creates the red outline that marks a locked item.
---
---- The outline is four thin textures around the slot, never a filled
---- rectangle over the icon.
---
+--- Puts a marker in the corner of the slot it is asked for.
+---
+--- The anchor is rewritten only when the corner changes: an item that is in a
+--- saved set and locked at the same time moves the armor from the top right
+--- to the top left, and every other repaint leaves it where it is.
+---
+--- Declared before the functions that call it: a local used before its own
+--- declaration resolves to a global and raises "attempt to call nil", which is
+--- the trap this addon already fell into once.
+---
+--- @param marker table
 --- @param button table
---- @return table|nil border
-local function createBorder(button)
-  if button.__baglockBorder then
-    return button.__baglockBorder
+--- @param corner string
+local function placeMarker(marker, button, corner)
+  local x = 1
+  if corner == "TOPRIGHT" then
+    x = -1
   end
-  if type(CreateFrame) ~= "function" then
-    return nil
-  end
-
-  local ok, border = pcall(function()
-    local frame = CreateFrame("Frame", nil, button)
-    frame:SetAllPoints(button)
-    if type(button.GetFrameLevel) == "function" then
-      local okLevel, level = pcall(button.GetFrameLevel, button)
-      if okLevel and type(level) == "number" then
-        frame:SetFrameLevel(level + 1)
-      end
-    end
-    if type(frame.EnableMouse) == "function" then
-      frame:EnableMouse(false)
-    end
-
-    local top = frame:CreateTexture(nil, "OVERLAY")
-    top:SetColorTexture(LOCK_COLOR[1], LOCK_COLOR[2], LOCK_COLOR[3])
-    top:SetHeight(BORDER_THICKNESS)
-    top:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, 0)
-    top:SetPoint("TOPRIGHT", frame, "TOPRIGHT", 0, 0)
-
-    local bottom = frame:CreateTexture(nil, "OVERLAY")
-    bottom:SetColorTexture(LOCK_COLOR[1], LOCK_COLOR[2], LOCK_COLOR[3])
-    bottom:SetHeight(BORDER_THICKNESS)
-    bottom:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 0, 0)
-    bottom:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 0, 0)
-
-    local left = frame:CreateTexture(nil, "OVERLAY")
-    left:SetColorTexture(LOCK_COLOR[1], LOCK_COLOR[2], LOCK_COLOR[3])
-    left:SetWidth(BORDER_THICKNESS)
-    left:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, 0)
-    left:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 0, 0)
-
-    local right = frame:CreateTexture(nil, "OVERLAY")
-    right:SetColorTexture(LOCK_COLOR[1], LOCK_COLOR[2], LOCK_COLOR[3])
-    right:SetWidth(BORDER_THICKNESS)
-    right:SetPoint("TOPRIGHT", frame, "TOPRIGHT", 0, 0)
-    right:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 0, 0)
-
-    frame:Hide()
-    return frame
+  pcall(function()
+    marker:ClearAllPoints()
+    marker:SetPoint(corner, button, corner, x, -1)
   end)
-
-  if not ok or type(border) ~= "table" then
-    return nil
-  end
-
-  button.__baglockBorder = border
-  return border
 end
 
---- Shows the red frame when the slot holds a locked item.
---
+--- Creates one icon over the slot.
+---
+--- The icon is a texture and never a frame: a texture does not take the mouse,
+--- so the tooltip, the click and the drag of the slot keep working as before.
+---
 --- @param button table
-local function updateBorder(button)
+--- @param field string name of the field that keeps the texture
+--- @param texture string file path of the icon
+--- @param corner string "TOPRIGHT" or "TOPLEFT"
+--- @return table|nil marker
+local function createMarker(button, field, texture, corner)
+  if button[field] then
+    return button[field]
+  end
+  if type(button.CreateTexture) ~= "function" then
+    return nil
+  end
+
+  local ok, marker = pcall(function()
+    local icon = button:CreateTexture(nil, "OVERLAY", nil, 7)
+    icon:SetTexture(texture)
+    icon:SetSize(MARKER_SIZE, MARKER_SIZE)
+    icon:Hide()
+    return icon
+  end)
+
+  if not ok or type(marker) ~= "table" then
+    return nil
+  end
+
+  button[field] = marker
+  placeMarker(marker, button, corner)
+  return marker
+end
+
+--- Shows or hides one marker of a slot.
+---
+--- @param button table
+--- @param field string
+--- @param texture string
+--- @param corner string
+--- @param shown boolean
+local function applyMarker(button, field, texture, corner, shown)
+  if not shown then
+    if button[field] then
+      button[field]:Hide()
+    end
+    return
+  end
+
+  local marker = createMarker(button, field, texture, corner)
+  if not marker then
+    return
+  end
+
+  button.__bbfCorners = button.__bbfCorners or {}
+  if button.__bbfCorners[field] ~= corner then
+    button.__bbfCorners[field] = corner
+    placeMarker(marker, button, corner)
+  end
+  marker:Show()
+end
+
+--- Paints the markers of a slot.
+---
+--- A locked item shows the red cross and no longer carries the four red
+--- borders of the previous version: the cross replaces them. An item that
+--- belongs to a saved equipment set shows the armor on the top right corner,
+--- and moves it to the top left when the item is locked as well, so the two
+--- signals never cover each other.
+---
+--- @param button table
+local function updateMarkers(button)
   local bagId = resolveBagId(button)
   local slotId = resolveSlotId(button)
   local itemId = getSlotItem(bagId, slotId)
@@ -393,21 +427,49 @@ local function updateBorder(button)
     locked = Core.Lock.isLocked(db.locks, itemId)
   end
 
-  if locked then
-    local border = createBorder(button)
-    if border then
-      border:Show()
-    end
-  elseif button.__baglockBorder then
-    button.__baglockBorder:Hide()
+  local inSet = false
+  if itemId then
+    inSet = Core.Sets.isIn(setItems, itemId)
+  end
+
+  local plan = Core.Marker.plan(inSet, locked)
+  applyMarker(button, "__bbfLockIcon", MARKER_LOCK, Core.Marker.CORNERS.TOPRIGHT, plan.locked)
+  applyMarker(button, "__bbfSetIcon", MARKER_ARMOR, plan.setCorner, plan.set)
+end
+
+--- Repaints the markers of every bag slot.
+local function repaintMarkers()
+  for _, button in ipairs(collectBagButtons()) do
+    updateMarkers(button)
   end
 end
 
---- Repaints the red frames of every bag slot.
-local function updateBorders()
-  for _, button in ipairs(collectBagButtons()) do
-    updateBorder(button)
+--- Saved equipment sets -----------------------------------------------------
+
+--- Reads the item ids of the sets the player saved with the equipment manager.
+---
+--- The addon only reads the client feature: it never creates, edits or equips
+--- a set. When the client does not expose the equipment manager, the armor
+--- marker simply never appears and the rest of the addon works as before.
+local function refreshSets()
+  local registry = {}
+  local api = rawget(_G, "C_EquipmentSet")
+
+  if type(api) == "table"
+    and type(api.GetEquipmentSetIDs) == "function"
+    and type(api.GetItemIDs) == "function" then
+    local okIDs, setIDs = pcall(api.GetEquipmentSetIDs)
+    if okIDs and type(setIDs) == "table" then
+      for _, setID in ipairs(setIDs) do
+        local okItems, itemIDs = pcall(api.GetItemIDs, setID)
+        if okItems and type(itemIDs) == "table" then
+          Core.Sets.add(registry, itemIDs)
+        end
+      end
+    end
   end
+
+  setItems = registry
 end
 
 --- The modal ----------------------------------------------------------------
@@ -502,7 +564,7 @@ local function toggleLock(itemId, itemName)
     db.names[itemId] = name
   end
 
-  updateBorders()
+  repaintMarkers()
 
   local label = name or strings.unknown
   if nowLocked then
@@ -543,8 +605,8 @@ local function handleBagClick(button, buttonName)
     button = buttonName,
   })
 
-  local handler = button.__baglockGameClick
-  local style = button.__baglockGameClickStyle
+  local handler = button.__bbfGameClick
+  local style = button.__bbfGameClickStyle
 
   if decision.action == Core.Action.ACTIONS.TOGGLE then
     if itemId then
@@ -587,8 +649,8 @@ local function handleBagDragStart(button)
     locked = locked,
   })
 
-  local handler = button.__baglockGameDrag
-  local style = button.__baglockGameDragStyle
+  local handler = button.__bbfGameDrag
+  local style = button.__bbfGameDragStyle
 
   if decision.action == Core.Action.ACTIONS.PROMPT then
     showConfirm(itemName, function()
@@ -604,9 +666,9 @@ end
 --
 --- @param button table
 local function handleBagEnter(button)
-  local handler = button.__baglockGameEnter
+  local handler = button.__bbfGameEnter
   if type(handler) == "function" then
-    callGameHandler(handler, button.__baglockGameEnterStyle, button, nil)
+    callGameHandler(handler, button.__bbfGameEnterStyle, button, nil)
   end
 
   local bagId = resolveBagId(button)
@@ -632,11 +694,11 @@ end
 --- @return table|nil handler with the fields fn and style
 local function resolveClickHandler(button)
   local script = getScript(button, "OnClick")
-  if type(script) == "function" and script ~= button.__baglockClickWrapper then
+  if type(script) == "function" and script ~= button.__bbfClickWrapper then
     return { fn = script, style = "script" }
   end
-  if type(button.__baglockGameClick) == "function" then
-    return { fn = button.__baglockGameClick, style = button.__baglockGameClickStyle }
+  if type(button.__bbfGameClick) == "function" then
+    return { fn = button.__bbfGameClick, style = button.__bbfGameClickStyle }
   end
   local mixin = rawget(_G, "ContainerFrameItemButtonMixin")
   if type(mixin) == "table" and type(mixin.OnClick) == "function" then
@@ -655,11 +717,11 @@ end
 --- @return table|nil handler with the fields fn and style
 local function resolveDragHandler(button)
   local script = getScript(button, "OnDragStart")
-  if type(script) == "function" and script ~= button.__baglockDragWrapper then
+  if type(script) == "function" and script ~= button.__bbfDragWrapper then
     return { fn = script, style = "script" }
   end
-  if type(button.__baglockGameDrag) == "function" then
-    return { fn = button.__baglockGameDrag, style = button.__baglockGameDragStyle }
+  if type(button.__bbfGameDrag) == "function" then
+    return { fn = button.__bbfGameDrag, style = button.__bbfGameDragStyle }
   end
   local mixin = rawget(_G, "ContainerFrameItemButtonMixin")
   if type(mixin) == "table" and type(mixin.OnDragStart) == "function" then
@@ -706,19 +768,19 @@ local function installWrappers(button)
     return false
   end
 
-  button.__baglockGameClick = clickHandler.fn
-  button.__baglockGameClickStyle = clickHandler.style
+  button.__bbfGameClick = clickHandler.fn
+  button.__bbfGameClickStyle = clickHandler.style
 
-  installScript(button, "OnClick", "__baglockClickWrapper", function(self, buttonName)
+  installScript(button, "OnClick", "__bbfClickWrapper", function(self, buttonName)
     handleBagClick(self, buttonName)
   end)
 
   local dragHandler = resolveDragHandler(button)
   if dragHandler then
-    button.__baglockGameDrag = dragHandler.fn
-    button.__baglockGameDragStyle = dragHandler.style
+    button.__bbfGameDrag = dragHandler.fn
+    button.__bbfGameDragStyle = dragHandler.style
 
-    installScript(button, "OnDragStart", "__baglockDragWrapper", function(self)
+    installScript(button, "OnDragStart", "__bbfDragWrapper", function(self)
       handleBagDragStart(self)
     end)
   end
@@ -726,17 +788,17 @@ local function installWrappers(button)
   -- The hover tracking is only safe when the script of the button can be
   -- read back, so the tooltip of the game keeps working.
   local enterScript = getScript(button, "OnEnter")
-  if type(enterScript) == "function" and enterScript ~= button.__baglockEnterWrapper then
-    button.__baglockGameEnter = enterScript
-    button.__baglockGameEnterStyle = "script"
+  if type(enterScript) == "function" and enterScript ~= button.__bbfEnterWrapper then
+    button.__bbfGameEnter = enterScript
+    button.__bbfGameEnterStyle = "script"
   end
-  if type(button.__baglockGameEnter) == "function" then
-    installScript(button, "OnEnter", "__baglockEnterWrapper", function(self)
+  if type(button.__bbfGameEnter) == "function" then
+    installScript(button, "OnEnter", "__bbfEnterWrapper", function(self)
       handleBagEnter(self)
     end)
   end
 
-  button.__baglockWrapped = true
+  button.__bbfWrapped = true
   return true
 end
 
@@ -763,12 +825,18 @@ local function refreshBags()
 
   bagFrames = collectBagFrames()
 
+  -- The sets of the equipment manager are read once and kept until the client
+  -- announces a change, so a repaint of the bags never walks them again.
+  if setItems == nil then
+    refreshSets()
+  end
+
   local buttons = collectBagButtons(bagFrames)
   for _, button in ipairs(buttons) do
     installWrappers(button)
   end
   for _, button in ipairs(buttons) do
-    updateBorder(button)
+    updateMarkers(button)
   end
 
   return #buttons
@@ -876,15 +944,16 @@ local function debugReport()
   local buttons = collectBagButtons(frames)
   local wrapped = 0
   for _, button in ipairs(buttons) do
-    if type(button.__baglockClickWrapper) == "function"
-      and getScript(button, "OnClick") == button.__baglockClickWrapper then
+    if type(button.__bbfClickWrapper) == "function"
+      and getScript(button, "OnClick") == button.__bbfClickWrapper then
       wrapped = wrapped + 1
     end
   end
 
   printMessage(string.format(
-    "debug: loaded=%s locks=%d frames=%d buttons=%d wrapped=%d",
-    tostring(db ~= nil), Core.Lock.count(db and db.locks), #frames, #buttons, wrapped))
+    "debug: loaded=%s locks=%d sets=%d frames=%d buttons=%d wrapped=%d",
+    tostring(db ~= nil), Core.Lock.count(db and db.locks),
+    Core.Sets.count(setItems), #frames, #buttons, wrapped))
 
   local names = {}
   for _, frame in ipairs(frames) do
@@ -909,11 +978,15 @@ end
 
 --- Slash commands -----------------------------------------------------------
 
-SLASH_BAGLOCK1 = "/bl"
-SLASH_BAGLOCK2 = "/baglock"
+SLASH_BETTERBAGS1 = "/bbf"
+SLASH_BETTERBAGS2 = "/betterbags"
+-- The old commands stay as aliases: the addon was called Baglock until v0.3.0
+-- and the muscle memory of /bl is worth keeping.
+SLASH_BETTERBAGS3 = "/bl"
+SLASH_BETTERBAGS4 = "/baglock"
 
 if type(SlashCmdList) == "table" then
-  SlashCmdList["BAGLOCK"] = function(message)
+  SlashCmdList["BETTERBAGS"] = function(message)
     if not db then
       return
     end
@@ -986,8 +1059,12 @@ local function onEvent(frame, event, ...)
       return
     end
 
-    db = _G.BaglockDB or {}
-    _G.BaglockDB = db
+    -- The addon was called Baglock until v0.3.0, so the saved variables under
+    -- that name are adopted once: the locks the player already made survive
+    -- the rename instead of disappearing.
+    db = _G.BetterBagsForeverDB or _G.BaglockDB or {}
+    _G.BetterBagsForeverDB = db
+    setItems = nil
 
     if type(db.locks) ~= "table" then
       db.locks = {}
@@ -1003,7 +1080,9 @@ local function onEvent(frame, event, ...)
     owner:RegisterEvent("BAG_UPDATE")
     owner:RegisterEvent("BAG_UPDATE_DELAYED")
     owner:RegisterEvent("PLAYER_ENTERING_WORLD")
+    owner:RegisterEvent("EQUIPMENT_SETS_CHANGED")
 
+    refreshSets()
     refreshBags()
 
     if db and not db.hintShown then
@@ -1018,6 +1097,9 @@ local function onEvent(frame, event, ...)
     if shouldRefreshBags() then
       refreshBags()
     end
+  elseif event == "EQUIPMENT_SETS_CHANGED" then
+    refreshSets()
+    repaintMarkers()
   end
 end
 

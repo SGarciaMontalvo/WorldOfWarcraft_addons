@@ -6,14 +6,18 @@ interface `16001`).
 This repository is standalone. It shares no code, no runtime and no build with
 any other project in the store: it is a Lua addon workshop, not an application.
 
+Published at <https://github.com/SGarciaMontalvo/WorldOfWarcraft_addons>.
+One folder per addon under `addons/`, and each addon carries its `.toc`, its
+code and its own specs, so two addons never share a file.
+
 ## Layout
 
 ```text
 addons/<AddonName>/      one folder per addon, with its .toc and .lua files
   core.lua               pure logic, no WoW globals (unit testable)
   main.lua               the client side glue: frames, events, slash commands
-test/<name>_spec.lua     specs for the pure core, run with plain Lua 5.1
-tools/test/run.sh        test runner
+  test/*_spec.lua        the specs of that addon, run with plain Lua 5.1
+tools/test/run.sh        test runner: every addons/*/test/*_spec.lua
 tools/package.sh         packages an addon into dist/ as a zip to copy by hand
 docs/api-notes.md        verified API facts and the secret-value rules of Forever
 docs/roadmap.md          candidate addons, ranked, with the API risk of each
@@ -29,8 +33,8 @@ odd/runbooks/            operational procedures (deploy, debugging)
 ## Test
 
 ```bash
-tools/test/run.sh                      # whole suite
-tools/test/run.sh test/core_spec.lua   # one spec
+tools/test/run.sh                                              # whole suite
+tools/test/run.sh addons/BetterBagsForever/test/core_spec.lua   # one spec
 ```
 
 Specs must only use Lua 5.1 syntax: the game runs 5.1, so `goto`, integer
@@ -39,8 +43,8 @@ division and `table.unpack` are not available in shipped code.
 ## Package and install
 
 ```bash
-tools/package.sh addons/Baglock
-# -> dist/Baglock-<version>.zip
+tools/package.sh addons/BetterBagsForever
+# -> dist/BetterBagsForever-<version>.zip
 ```
 
 Copy the zip to the gaming PC and unzip it into the `Interface\AddOns` folder of
@@ -71,12 +75,24 @@ client restarted or a logout/login.
 
 | Addon | What it does | Status |
 | --- | --- | --- |
-| `Baglock` | Locks the objects in your bags so they are not sold or thrown away by mistake: alt+click marks an item, the locked item gets a red frame, and a modal asks before selling it or dropping it. | v0.2.0, awaiting in-game check |
+| `Better Bags Forever` | Bags with two signals at a glance: alt+click locks an item and a red cross replaces the old red frame, a modal asks before selling or dropping the item, and an item that belongs to a set saved with the client's equipment manager carries an armor icon. | v0.3.0, awaiting in-game check |
 
-Baglock commands, in game: `/bl` locks or unlocks the item under the cursor
-(or the last one clicked), `/bl list`, `/bl clear`, `/bl scan` looks at the bags
-again and `/bl debug` prints what the addon sees, which is the output to paste
-in a bug report.
+Better Bags Forever commands, in game: `/bbf` locks or unlocks the item under
+the cursor (or the last one clicked), `/bbf list`, `/bbf clear`, `/bbf scan`
+looks at the bags again and `/bbf debug` prints what the addon sees, which is
+the output to paste in a bug report. `/bl` and `/baglock` keep working as
+aliases of the old name.
+
+The two icons of a slot:
+
+| Icon | Where | What it means |
+| --- | --- | --- |
+| Armor (`INV_Chest_Plate_01`) | top right of the slot | the item belongs to a set saved with the client's equipment manager |
+| Red cross (`UI-GroupLoot-Pass-Up`) | top right of the slot | the item is locked; the cross replaces the four red borders of v0.2.0 |
+
+When an item is both, the cross keeps the top right corner and the armor moves
+to the top left, so neither signal hides the other. The sets are read from
+`C_EquipmentSet`, never written: the addon does not create, edit or equip a set.
 
 ## Priest wiki (WoW: Forever)
 

@@ -48,6 +48,34 @@ the first addon (FelWatch) that proves the pipeline end to end.
   A click on a slot whose item the addon cannot read must keep behaving exactly
   like the game instead of being swallowed in silence.
 
+- **S10** — "1. Quiero renombrarlo a Better Bags Forever"
+  The addon is renamed to Better Bags Forever: folder `BetterBagsForever`,
+  `## Title: Better Bags Forever`, `## SavedVariables: BetterBagsForeverDB`.
+  The locks saved under the old `BaglockDB` are adopted once, and `/bl` and
+  `/baglock` keep working as aliases so the rename costs the player nothing.
+- **S11** — "quiero ver de un vistazo qué items forman parte de un conjunto de
+  equipos o no (por ejemplo, con un emoticono de una armadura arriba a la
+  derecha del icono del item"
+  Decision (Sergio, same session): the sets are **the ones saved with the
+  client's equipment manager**, not the item sets Blizzard ships. An item whose
+  id is in a saved set carries the armor icon on the top right corner of its
+  slot. The addon only reads `C_EquipmentSet`: it never creates, edits or
+  equips a set, and a client without the equipment manager simply shows no
+  armor.
+- **S12** — "2. De igual forma, quiero ver los items bloqueados, con un icono
+  de un aspa roja arriba a la derecha"
+  Decision (Sergio, same session): the red cross **replaces** the four red
+  borders of v0.2.0 instead of adding to them. When an item is locked and in a
+  saved set at the same time, the cross keeps the top right corner and the
+  armor moves to the top left, so neither signal hides the other.
+- **S13** — "he abierto este repositorio
+  https://github.com/SGarciaMontalvo/WorldOfWarcraft_addons. Esta carpeta va a
+  ser para crear addons, asi que quiero que sirva de repositorio y se cree una
+  carpeta por cada addon que creemos, para que no se mezclen"
+  The repository is published at that URL. One folder per addon under
+  `addons/`, and each addon carries its `.toc`, its code and **its own specs**
+  in `addons/<AddonName>/test/`, so two addons never share a file.
+
 ## Tasks
 
 | ID | Specs | Route | Commit |
@@ -62,6 +90,10 @@ the first addon (FelWatch) that proves the pipeline end to end.
 | T8 | S8, S2, S3 | inline: pure core of Baglock, specs first | `b573a85` feat(baglock): nucleo puro con sus specs |
 | T9 | S8, S3, S4 | inline: client glue, red frame, modal, packaging | `61e9388` feat(baglock): marco rojo, modal y bloqueo en la bolsa |
 | T10 | S8, S9 | inline: lazy bag buttons, slot resolution, fake client harness, specs first | `8d1a258` fix(baglock): envolver los botones de la bolsa cuando se abren |
+| T11 | S10, S13 | inline: rename to Better Bags Forever, specs into `addons/<Name>/test`, runner glob | ver L24 |
+| T12 | S11, S12 | inline: `Core.Sets` and `Core.Marker`, specs first | ver L24 |
+| T13 | S11, S12 | inline: the two markers in the bags, `C_EquipmentSet` refresh, saved variable migration | ver L24 |
+| T14 | S13, S3 | inline: docs, version 0.3.0, remote and first push | ver L24 |
 
 ## Slices
 
@@ -239,3 +271,27 @@ the boundary is recorded here and the delivery shape is chosen here:
   command and the deploy runbook now use Baglock. `docs/roadmap.md` loses the
   Inner Fire entry from `Done`; the buff reminders stay as candidates, which is
   where an experiment belongs.
+
+- **L24** — Sergio: "Quiero mejorar las funcionalidades de Baglock. 1. Quiero
+  renombrarlo a Better Bags Forever 2. Quiero incorporar varias funciones: La
+  primera, quiero ver de un vistazo qué items forman parte de un conjunto de
+  equipos o no (por ejemplo, con un emoticono de una armadura arriba a la
+  derecha del icono del item 2. De igual forma, quiero ver los items bloqueados,
+  con un icono de un aspa roja arriba a la derecha", y después: "he abierto este
+  repositorio https://github.com/SGarciaMontalvo/WorldOfWarcraft_addons. Esta
+  carpeta va a ser para crear addons, asi que quiero que sirva de repositorio y
+  se cree una carpeta por cada addon que creemos, para que no se mezclen".
+  Two open questions were put to him and answered in the same session: the sets
+  are **his saved equipment manager sets**, and the cross **replaces** the red
+  frame. Implemented as `addons/BetterBagsForever` v0.3.0: `Core.Sets` merges
+  every saved set into one item id lookup, `Core.Marker.plan` decides the corner
+  of each icon so the two never cover each other, and `main.lua` paints both as
+  textures on the slot button (never frames, so the tooltip and the gestures of
+  the slot keep working). The red border code of v0.2.0 is gone. `BaglockDB` is
+  adopted once as `BetterBagsForeverDB`, and `/bbf` and `/betterbags` join
+  `/bl` and `/baglock` as slash commands. The specs moved into
+  `addons/<AddonName>/test/` and `tools/test/run.sh` now runs
+  `addons/*/test/*_spec.lua`: 66 specs pass, `luac5.1 -p` clean. The repo is
+  local with `origin` set to the GitHub URL; the first push lands there. Still
+  pending: the in-game check of the two icons and of the exact texture paths, and
+  whether this client exposes `C_EquipmentSet` under that name.

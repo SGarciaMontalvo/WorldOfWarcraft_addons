@@ -7,7 +7,7 @@ that reads auras, health or cooldowns needs the patterns in `api-notes.md`.
 
 ## Done
 
-- **Bag lock** (`addons/Baglock`). Locks the items in the bags by item id, so
+- **Bag lock** (`addons/BetterBagsForever`). Locks the items in the bags by item id, so
   the lock survives moving the item and logging in again. A locked item gets a
   red frame, and a right click or a drag on it asks for confirmation in a
   modal before it can be sold or thrown on the ground.
