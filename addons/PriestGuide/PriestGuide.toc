@@ -1,7 +1,11 @@
 ## Interface: 16001
 ## Title: Priest Guide
 ## Notes: La guia del sacerdote dentro del juego, generada desde tools/wiki.
+## Author: Sergio Garcia Montalvo
+## X-Website: https://github.com/SGarciaMontalvo/WorldOfWarcraft_addons
+## X-License: All Rights Reserved
 ## Version: 0.1.0
+## IconTexture: Interface\Icons\Spell_Holy_PowerWordShield
 ## SavedVariables: PriestGuideDB
 ## X-Category: Interface
 core.lua

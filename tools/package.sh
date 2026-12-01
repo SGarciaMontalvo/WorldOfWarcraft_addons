@@ -6,11 +6,13 @@
 #
 # Output: dist/<AddonName>-<version>.zip
 #
-# WoW: Forever ships as the "wow_classic_beta" product, so the addon goes to:
-#   World of Warcraft\_classic_beta_\Interface\AddOns\<AddonName>\
+# WoW: Forever ships in two distributions, and the same build works in both:
+#   World of Warcraft\_forever_\Interface\AddOns\<AddonName>\        (wowf)
+#   World of Warcraft\_classic_beta_\Interface\AddOns\<AddonName>\   (beta)
 #
 # Inside the zip the folder is kept, so unzipping straight into Interface\AddOns
-# lands the addon in the right place.
+# lands the addon in the right place. The specs stay out of the archive: they
+# run here, the client never loads them, and they are most of the download.
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -51,7 +53,8 @@ if command -v zip >/dev/null 2>&1; then
   # The archive is built from the parent folder, so the addon folder is the
   # top level entry of the zip and unzipping it straight into Interface\AddOns
   # lands the addon where the client looks for it.
-  (cd "$parent_dir" && zip -r -q "$out_abs" "$addon_base" -x '*/.git/*' '*/.DS_Store')
+  (cd "$parent_dir" && zip -r -q "$out_abs" "$addon_base" \
+    -x '*/test/*' '*/test/' '*/.git/*' '*/.DS_Store' '*/.ruff_cache/*')
 else
   # Same archive without the zip binary, for the machines that only have
   # python3.
@@ -61,7 +64,7 @@ import sys
 import zipfile
 
 out, parent, base = sys.argv[1], sys.argv[2], sys.argv[3]
-skipped = {".git", "__pycache__"}
+skipped = {".git", ".ruff_cache", "__pycache__", "test"}
 
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
     for current, dirs, files in os.walk(os.path.join(parent, base)):
@@ -76,5 +79,6 @@ fi
 
 echo "packaged $out"
 echo "  interface: ${interface:-<unset>}  version: ${version}"
-echo "  copy to:   World of Warcraft\\_classic_beta_\\Interface\\AddOns\\"
+echo "  copy to:   World of Warcraft\\_forever_\\Interface\\AddOns\\      (wowf)"
+echo "             World of Warcraft\\_classic_beta_\\Interface\\AddOns\\ (beta)"
 echo "  then in game: /reload (or log out and back in to pick up a new folder)"

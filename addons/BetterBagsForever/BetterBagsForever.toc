@@ -2,6 +2,8 @@
 ## Title: Better Bags Forever
 ## Notes: Locks the items in your bags so you do not sell or destroy them by accident, and marks the items of your saved equipment sets.
 ## Author: Sergio Garcia Montalvo
+## X-Website: https://github.com/SGarciaMontalvo/WorldOfWarcraft_addons
+## X-License: All Rights Reserved
 ## Version: 0.3.0
 ## SavedVariables: BetterBagsForeverDB
 ## IconTexture: Interface\Icons\INV_Misc_Bag_01
