@@ -7,10 +7,6 @@ that reads auras, health or cooldowns needs the patterns in `api-notes.md`.
 
 ## Done
 
-- **Inner Fire reminder** (`addons/InnerReminder`). The buff has no cooldown and
-  is eaten by hits, so the addon watches the aura and shows the charges left.
-  The core is reusable for any "buff you always forget" spell.
-
 - **Bag lock** (`addons/Baglock`). Locks the items in the bags by item id, so
   the lock survives moving the item and logging in again. A locked item gets a
   red frame, and a right click or a drag on it asks for confirmation in a
@@ -27,8 +23,8 @@ that reads auras, health or cooldowns needs the patterns in `api-notes.md`.
 
    Effort: medium, and the risky one to get wrong.
 
-2. **Power Word: Fortitude tracker.** Same shape as Inner Fire: a buff with no
-   cooldown that damage consumes, and one that is easy to forget before a pull.
+2. **Power Word: Fortitude tracker.** A buff with no cooldown that damage
+   consumes, and one that is easy to forget before a pull.
    The reminder core only needs the spell ids.
 
    Blocked on: nothing beyond knowing the spell ids.
@@ -65,6 +61,7 @@ that reads auras, health or cooldowns needs the patterns in `api-notes.md`.
 
 ## Order of work
 
-Do 2 and 3 next: they reuse the patterns already proven in InnerReminder. Leave
+Do 2 and 3 next: they reuse the aura-reading and cooldown patterns documented
+in `api-notes.md`. Leave
 the DoT trackers until the AuraContainer path is understood, because they are
 the ones that can break a live session with a Lua error.

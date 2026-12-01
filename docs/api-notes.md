@@ -24,8 +24,8 @@ what is *different* in Forever, plus the rules that constrain addon code.
 
 ```text
 ## Interface: 16001
-## Title: FelWatch
-## SavedVariables: FelWatchDB
+## Title: Baglock
+## SavedVariables: BaglockDB
 ```
 
 - `## Interface:` must match the client, otherwise the client skips the addon
@@ -152,8 +152,8 @@ The client calls a frame script with the **frame first** and the event name
 second: `handler(frame, event, ...)`. An `OnEvent` handler written as
 `onEvent(event, ...)` reads the frame as if it were the event name, never
 matches a branch and leaves the addon loaded but inert. This is not a Forever
-quirk, but it is the trap that left FelWatch and InnerReminder doing nothing
-until Baglock forced the question.
+quirk, but it is the trap that left the earlier addons loaded and inert until
+Baglock forced the question.
 
 Two traps of the same family, both found while verifying Baglock:
 

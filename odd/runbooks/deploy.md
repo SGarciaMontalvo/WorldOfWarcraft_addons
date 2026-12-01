@@ -4,10 +4,10 @@
 
 ```bash
 cd /home/deploy/projects/warcraft
-tools/package.sh addons/FelWatch
+tools/package.sh addons/Baglock
 ```
 
-Output: `dist/FelWatch-<version>.zip`. The script refuses to run if the `.toc`
+Output: `dist/Baglock-<version>.zip`. The script refuses to run if the `.toc`
 file is missing or named differently from the folder.
 
 ## 2. Copy
@@ -20,7 +20,7 @@ World of Warcraft\_classic_beta_\Interface\AddOns\
 ```
 
 Forever ships as the `wow_classic_beta` product, so the client folder is
-`_classic_beta_`. The zip already contains the `FelWatch` folder on top, so
+`_classic_beta_`. The zip already contains the `Baglock` folder on top, so
 unzipping into `Interface\AddOns` is enough.
 
 ## 3. Reload

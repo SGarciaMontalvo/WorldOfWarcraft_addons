@@ -2,7 +2,7 @@
 # Package one addon folder into a zip that Sergio can copy by hand into the
 # WoW client on his gaming PC.
 #
-#   tools/package.sh addons/FelWatch
+#   tools/package.sh addons/Baglock
 #
 # Output: dist/<AddonName>-<version>.zip
 #

@@ -58,7 +58,7 @@ the first addon (FelWatch) that proves the pipeline end to end.
 | T4 | S2, S3 | inline: API notes, roadmap, README, runbook | `9964528` docs: notas de API de Forever, roadmap y runbook de despliegue |
 | T5 | S3 | inline: record the slice boundary and the real commits | `b2c6b90` docs: registrar el corte de slices y los commits reales |
 | T6 | S3 | inline: project identity for Engram | `723b087` chore(engram): enlazar el proyecto con el nombre warcraft |
-| T7 | S7, S3 | inline: InnerReminder, specs first, secret-safe aura reading | `pendiente` feat(innerreminder): recordatorio de Fuego Interno |
+| T7 | S7, S3 | dropped: InnerReminder fue una prueba y se elimino | `n/a` — ver L23 |
 | T8 | S8, S2, S3 | inline: pure core of Baglock, specs first | `b573a85` feat(baglock): nucleo puro con sus specs |
 | T9 | S8, S3, S4 | inline: client glue, red frame, modal, packaging | `61e9388` feat(baglock): marco rojo, modal y bloqueo en la bolsa |
 | T10 | S8, S9 | inline: lazy bag buttons, slot resolution, fake client harness, specs first | `8d1a258` fix(baglock): envolver los botones de la bolsa cuando se abren |
@@ -228,3 +228,14 @@ the boundary is recorded here and the delivery shape is chosen here:
   `C_Item.ConfirmDeleteItem` or `UseContainerItem` anywhere, version bumped to
   `0.2.0`. Still pending: the in-game check by Sergio, and the branch stays
   unmerged until he confirms the behaviour.
+- **L23** — Sergio: "Elimina FelWatch e InnerReminder, fueron pruebas. Quiero
+  centrarme en Baglock". Requirement change: the workshop ships one addon,
+  `Baglock`. `addons/FelWatch/`, `addons/InnerReminder/`, their two zips in
+  `dist/` and the specs `test/core_spec.lua` and `test/inner_reminder_spec.lua`
+  are gone; T7 is dropped. The past commits of T2, T3 and the L15 bug note stay
+  in history as the record of what was built and discarded. The living docs
+  (README, `docs/api-notes.md`, `docs/roadmap.md`, `odd/runbooks/deploy.md`) no
+  longer offer FelWatch as the example: the `.toc` sample, the packaging
+  command and the deploy runbook now use Baglock. `docs/roadmap.md` loses the
+  Inner Fire entry from `Done`; the buff reminders stay as candidates, which is
+  where an experiment belongs.
