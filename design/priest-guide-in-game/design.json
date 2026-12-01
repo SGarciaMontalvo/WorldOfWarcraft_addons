@@ -1,0 +1,28 @@
+{
+  "title": "Guía del Sacerdote dentro del juego",
+  "brief": "Ventana de la guía del sacerdote dentro de WoW: Forever. Debe sentirse parte del arte del cliente, no un panel web metido a la fuerza. Tres estrategias visuales distintas para elegir.",
+  "feature": "odd/tasks/priest-guide-addon.md",
+  "artboards": [
+    {
+      "file": "01-marco-dorado.html",
+      "title": "Marco dorado de diálogo",
+      "tradeoff": "Lo más nativo del cliente: orla dorada, índice lateral y paneles oscuros. Máxima integración, algo menos denso.",
+      "width": 1160,
+      "height": 780
+    },
+    {
+      "file": "02-pergamino.html",
+      "title": "Pergamino de misión",
+      "tradeoff": "La lectura más evocadora, como el texto de una misión. Peor para escanear y para volver a consultar en mitad de un combate.",
+      "width": 1160,
+      "height": 780
+    },
+    {
+      "file": "03-codice.html",
+      "title": "Códice oscuro con maestro-detalle",
+      "tradeoff": "La más rápida de consultar: buscador, filtros y jefes en tarjetas. La menos 'pergamino', más cerca del Diario de aventuras.",
+      "width": 1160,
+      "height": 780
+    }
+  ]
+}

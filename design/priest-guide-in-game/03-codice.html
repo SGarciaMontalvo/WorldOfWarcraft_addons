@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía del Sacerdote · códice oscuro</title>
+<style>
+  :root{
+    --bg:#080604;--void:#0d0a06;--panel:#191308;--panel-2:#221a0e;--edge:#5d4720;--edge-soft:#3c2e16;
+    --gold:#d8b25c;--gold-soft:#f1dda7;--gold-dim:#9a7c38;--parch:#e7d7b2;
+    --parch-dim:#b3a180;--parch-faint:#8a7a5e;--shadow:#9482c9;--danger-soft:#e0574f;
+    --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+    --ui:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    --mono:"Cascadia Mono","DejaVu Sans Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px;font-family:var(--serif);color:var(--parch);
+    background:radial-gradient(900px 520px at 50% 6%,#181208 0,transparent 60%),var(--bg)}
+  .win{width:1100px;height:720px;display:flex;flex-direction:column;border-radius:5px;overflow:hidden;
+    background:linear-gradient(180deg,#141008 0%,var(--void) 30%,#070604 100%);
+    box-shadow:0 0 0 1px #352813,0 24px 70px rgba(0,0,0,.85),inset 0 1px 0 rgba(241,221,167,.1)}
+  header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--edge-soft);
+    background:linear-gradient(180deg,#241b0e,#120d07)}
+  .mark{width:30px;height:30px;border-radius:3px;display:grid;place-items:center;color:#231a0d;font-size:15px;
+    background:linear-gradient(180deg,var(--gold-soft),var(--gold));box-shadow:0 0 0 1px #6b5424}
+  h1{margin:0;font-size:1.06rem;font-variant:small-caps;letter-spacing:.06em;color:var(--gold-soft);text-shadow:0 1px 0 #000}
+  .sub{margin:1px 0 0;font-family:var(--ui);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--parch-faint)}
+  .search{margin-left:auto;display:flex;align-items:center;gap:7px;width:250px;padding:6px 10px;
+    border:1px solid var(--edge-soft);border-radius:3px;background:rgba(6,5,3,.8)}
+  .search input{all:unset;flex:1;font-family:var(--ui);font-size:.76rem;color:var(--parch)}
+  .search input::placeholder{color:var(--parch-faint)}
+  .search span{color:var(--gold-dim);font-size:.8rem}
+  .close{width:26px;height:26px;border-radius:3px;border:1px solid var(--edge-soft);display:grid;place-items:center;
+    color:var(--parch-dim);background:#1a1309;font-family:var(--ui);cursor:pointer}
+  .close:hover,.close:focus-visible{border-color:var(--gold);color:var(--gold-soft);outline:none}
+  .filters{display:flex;gap:6px;padding:9px 20px;border-bottom:1px solid rgba(60,46,22,.7);background:rgba(10,8,5,.6)}
+  .filters button{font-family:var(--ui);font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;
+    color:var(--parch-dim);background:linear-gradient(180deg,#221a0e,#161008);border:1px solid var(--edge-soft);
+    border-radius:2px;padding:5px 10px}
+  .filters button:hover{color:var(--gold-soft);border-color:var(--edge)}
+  .filters button.on{color:#120e07;background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-color:#6b5424;font-weight:700}
+  .filters button.on:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+  .body{flex:1;display:grid;grid-template-columns:352px minmax(0,1fr);min-height:0}
+  .list{border-right:1px solid var(--edge-soft);overflow:auto;padding:12px;background:rgba(8,6,4,.55)}
+  .row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;
+    border:1px solid transparent;border-left:2px solid transparent;border-radius:3px;text-decoration:none;color:inherit}
+  .row:hover,.row:focus-visible{background:rgba(216,178,92,.07);border-color:rgba(93,71,32,.5);outline:none}
+  .row.on{background:linear-gradient(90deg,rgba(216,178,92,.16),rgba(216,178,92,.03));border-color:var(--edge);
+    border-left-color:var(--gold)}
+  .emblem{width:34px;height:34px;border-radius:3px;display:grid;place-items:center;font-size:13px;color:var(--gold-dim);
+    background:radial-gradient(circle at 42% 32%,#2b2113,#0b0905 78%);border:1px solid var(--edge-soft)}
+  .row b{display:block;font-size:.95rem;color:var(--gold-soft);font-variant:small-caps;letter-spacing:.02em}
+  .row small{display:block;font-family:var(--ui);font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--parch-faint);margin-top:2px}
+  .lvl{font-family:var(--ui);font-size:.62rem;font-weight:700;letter-spacing:.04em;color:#120e07;
+    background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-radius:2px;padding:2px 6px}
+  main{overflow:auto;padding:18px 24px 26px;min-width:0}
+  .crumb{font-family:var(--ui);font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;color:var(--parch-faint);margin:0 0 5px}
+  h2{margin:0 0 3px;font-size:1.5rem;font-variant:small-caps;color:var(--gold-soft);text-shadow:0 1px 0 #000;letter-spacing:.03em}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
+  .chip{font-family:var(--ui);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:2px;border:1px solid}
+  .c-disc{color:#12100a;background:#f2ead6;border-color:#c9bfa4}
+  .c-holy{color:#12100a;background:#f6e9a8;border-color:#d8c66a}
+  .c-shadow{color:#f3eeff;background:#4b3f72;border-color:var(--shadow)}
+  .chips .meta{font-family:var(--ui);font-size:.64rem;letter-spacing:.07em;text-transform:uppercase;color:var(--parch-faint);border:1px solid var(--edge-soft);border-radius:2px;padding:2px 7px}
+  .intro{margin:0 0 16px;color:var(--parch-dim);font-size:.95rem;max-width:74ch}
+  .sec{display:flex;align-items:center;gap:9px;margin:18px 0 8px;font-family:var(--ui);font-size:.64rem;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dim)}
+  .sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge-soft),transparent)}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .card{border:1px solid var(--edge-soft);border-left:3px solid var(--gold-dim);border-radius:3px;padding:9px 11px;
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));box-shadow:inset 0 1px 0 rgba(241,221,167,.06)}
+  .card h4{margin:0 0 3px;font-size:.95rem;color:var(--gold-soft);display:flex;align-items:center;gap:6px}
+  .card h4 i{font-style:normal;font-family:var(--ui);font-size:.58rem;letter-spacing:.1em;color:var(--gold-dim);border:1px solid var(--edge-soft);border-radius:10px;padding:0 5px}
+  .card p{margin:0;font-size:.86rem;color:var(--parch-dim);line-height:1.5}
+  .tips{margin:0;padding:0;list-style:none}
+  .tips li{position:relative;padding-left:16px;margin:6px 0;font-size:.9rem;color:var(--parch-dim)}
+  .tips li::before{content:"◆";position:absolute;left:0;top:.15em;font-size:.58em;color:var(--gold-dim)}
+  .warn{border-left:3px solid var(--danger-soft);background:rgba(224,87,79,.08);padding:8px 11px;font-size:.88rem;color:#efc9c5;margin:12px 0 0;border-radius:0 3px 3px 0}
+  .warn b{display:block;font-family:var(--ui);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--danger-soft);margin-bottom:2px}
+  .spell{color:var(--gold-soft);border-bottom:1px dotted rgba(216,178,92,.5);text-decoration:none}
+  .spell:hover{color:#fff3d2;border-bottom-color:var(--gold-soft)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="win" role="dialog" aria-labelledby="t3">
+  <header>
+    <div class="mark" aria-hidden="true">✶</div>
+    <div>
+      <h1 id="t3">Guía del Sacerdote</h1>
+      <p class="sub">Códice · 28 mazmorras · 4 campos</p>
+    </div>
+    <label class="search"><span aria-hidden="true">⌕</span><input placeholder="Buscar mazmorra, jefe o conjuro" aria-label="Buscar en la guía"></label>
+    <button class="close" aria-label="Cerrar la guía">✕</button>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filtros">
+    <button class="on" aria-pressed="true">Todas</button>
+    <button aria-pressed="false">13–20</button>
+    <button aria-pressed="false">21–40</button>
+    <button aria-pressed="false">41–60</button>
+    <button aria-pressed="false">Bandas</button>
+  </div>
+
+  <div class="body">
+    <div class="list" role="listbox" aria-label="Mazmorras">
+      <a class="row on" href="#sima" role="option" aria-selected="true">
+        <span class="emblem" aria-hidden="true">◆</span>
+        <span><b>Sima Ígnea</b><small>Orgrimmar · 4 jefes</small></span>
+        <span class="lvl">13–18</span>
+      </a>
+      <a class="row" href="#feudales" role="option" aria-selected="false">
+        <span class="emblem" aria-hidden="true">◆</span>
+        <span><b>Salón de los Feudales</b><small>Dun Morogh · 4 jefes</small></span>
+        <span class="lvl">13–18</span>
+      </a>
+      <a class="row" href="#minas" role="option" aria-selected="false">
+        <span class="emblem" aria-hidden="true">◆</span>
+        <span><b>Las Minas de la Muerte</b><small>Páramos del Oeste · 5 jefes</small></span>
+        <span class="lvl">15–20</span>
+      </a>
+      <a class="row" href="#garganta" role="option" aria-selected="false">
+        <span class="emblem" aria-hidden="true">◈</span>
+        <span><b>Garganta Grito de Guerra</b><small>Campo de batalla</small></span>
+        <span class="lvl">10–19</span>
+      </a>
+    </div>
+
+    <main>
+      <p class="crumb">JcE · Mazmorras · Horda</p>
+      <h2>Sima Ígnea</h2>
+      <div class="chips">
+        <span class="chip c-shadow">Sombras</span>
+        <span class="meta">Nivel 13–18</span>
+        <span class="meta">Orgrimmar</span>
+        <span class="meta">4 jefes</span>
+      </div>
+      <p class="intro">La primera mazmorra de la Horda: cavernas trogloditas bajo Orgrimmar. Corta, con muchos lanzadores.</p>
+
+      <p class="sec">Jefes</p>
+      <div class="cards">
+        <div class="card"><h4>Taragaman <i>1</i></h4><p>Pega fuerte y rápido. Escudo al tanque antes de entrar y <a class="spell" href="#renovar">Renovar</a> puesto.</p></div>
+        <div class="card"><h4>Jergosh <i>2</i></h4><p>Lanza hechizos: Silencio en la primera interrupción y Dispensar magia al que caiga.</p></div>
+        <div class="card"><h4>Bazzalan <i>3</i></h4><p>Veneno y golpes rápidos: Dispensar enfermedad al tanque y no dejes que se acumule.</p></div>
+        <div class="card"><h4>Oggleflint <i>0</i></h4><p>Sin mecánica especial: deja que el tanque coja el aggro y cura sin gastar.</p></div>
+      </div>
+
+      <p class="sec">Consejo</p>
+      <ul class="tips">
+        <li>Es la mazmorra donde se aprende a dispensar: practica aquí las barras de magia y enfermedad.</li>
+        <li>Un miedo mal puesto puede traer otra patrulla en los pasillos estrechos.</li>
+      </ul>
+      <div class="warn"><b>Aviso de maná</b>Los lanzadores gastan tu maná más que los golpes: no entres sin bebida.</div>
+    </main>
+  </div>
+</section>
+</body>
+</html>

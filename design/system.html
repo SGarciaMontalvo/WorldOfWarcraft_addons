@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de diseño · Guía del Sacerdote</title>
+<style>
+  :root{
+    --bg:#0a0805;--panel:#191308;--panel-2:#221a0e;--edge:#5d4720;--edge-soft:#3c2e16;
+    --gold:#d8b25c;--gold-soft:#f1dda7;--gold-dim:#9a7c38;--parch:#e7d7b2;
+    --parch-dim:#b3a180;--parch-faint:#8a7a5e;--danger-soft:#e0574f;--ok-soft:#b9d98a;--warn:#d8a33c;
+    --disc:#f2ead6;--holy:#f6e9a8;--shadow:#9482c9;--r:3px;
+    --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+    --ui:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    --mono:"Cascadia Mono","DejaVu Sans Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:2.2rem 2.6rem;background:radial-gradient(1100px 620px at 50% -10%,#1a1409 0,transparent 62%),var(--bg);color:var(--parch);font-family:var(--serif);font-size:16px;line-height:1.62}
+  h1{margin:0 0 .2rem;font-size:1.75rem;font-variant:small-caps;color:var(--gold-soft);text-shadow:0 1px 0 #000;letter-spacing:.02em}
+  .lede{margin:.2rem 0 1.6rem;color:var(--parch-dim);font-size:1rem}
+  h2{margin:2.2rem 0 .8rem;font-size:1.3rem;font-variant:small-caps;color:var(--gold-soft);display:flex;align-items:center;gap:.55rem}
+  h2::before{content:"◆";color:var(--gold-dim);font-size:.66em}
+  .rule{height:1px;background:linear-gradient(90deg,var(--edge),transparent);margin:.3rem 0 1.2rem;border:0}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
+  .sw{border:1px solid var(--edge-soft);border-radius:var(--r);overflow:hidden;background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+  .sw i{display:block;height:52px;border-bottom:1px solid var(--edge-soft)}
+  .sw b{display:block;padding:.4rem .55rem .1rem;font-family:var(--mono);font-size:.74rem;color:var(--gold-soft);font-weight:400}
+  .sw span{display:block;padding:0 .55rem .5rem;font-family:var(--ui);font-size:.68rem;color:var(--parch-faint)}
+  .scale p{margin:.15rem 0}
+  .s1{font-size:1.75rem;font-variant:small-caps;color:var(--gold-soft)}
+  .s2{font-size:1.3rem;font-variant:small-caps;color:var(--gold-soft)}
+  .s3{font-size:1.06rem;font-variant:small-caps;color:var(--gold)}
+  .s4{font-family:var(--ui);font-size:.95rem;color:var(--parch)}
+  .label{font-family:var(--ui);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-dim)}
+  .body{color:var(--parch)}
+  .dim{color:var(--parch-dim)}
+  .faint{color:var(--parch-faint)}
+  .mono{font-family:var(--mono);font-size:.9rem;background:#100d07;border:1px solid var(--edge-soft);border-radius:2px;padding:.05em .3em;color:var(--gold-soft)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}
+  .panel{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--edge-soft);border-radius:var(--r);padding:.95rem 1.1rem;box-shadow:inset 0 1px 0 rgba(241,221,167,.06)}
+  .panel-title{display:flex;align-items:center;gap:.5rem;margin:0 0 .55rem;font-family:var(--ui);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-dim)}
+  .panel-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge-soft),transparent)}
+  .note{border:1px solid rgba(216,163,60,.42);background:rgba(216,163,60,.09);border-radius:var(--r);padding:.8rem .95rem;font-size:.94rem}
+  .note .tag{display:inline-block;margin-right:.5rem;padding:.08rem .45rem;border-radius:2px;background:rgba(216,163,60,.18);color:#f0cf8e;font-family:var(--ui);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+  .card{border:1px solid var(--edge-soft);border-left:3px solid var(--gold-dim);border-radius:var(--r);background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:.85rem .95rem}
+  .card h4{margin:0 0 .3rem;font-size:1rem;color:var(--gold-soft)}
+  .card p{margin:.3rem 0;font-size:.88rem;color:var(--parch-dim)}
+  .btn{display:inline-block;padding:.5rem .9rem;border-radius:2px;border:1px solid var(--gold-dim);background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#0f0b06;font-family:var(--ui);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  .chip{display:inline-block;margin-right:.4rem;padding:.06rem .42rem;border-radius:2px;border:1px solid;font-family:var(--ui);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+  .c-disc{color:#12100a;background:var(--disc);border-color:#c9bfa4}
+  .c-holy{color:#12100a;background:var(--holy);border-color:#d8c66a}
+  .c-shadow{color:#f3eeff;background:#4b3f72;border-color:var(--shadow)}
+  .radii{display:flex;gap:.9rem;align-items:flex-end;margin-top:.4rem}
+  .radii div{width:86px;height:52px;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--edge);text-align:center;font-family:var(--ui);font-size:.62rem;color:var(--parch-faint);line-height:52px}
+  .shadowbox{margin-top:.4rem;padding:1rem 1.2rem;border:1px solid var(--edge-soft);border-radius:var(--r);background:linear-gradient(180deg,var(--panel-2),var(--panel));box-shadow:0 18px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(241,221,167,.14);font-size:.86rem;color:var(--parch-dim)}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th,td{padding:.4rem .6rem;text-align:left;border-bottom:1px solid rgba(92,72,34,.3)}
+  thead th{font-family:var(--ui);font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--gold-soft);background:linear-gradient(180deg,#2c2112,#1d160c);border-bottom:1px solid var(--edge)}
+  tbody tr:last-child td{border-bottom:0}
+</style>
+</head>
+<body>
+<h1>Sistema de diseño · Guía del Sacerdote</h1>
+<p class="lede">Obsidiana, pergamino y oro. Los mismos valores que la piel de la wiki, que son a su vez los del marco de diálogo del cliente.</p>
+<hr class="rule">
+
+<h2>Color</h2>
+<div class="swatches">
+  <div class="sw"><i style="background:#0a0805"></i><b>--bg</b><span>#0a0805</span></div>
+  <div class="sw"><i style="background:#191308"></i><b>--panel</b><span>#191308</span></div>
+  <div class="sw"><i style="background:#221a0e"></i><b>--panel-2</b><span>#221a0e</span></div>
+  <div class="sw"><i style="background:#5d4720"></i><b>--edge</b><span>#5d4720</span></div>
+  <div class="sw"><i style="background:#3c2e16"></i><b>--edge-soft</b><span>#3c2e16</span></div>
+  <div class="sw"><i style="background:#d8b25c"></i><b>--gold</b><span>#d8b25c</span></div>
+  <div class="sw"><i style="background:#f1dda7"></i><b>--gold-soft</b><span>#f1dda7</span></div>
+  <div class="sw"><i style="background:#9a7c38"></i><b>--gold-dim</b><span>#9a7c38</span></div>
+  <div class="sw"><i style="background:#e7d7b2"></i><b>--parch</b><span>#e7d7b2</span></div>
+  <div class="sw"><i style="background:#b3a180"></i><b>--parch-dim</b><span>#b3a180</span></div>
+  <div class="sw"><i style="background:#8a7a5e"></i><b>--parch-faint</b><span>#8a7a5e</span></div>
+  <div class="sw"><i style="background:#e0574f"></i><b>--danger-soft</b><span>#e0574f</span></div>
+  <div class="sw"><i style="background:#b9d98a"></i><b>--ok-soft</b><span>#b9d98a</span></div>
+  <div class="sw"><i style="background:#d8a33c"></i><b>--warn</b><span>#d8a33c</span></div>
+  <div class="sw"><i style="background:#f2ead6"></i><b>--disc</b><span>#f2ead6</span></div>
+  <div class="sw"><i style="background:#f6e9a8"></i><b>--holy</b><span>#f6e9a8</span></div>
+  <div class="sw"><i style="background:#9482c9"></i><b>--shadow</b><span>#9482c9</span></div>
+</div>
+
+<h2>Tipografía</h2>
+<div class="cols">
+  <div class="scale">
+    <p class="s1">Guía del Sacerdote</p>
+    <p class="s2">Mazmorras y acceso</p>
+    <p class="s3">Catedral Escarlata</p>
+    <p class="s4">Nombre de jefe y texto de interfaz</p>
+    <p class="label">Etiqueta en versalitas · 0.68 rem</p>
+    <p class="body">Cuerpo a 16 px con interlineado 1.62. El texto normal del pergamino, sin adornos.</p>
+    <p class="dim">Texto secundario, el que explica sin competir con el título.</p>
+    <p class="faint">Nota al pie, fuente y fecha de la guía.</p>
+    <p><span class="mono">Palabra de poder: Entereza</span> y nombres de conjuro en monoespaciada.</p>
+  </div>
+  <div>
+    <div class="panel">
+      <p class="panel-title">Panel con degradado</p>
+      <p style="margin:0;font-size:.9rem;color:var(--parch-dim)">Gradiente de <span class="mono">--panel-2</span> a <span class="mono">--panel</span>, borde de un píxel y brillo interior arriba.</p>
+    </div>
+    <div class="note" style="margin-top:.9rem"><span class="tag">Aviso</span>Borde del color de acento al 45% y fondo al 10%.</div>
+    <div class="card" style="margin-top:.9rem">
+      <h4>Ficha de mazmorra</h4>
+      <p><span class="chip c-shadow">Sombras</span><span class="chip c-holy">Sagrado</span><span class="chip c-disc">Disciplina</span></p>
+      <p>Borde izquierdo de 3 px en el color de la disciplina.</p>
+    </div>
+    <p style="margin-top:.9rem"><a class="btn" href="#none">Abrir guía</a></p>
+  </div>
+</div>
+
+<h2>Radio y sombra</h2>
+<div class="cols">
+  <div>
+    <div class="radii">
+      <div style="border-radius:2px">2 px</div>
+      <div style="border-radius:3px">3 px</div>
+      <div style="border-radius:6px">6 px</div>
+    </div>
+  </div>
+  <div class="shadowbox">Sombra dura y cálida: <span class="mono">0 18px 60px rgba(0,0,0,.6)</span> debajo, brillo de un píxel arriba. Nunca gris difusa.</div>
+</div>
+
+<h2>Tabla</h2>
+<table>
+  <caption style="caption-side:top;text-align:left;padding:.4rem 0;font-family:var(--ui);font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-dim)">Jefes y consejo</caption>
+  <thead><tr><th>Jefe</th><th>Fase</th><th>Qué hacer</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Thermaplugg</strong></td><td class="dim">2</td><td>Rompe los adds antes de que detonen.</td></tr>
+    <tr><td><strong>VanCleef</strong></td><td class="dim">1</td><td>Interrumpe y retrocede cuando invoca.</td></tr>
+  </tbody>
+</table>
+</body>
+</html>

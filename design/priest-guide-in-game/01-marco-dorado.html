@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía del Sacerdote · marco dorado de diálogo</title>
+<style>
+  :root{
+    --bg:#080604;--panel:#191308;--panel-2:#221a0e;--edge:#5d4720;--edge-soft:#3c2e16;
+    --gold:#d8b25c;--gold-soft:#f1dda7;--gold-dim:#9a7c38;--parch:#e7d7b2;
+    --parch-dim:#b3a180;--parch-faint:#8a7a5e;--shadow:#9482c9;
+    --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+    --ui:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px;
+    font-family:var(--serif);color:var(--parch);
+    background:radial-gradient(900px 520px at 50% 8%,#1b1409 0,transparent 62%),
+               radial-gradient(700px 400px at 80% 100%,#12100b 0,transparent 60%),var(--bg)}
+  .win{width:1100px;height:720px;position:relative;border-radius:4px;
+    background:linear-gradient(180deg,#2a2110 0%,#17110a 42%,#100c07 100%);
+    box-shadow:0 0 0 1px #3a2c15,0 0 0 3px #6d5424,0 0 0 4px #2a2011,
+               0 26px 70px rgba(0,0,0,.8),inset 0 1px 0 rgba(241,221,167,.18),
+               inset 0 0 90px rgba(0,0,0,.55);
+    display:flex;flex-direction:column;overflow:hidden}
+  .win::before,.win::after{content:"";position:absolute;width:150px;height:150px;pointer-events:none;opacity:.85}
+  .win::before{top:-1px;left:-1px;background:radial-gradient(circle at 0 0,rgba(241,221,167,.28),transparent 62%)}
+  .win::after{bottom:-1px;right:-1px;background:radial-gradient(circle at 100% 100%,rgba(241,221,167,.2),transparent 62%)}
+  .gild{position:absolute;inset:9px;border:1px solid rgba(216,178,92,.34);border-radius:2px;pointer-events:none}
+  .gild::before,.gild::after{content:"◆";position:absolute;color:var(--gold-dim);font-size:11px;opacity:.7}
+  .gild::before{top:-7px;left:-7px}.gild::after{bottom:-7px;right:-7px}
+  header{position:relative;display:flex;align-items:center;gap:14px;padding:16px 26px 14px;z-index:1}
+  .sigil{width:38px;height:38px;flex:0 0 auto;border-radius:50%;
+    background:radial-gradient(circle at 36% 28%,#f7ecc9,#c8a55d 46%,#6b5424 74%,#241b0d 100%);
+    box-shadow:0 0 0 1px #3a2c15,0 0 0 3px rgba(93,71,32,.55),inset 0 -2px 6px rgba(0,0,0,.5);
+    display:grid;place-items:center;font-size:17px;color:#2a2110}
+  .titles{flex:1;min-width:0}
+  h1{margin:0;font-size:1.42rem;font-variant:small-caps;letter-spacing:.05em;color:var(--gold-soft);
+    text-shadow:0 2px 0 #000,0 0 26px rgba(216,178,92,.25)}
+  .sub{margin:2px 0 0;font-family:var(--ui);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dim)}
+  .close{width:26px;height:26px;border-radius:3px;border:1px solid var(--edge);display:grid;place-items:center;
+    color:var(--gold-soft);background:linear-gradient(180deg,#33270f,#1a1309);font-family:var(--ui);font-size:.8rem;cursor:pointer}
+  .close:hover,.close:focus-visible{border-color:var(--gold);outline:none;color:#fff3d2}
+  .hair{position:relative;z-index:1;height:1px;margin:0 22px;
+    background:linear-gradient(90deg,transparent,var(--edge) 12%,var(--gold-dim) 50%,var(--edge) 88%,transparent)}
+  .body{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:236px minmax(0,1fr);min-height:0}
+  nav{padding:16px 12px 16px 18px;border-right:1px solid rgba(93,71,32,.45);overflow:auto}
+  .navtitle{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-family:var(--ui);font-size:.62rem;
+    letter-spacing:.19em;text-transform:uppercase;color:var(--gold-dim)}
+  .navtitle::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge-soft),transparent)}
+  nav a{display:block;padding:7px 10px 7px 14px;margin-bottom:2px;border-left:2px solid transparent;
+    color:var(--parch-dim);text-decoration:none;font-family:var(--ui);font-size:.78rem;letter-spacing:.04em}
+  nav a:hover,nav a:focus-visible{color:var(--gold-soft);background:linear-gradient(90deg,rgba(216,178,92,.12),transparent);border-left-color:var(--gold-dim);outline:none}
+  nav a.on{color:#120e07;background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-left-color:#6b5424;font-weight:700}
+  nav .group{margin:16px 0 8px;font-family:var(--ui);font-size:.58rem;letter-spacing:.17em;text-transform:uppercase;color:var(--parch-faint)}
+  main{padding:18px 28px 26px;overflow:auto;min-width:0}
+  .crumb{font-family:var(--ui);font-size:.66rem;letter-spacing:.11em;text-transform:uppercase;color:var(--parch-faint);margin:0 0 6px}
+  h2{margin:0 0 4px;font-size:1.55rem;font-variant:small-caps;letter-spacing:.03em;color:var(--gold-soft);text-shadow:0 1px 0 #000}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .tagx{border:1px solid var(--edge-soft);border-radius:2px;padding:2px 8px;background:rgba(34,26,14,.7);
+    font-family:var(--ui);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--parch-dim)}
+  .tagx b{color:var(--gold-dim);font-weight:400;margin-right:5px}
+  .intro{margin:0 0 16px;color:var(--parch-dim);font-size:.98rem;max-width:72ch}
+  .panel{background:linear-gradient(180deg,rgba(34,26,14,.92),rgba(20,15,9,.92));
+    border:1px solid var(--edge-soft);border-radius:3px;padding:14px 16px;margin:0 0 14px;
+    box-shadow:inset 0 1px 0 rgba(241,221,167,.08)}
+  .panel h3{margin:0 0 10px;font-size:1.02rem;font-variant:small-caps;color:var(--gold);display:flex;align-items:center;gap:8px}
+  .panel h3::before{content:"◆";font-size:.6em;color:var(--gold-dim)}
+  .boss{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid rgba(93,71,32,.28)}
+  .boss:first-of-type{border-top:0;padding-top:2px}
+  .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:var(--ui);font-size:.68rem;
+    color:var(--gold-soft);background:radial-gradient(circle at 35% 25%,#3c2f16,#100c06 70%);border:1px solid var(--edge)}
+  .boss b{color:var(--gold-soft);font-size:.96rem}
+  .boss p{margin:2px 0 0;font-size:.9rem;color:var(--parch-dim)}
+  .tips{margin:0;padding:0;list-style:none}
+  .tips li{position:relative;padding-left:18px;margin:7px 0;font-size:.92rem;color:var(--parch-dim)}
+  .tips li::before{content:"◆";position:absolute;left:0;top:.15em;color:var(--gold-dim);font-size:.6em}
+  .spell{color:var(--gold-soft);border-bottom:1px dotted rgba(216,178,92,.5);text-decoration:none}
+  .spell:hover{border-bottom-color:var(--gold-soft);color:#fff3d2}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="win" role="dialog" aria-labelledby="t1">
+  <div class="gild"></div>
+  <header>
+    <div class="sigil" aria-hidden="true">✶</div>
+    <div class="titles">
+      <h1 id="t1">Guía del Sacerdote</h1>
+      <p class="sub">WoW: Forever · 1.60.1 · 28 mazmorras · 4 campos</p>
+    </div>
+    <button class="close" aria-label="Cerrar la guía">✕</button>
+  </header>
+  <div class="hair" role="presentation"></div>
+  <div class="body">
+    <nav aria-label="Índice de la guía">
+      <p class="navtitle">Índice</p>
+      <a href="#portada">Portada</a>
+      <a href="#config">Configuraciones</a>
+      <p class="group">JcE</p>
+      <a href="#maz" class="on" aria-current="page">Mazmorras</a>
+      <a href="#bandas">Bandas</a>
+      <p class="group">JcJ</p>
+      <a href="#campos">Campos de batalla</a>
+      <a href="#duelos">Duelos</a>
+      <p class="group">Apéndice</p>
+      <a href="#fuentes">Fuentes</a>
+    </nav>
+    <main>
+      <p class="crumb">JcE · Mazmorras · 13–18</p>
+      <h2>Sima Ígnea</h2>
+      <div class="meta">
+        <span class="tagx"><b>Nivel</b>13–18</span>
+        <span class="tagx"><b>Zona</b>Orgrimmar</span>
+        <span class="tagx"><b>Jefes</b>4</span>
+        <span class="tagx"><b>Facción</b>Horda</span>
+      </div>
+      <p class="intro">La primera mazmorra de la Horda: cavernas trogloditas bajo Orgrimmar. Corta, con muchos lanzadores.</p>
+
+      <div class="panel">
+        <h3>Jefes</h3>
+        <div class="boss"><span class="n">1</span><div><b>Taragaman el Hambriento</b><p>Pega fuerte y rápido. Escudo al tanque antes de entrar y <a class="spell" href="#renovar">Renovar</a> puesto.</p></div></div>
+        <div class="boss"><span class="n">2</span><div><b>Jergosh el Invocador</b><p>Lanza hechizos: Silencio a la primera interrupción posible y Dispensar magia al que caiga.</p></div></div>
+        <div class="boss"><span class="n">3</span><div><b>Bazzalan</b><p>Veneno y golpes rápidos: Dispensar enfermedad al tanque y no dejes que se acumule.</p></div></div>
+      </div>
+
+      <div class="panel">
+        <h3>Consejo</h3>
+        <ul class="tips">
+          <li>Es la mazmorra donde se aprende a dispensar: practica aquí las barras de magia y enfermedad.</li>
+          <li>Un miedo mal puesto puede traer otra patrulla en los pasillos estrechos.</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</section>
+</body>
+</html>
