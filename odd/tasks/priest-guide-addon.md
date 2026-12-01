@@ -27,10 +27,10 @@ duplicating it: one source, two targets (the Alexandria site and the addon).
 | ID | Specs | Route | Commit |
 | --- | --- | --- | --- |
 | T1 | S1, S2 | inline: Lua emitter inside `tools/build_wiki.py` | `5c5f9f8` |
-| T2 | S1, S3 | inline: `addons/PriestGuide` skeleton and the client chrome | `12f0cac` |
-| T3 | S3, S5 | inline: navigation, scroll and search | `12f0cac` |
-| T4 | S4 | inline: open on the zone the player enters | `12f0cac` |
-| T5 | S1, S2 | inline: docs, packaging and the single regeneration command | `12f0cac` |
+| T2 | S1, S3 | inline: `addons/PriestGuide` skeleton and the client chrome | `d14d9f3` |
+| T3 | S3, S5 | inline: navigation, scroll and search | `d14d9f3` |
+| T4 | S4 | inline: open on the zone the player enters | `d14d9f3` |
+| T5 | S1, S2 | inline: docs, packaging and the single regeneration command | `d14d9f3` |
 
 ## Log
 
