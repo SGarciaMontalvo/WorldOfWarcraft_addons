@@ -218,6 +218,10 @@ local function loadClient(options)
     }
   end
 
+  if options.equipmentSet then
+    env.C_EquipmentSet = options.equipmentSet
+  end
+
   env.C_Container = {
     GetContainerItemLink = function(bagId, slotId)
       local bag = client.items[bagId]
@@ -382,7 +386,7 @@ local function markerShown(button, field)
   return marker ~= nil and marker:IsShown() == true
 end
 
-local ARMOR = "Interface\\Icons\\INV_Chest_Plate_01"
+local ARMOR = "Interface\\Icons\\INV_Chest_Plate01"
 local CROSS = "Interface\\Buttons\\UI-GroupLoot-Pass-Up"
 
 --- Specs --------------------------------------------------------------------
@@ -717,6 +721,46 @@ describe("Better Bags Forever client: the equipment sets", function()
 
     assert_true(markerShown(button, "__bbfSetIcon"),
       "the marker must follow a set the player saved after logging in")
+  end)
+
+  it("keeps working when the equipment manager raises", function()
+    local client = loadClient({
+      equipmentSet = {
+        GetEquipmentSetIDs = function()
+          error("the client refused to list the sets")
+        end,
+        GetItemIDs = function()
+          error("the client refused to list the items")
+        end,
+      },
+    })
+    client.login()
+    client.openBag(1)
+    local button = client.addItem(1, 1, 168185, "Devout Mantle")
+    client.updateBag(1)
+
+    assert_false(markerShown(button, "__bbfSetIcon"),
+      "a raising equipment manager must not paint an armor the addon cannot trust")
+  end)
+
+  it("ignores an equipment manager that answers with something else", function()
+    local client = loadClient({
+      equipmentSet = {
+        GetEquipmentSetIDs = function()
+          return "not a table"
+        end,
+        GetItemIDs = function()
+          return 42
+        end,
+      },
+    })
+    client.login()
+    client.openBag(1)
+    local button = client.addItem(1, 1, 168185, "Devout Mantle")
+    client.updateBag(1)
+
+    assert_false(markerShown(button, "__bbfSetIcon"),
+      "an answer that is not a list of ids must not become a set")
   end)
 end)
 

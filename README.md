@@ -87,7 +87,7 @@ The two icons of a slot:
 
 | Icon | Where | What it means |
 | --- | --- | --- |
-| Armor (`INV_Chest_Plate_01`) | top right of the slot | the item belongs to a set saved with the client's equipment manager |
+| Armor (`INV_Chest_Plate01`) | top right of the slot | the item belongs to a set saved with the client's equipment manager |
 | Red cross (`UI-GroupLoot-Pass-Up`) | top right of the slot | the item is locked; the cross replaces the four red borders of v0.2.0 |
 
 When an item is both, the cross keeps the top right corner and the armor moves
