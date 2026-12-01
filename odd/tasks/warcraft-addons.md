@@ -327,3 +327,17 @@ the boundary is recorded here and the delivery shape is chosen here:
   exist in this build, does `C_EquipmentSet` answer, do the markers and the
   aliases behave after a `/reload`). The advisory findings of L25 and L26 are
   later work and do not reopen this review.
+- **L28** — The pre-install check Sergio asked for turned up a real defect. The
+  client's own file manifest (`ManifestInterfaceData`, build `1.60.1.70338`)
+  lists `Interface\ICONS\INV_Chest_Plate01.blp` (FileDataID 132736) and zero
+  files matching `INV_Chest_Plate_01`, so the armor icon shipped in `45f4a77`
+  would never have been drawn. The red cross was correct
+  (`UI-GroupLoot-Pass-Up.blp`, FileDataID 130775). `C_EquipmentSet` is confirmed:
+  the wiki tags `GetEquipmentSetIDs` and `GetItemIDs` for `forever + 1.60.1`, and
+  the API dump of the client `1.60.1 (70959), interface 16001` documents all 23
+  functions of the system, with `GetItemIDs` marked *may return nothing*. Fixed
+  the path in `main.lua`, with two new client specs for an equipment manager
+  that raises and one that answers with something other than a list of ids: the
+  suite goes from 66 to **68 passed, 0 failed** (RED first was one failing armor
+  spec). The remaining in-game question is narrow now: the render itself and
+  whether `GetItemIDs` resolves items with random suffixes.

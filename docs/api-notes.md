@@ -257,22 +257,34 @@ frames, so the tooltip, the click and the drag of the slot keep working.
   `EQUIPMENT_SETS_CHANGED`, so a repaint of the bags never walks the sets again.
 - When the client does not expose `C_EquipmentSet`, the armor marker simply
   never appears and the rest of the addon works as before.
-- The two icons ship with the client: `Interface\Icons\INV_Chest_Plate_01` for
-  the armor and `Interface\Buttons\UI-GroupLoot-Pass-Up` for the red cross.
-  The marker is one `CreateTexture` per slot and adds no frame to the bag.
+- The two icons ship with the client: `Interface\Icons\INV_Chest_Plate01` for
+  the armor (FileDataID 132736) and `Interface\Buttons\UI-GroupLoot-Pass-Up`
+  for the red cross (FileDataID 130775). The marker is one `CreateTexture` per
+  slot and adds no frame to the bag.
+- Both paths were checked against the file manifest the client itself ships
+  (`ManifestInterfaceData`, build `1.60.1.70338`) before the addon was ever
+  installed, and the check paid for itself: the older spelling of the armor
+  icon, `INV_Chest_Plate_01` (with an underscore before the number), **does not
+  exist** in this client. The manifest lists `INV_Chest_Plate01` and zero files
+  matching `INV_Chest_Plate_01`, so the first build of v0.3.0 would have drawn
+  no armor at all. Path resolution in the client is case insensitive, but it
+  never forgives an extra separator.
 
 Open questions (verify in game):
 
-- Whether `C_EquipmentSet` exists in this client under that exact name, and
-  whether `GetItemIDs` returns the item ids of a set whose items carry random
-  suffixes.
+- Whether `GetItemIDs` returns the item ids of the items of a set that carry a
+  random suffix. The function is also documented as *may return nothing*, which
+  the addon already treats as "no items in this set".
+- That the two textures render as intended over a real bag slot.
 
 ## Sources
 
 - <https://warcraft.wiki.gg/wiki/Patch_1.60.1/API_changes/notes>
 - <https://warcraft.wiki.gg/wiki/It's_Secret>
 - <https://warcraft.wiki.gg/wiki/TOC_format>
-- <https://warcraft.wiki.gg/wiki/API:C_UnitAuras.GetUnitAuras>
+- <https://warcraft.wiki.gg/wiki/API:C_EquipmentSet.GetEquipmentSetIDs>
+- <https://warcraft.wiki.gg/wiki/API:C_EquipmentSet.GetItemIDs>
+- <https://wago.tools/db2/ManifestInterfaceData/csv?build=1.60.1.70338>
 - <https://warcraft.wiki.gg/wiki/Public_client_builds>
 - <https://www.wowhead.com/forever/spell=5720/healthstone>
 - <https://www.wowhead.com/forever/spell=5699/create-healthstone>
