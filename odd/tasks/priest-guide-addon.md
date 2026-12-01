@@ -71,3 +71,11 @@ duplicating it: one source, two targets (the Alexandria site and the addon).
   a note could paint its tag twice, and the slash handler rebuilt the whole
   search index on every command. The emitter now also drops control bytes. Specs:
   101 passed, 0 failed (4 new ones pin the routing).
+- **L7** — Sergio asked what the guide was missing and chose four additions:
+  triage, gear by level band, glossary and macros ("El resto no porque soy casi
+  60"). Written as four new fragments registered in `site.json` (11 pages now),
+  so they reach the website and the addon through the same single source. The
+  gear page gives criteria and the real dungeons of the 40–60 stretch instead of
+  inventing item names, because those depend on the client's localisation: said
+  so on the page rather than pretending to know them. `pre` got its own style
+  so macro blocks read like the rest of the guide.
