@@ -277,6 +277,35 @@ Open questions (verify in game):
   the addon already treats as "no items in this set".
 - That the two textures render as intended over a real bag slot.
 
+## The client's own chrome, for anything that must look native
+
+A window that has to sit in the client's art should borrow the textures and the
+font objects the client already ships, never a flat panel and never a hardcoded
+font path. All of these were checked against the file manifest of build
+`1.60.1.70338` (`ManifestInterfaceData`) before being used:
+
+| Texture | FileDataID | What it is |
+| --- | --- | --- |
+| `Interface\DialogFrame\UI-DialogBox-Gold-Background` | in the manifest | the body of a gold dialog |
+| `Interface\DialogFrame\UI-DialogBox-Gold-Border` | in the manifest | the gilded edge, meant for `edgeFile` with `edgeSize = 32` |
+| `Interface\DialogFrame\UI-DialogBox-Gold-Header` | in the manifest | the title plate |
+| `Interface\DialogFrame\UI-DialogBox-Gold-Dragon` | in the manifest | the dragon ornament of the header |
+| `Interface\DialogFrame\UI-DialogBox-Divider` | in the manifest | the hairline under the title |
+| `Interface\QUESTFRAME\UI-Quest-TopLeft` (and the other three corners) | in the manifest | the parchment of the quest log |
+
+Rules that hold for any window built this way:
+
+- The frame is `CreateFrame("Frame", name, UIParent, "BackdropTemplate")` and
+the chrome arrives through `SetBackdrop`, which is what the client's own XML
+does. Without the `BackdropTemplate` mixin, `SetBackdrop` does not exist.
+- Typography comes from the font objects (`GameFontNormalLarge`, `GameFontNormal`,
+`GameFontHighlight`, `GameFontHighlightSmall`, `GameFontDisableSmall`), so the
+guide follows the player's locale and UI scale. A path such as
+`Fonts\FRIZQT__.TTF` does not appear in `ManifestInterfaceData`, so it cannot be
+verified the way textures are and should not be hardcoded.
+- A filled rectangle can be a texture with `SetTexture(1, 1, 1, alpha)`; no
+separate colour texture file is needed.
+
 ## Sources
 
 - <https://warcraft.wiki.gg/wiki/Patch_1.60.1/API_changes/notes>

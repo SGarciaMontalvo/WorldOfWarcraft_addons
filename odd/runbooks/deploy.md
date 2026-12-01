@@ -41,3 +41,18 @@ unzipping into `Interface\AddOns` is enough.
 
 `tools/test/run.sh` covers the pure logic. The client side can only be verified
 in game, and that check is listed in `odd/tasks/warcraft-addons.md` (L5).
+
+## 6. The guide data
+
+`addons/PriestGuide/data.lua` is generated, not written by hand: it comes from
+`tools/wiki/` through `tools/build_wiki.py`. Regenerate it before packaging
+whenever the guide changed, and never edit the Lua file directly.
+
+```bash
+python3 tools/build_wiki.py     # regenerates docs/wiki and the addon data
+tools/test/run.sh               # the data specs load the emitted file
+tools/package.sh addons/PriestGuide
+```
+
+The web pages and the addon can never disagree, because there is a single
+source and one command writes both.

@@ -76,6 +76,7 @@ client restarted or a logout/login.
 | Addon | What it does | Status |
 | --- | --- | --- |
 | `Better Bags Forever` | Bags with two signals at a glance: alt+click locks an item and a red cross replaces the old red frame, a modal asks before selling or dropping the item, and an item that belongs to a set saved with the client's equipment manager carries an armor icon. | v0.3.0, awaiting in-game check |
+| `Priest Guide` | The priest guide from `tools/wiki/`, inside the game: index, search, the 28 dungeons and the 4 battlegrounds, in the client's own gold dialog frame. It opens by itself when you enter a place the guide covers. | v0.1.0, awaiting in-game check |
 
 Better Bags Forever commands, in game: `/bbf` locks or unlocks the item under
 the cursor (or the last one clicked), `/bbf list`, `/bbf clear`, `/bbf scan`
@@ -93,6 +94,26 @@ The two icons of a slot:
 When an item is both, the cross keeps the top right corner and the armor moves
 to the top left, so neither signal hides the other. The sets are read from
 `C_EquipmentSet`, never written: the addon does not create, edit or equip a set.
+
+### Priest Guide
+
+The guide is not written twice. `tools/wiki/` holds it, and one command
+regenerates both targets:
+
+```bash
+tools/build_wiki.py            # or: python3 tools/build_wiki.py
+```
+
+- `docs/wiki/` — the pages served by Alexandria.
+- `addons/PriestGuide/data.lua` — the same guide as data for the addon.
+
+In game: `/guia` (or `/pg`) opens the window, `/guia <texto>` searches the guide
+and opens the first match, and `/guia auto` turns the automatic opening on or
+off. The window uses the client's gold dialog textures and its font objects, so
+it follows the UI scale and the language of the client.
+
+The window is movable, resizable from the bottom right corner, and its size is
+remembered in `PriestGuideDB`.
 
 ## Priest wiki (WoW: Forever)
 

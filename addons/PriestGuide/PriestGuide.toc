@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: Priest Guide
+## Notes: La guia del sacerdote dentro del juego, generada desde tools/wiki.
+## Version: 0.1.0
+## SavedVariables: PriestGuideDB
+## X-Category: Interface
+core.lua
+data.lua
+main.lua

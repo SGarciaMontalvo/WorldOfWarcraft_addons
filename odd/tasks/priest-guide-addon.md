@@ -26,11 +26,11 @@ duplicating it: one source, two targets (the Alexandria site and the addon).
 
 | ID | Specs | Route | Commit |
 | --- | --- | --- | --- |
-| T1 | S1, S2 | inline: Lua emitter inside `tools/build_wiki.py` | |
-| T2 | S1, S3 | inline: `addons/PriestGuide` skeleton and the client chrome | |
-| T3 | S3, S5 | inline: navigation, scroll and search | |
-| T4 | S4 | inline: open on the zone the player enters | |
-| T5 | S1, S2 | inline: docs, packaging and the single regeneration command | |
+| T1 | S1, S2 | inline: Lua emitter inside `tools/build_wiki.py` | `5c5f9f8` |
+| T2 | S1, S3 | inline: `addons/PriestGuide` skeleton and the client chrome | `12f0cac` |
+| T3 | S3, S5 | inline: navigation, scroll and search | `12f0cac` |
+| T4 | S4 | inline: open on the zone the player enters | `12f0cac` |
+| T5 | S1, S2 | inline: docs, packaging and the single regeneration command | `12f0cac` |
 
 ## Log
 
@@ -47,3 +47,18 @@ duplicating it: one source, two targets (the Alexandria site and the addon).
   `03-codice.html` (dark codex, master-detail, search and filters). The three
   are alternatives; none is chosen yet. Palette and component rules are captured
   in `design/system.md`, synced from `tools/wiki/wiki.css`.
+- **L3** — Sergio chose `01-marco-dorado.html`: the client's gold dialog chrome
+  with a side index. The addon therefore reuses the client's own
+  `UI-DialogBox-Gold-*` textures and its font objects instead of painting boxes,
+  which is what makes it read as part of the game rather than a panel.
+- **L4** — Evidence: the emitter writes 7 pages, 28 dungeons, 4 battlegrounds and
+  55 zone keys into a 77 KB `data.lua` that loads under `lua5.1`, is idempotent
+  on a second run, and leaves the generated website byte-identical except for its
+  daily date stamp. Suite: 97 passed, 0 failed (29 new specs: 21 for the core and
+  8 for the emitted data). The two accent bugs the specs caught are real: a Lua
+  pattern class works on bytes, and Lua 5.1 `lower()` leaves accented capitals
+  alone, so `Sima Ígnea` searched as `sima Ígnea` until both were handled.
+- **L5** — Slice boundary: `bea7411` (design and system, 724 lines) and
+  `5c5f9f8` (emitter and data, 1136 lines) are the first two slices; the client
+  glue and its docs close the feature in a third. Delivery shape: merge to `main`
+  after the in-game check, like the previous addon.
