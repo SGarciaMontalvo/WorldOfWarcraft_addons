@@ -295,3 +295,35 @@ the boundary is recorded here and the delivery shape is chosen here:
   local with `origin` set to the GitHub URL; the first push lands there. Still
   pending: the in-game check of the two icons and of the exact texture paths, and
   whether this client exposes `C_EquipmentSet` under that name.
+- **L25** — Evidence: the independent verification of `45f4a77` (T11-T14,
+  S10-S13) ran after the harness restart and every spec passed.
+  `tools/test/run.sh` reports 66 passed, 0 failed (43 in `test/core_spec.lua`,
+  23 in `test/client_spec.lua`); `luac5.1 -p` is clean on all four Lua files;
+  the grep for `DeleteItem`, `ConfirmDeleteItem`, `UseContainerItem` and any
+  `C_Item.` or `PickupContainerItem` use is empty, so the forbidden surface of
+  S9 still holds; `tools/package.sh addons/BetterBagsForever` produces
+  `dist/BetterBagsForever-0.3.0.zip` with `BetterBagsForever/` at the archive
+  root (plus the two spec files, which is harmless but unintended payload).
+  Five non-blocking defects were found, all documentation or spec quality:
+  `main.lua:5` and `main.lua:817` still say the red frame is drawn,
+  `docs/roadmap.md:12` still describes the red frame, the `no red frame`
+  assertion in `client_spec.lua:464` cannot fail because nothing ever writes
+  `__bbfBorder`, and the help line does not mention the `/bl` and `/baglock`
+  aliases.
+- **L26** — Evidence: the native review of the committed range
+  `e73a0ac..45f4a77` ran with lineage `review-ac9e1fc8888ed2e4`, tier high
+  (the process boundary in `tools/package.sh`), 4877 changed lines, correction
+  budget 200, and the four lenses risk, resilience, readability and
+  reliability. Result: **approved**, with 16 advisory findings that the provider
+  marks informational and explicitly non-blocking (no correction transition was
+  offered); the approval was acknowledged and its authority burned. Two
+  submissions of the readability lens were refused at admission by the provider
+  before a third attempt was admitted: the first carried an unknown field
+  `severity_note`, the second ended with an unbalanced JSON object. Both times
+  the exact remedy was a fresh STATUS and running only the slot it reoffered,
+  never resubmitting the refused bytes.
+- **L27** — Still pending, and the only thing between this work unit and a
+  complete close: the in-game check on the gaming PC (do the two texture paths
+  exist in this build, does `C_EquipmentSet` answer, do the markers and the
+  aliases behave after a `/reload`). The advisory findings of L25 and L26 are
+  later work and do not reopen this review.
