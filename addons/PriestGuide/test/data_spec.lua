@@ -22,7 +22,7 @@ describe("PriestGuideData", function()
   end)
 
   it("carries every page of the guide, in order, with blocks", function()
-    assert_equal(7, #data.pages)
+    assert_equal(11, #data.pages)
     for _, page in ipairs(data.pages) do
       assert_not_nil(page.key)
       assert_not_nil(page.title)

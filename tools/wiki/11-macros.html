@@ -1,0 +1,69 @@
+<h2 id="macros">Macros que sí se usan</h2>
+
+<p class="lede">Cinco macros cortas, cada una con el problema que resuelve. Se
+crean en la interfaz del cliente, en el panel de macros, o escribiendo
+<code>/macro</code> en el chat.</p>
+
+<div class="note">
+  <span class="tag">Antes de copiar</span>
+  <p>El nombre del conjuro tiene que coincidir con el que veas en <strong>tu</strong>
+  libro de conjuros, con sus tildes y su idioma. Si el cliente no reconoce uno,
+  cambia el nombre por el que tengas tú: la sintaxis de la macro no cambia.</p>
+</div>
+
+<h3>1. Curar al objetivo del objetivo</h3>
+
+<p>El problema: estás curando y de pronto tienes al enemigo como objetivo, así que
+la cura no sale. Con esto, si apuntas al enemigo, curas a quien él está golpeando
+—normalmente el tanque— y si no, curas a tu objetivo normal.</p>
+
+<pre><code>#showtooltip Renovar
+/cast [@targettarget,help,nodead][] Renovar</code></pre>
+
+<h3>2. Escudo al foco, o al tanque</h3>
+
+<p>El problema: el tanque cambia de objetivo constantemente. Si le pones el foco
+con <code>/focus</code>, esta macro siempre le encuentra, y si no hay foco usa el
+objetivo del objetivo.</p>
+
+<pre><code>#showtooltip Palabra de poder: escudo
+/cast [@focus,help,nodead][@targettarget,help,nodead][] Palabra de poder: escudo</code></pre>
+
+<h3>3. Curar con el ratón</h3>
+
+<p>La macro que más cambia el juego. Pasas el ratón por la rejilla del grupo y
+curas sin cambiar de objetivo: tu objetivo sigue siendo el enemigo, tu cura va al
+compañero bajo el cursor.</p>
+
+<pre><code>#showtooltip Renovar
+/cast [@mouseover,help,nodead][@target,help,nodead][] Renovar</code></pre>
+
+<p>La misma forma vale para cualquier cura: duplica la macro, cambia
+<code>Renovar</code> por <em>Rezo de alivio</em>, <em>Sanación relámpago</em> o
+<em>Disipar magia</em>.</p>
+
+<h3>4. Disipar a quien tengas debajo del ratón</h3>
+
+<p>El problema: en mitad del caos, el estado que hay que quitar no está en tu
+objetivo. Esta macro va directa al compañero señalado.</p>
+
+<pre><code>#showtooltip Disipar magia
+/cast [@mouseover,help,nodead][@target,help,nodead][] Disipar magia</code></pre>
+
+<h3>5. Avisar de maná</h3>
+
+<p>El problema: el grupo no sabe por qué dejas de curar. Un aviso a tiempo evita
+el pull que nadie pidió.</p>
+
+<pre><code>/p Maná bajo: bebed si podéis</code></pre>
+
+<p>Si prefieres que se vea con número, la versión que lee tu maná real:</p>
+
+<pre><code>/run local m=UnitPower("player",0) local M=UnitPowerMax("player",0) SendChatMessage(string.format("Maná al %d%%", math.floor(m/M*100)), "PARTY")</code></pre>
+
+<div class="note note-ok">
+  <span class="tag">Detalle</span>
+  <p><code>#showtooltip</code> hace que el icono de la macro muestre el del
+  conjuro y su información al pasar el ratón. Sin esa línea la macro funciona
+  igual, pero el botón queda feo.</p>
+</div>

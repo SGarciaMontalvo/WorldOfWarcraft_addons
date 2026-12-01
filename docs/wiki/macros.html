@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macros que sí se usan · Guía del Sacerdote · WoW: Forever</title>
+<meta name="description" content="Cinco macros de sacerdote con el problema que resuelve cada una.">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body class="page-macros">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-icon" src="../assets/icons/shadowform.jpg" alt="" width="34" height="34">
+    <div>
+      <p class="brand-title">Guía del Sacerdote</p>
+      <p class="brand-sub">WoW: Forever · Disciplina · Sagrado · Sombras</p>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Secciones de la wiki">
+    <a href="index.html">Portada</a>
+    <a href="configuraciones.html">Configuraciones</a>
+    <a href="triaje.html">Triaje</a>
+    <a href="equipo.html">Equipo</a>
+    <a href="macros.html" class="current" aria-current="page">Macros</a>
+    <a href="pve-mazmorras.html">Mazmorras</a>
+    <a href="pve-bandas.html">Bandas</a>
+    <a href="pvp-campos.html">JcJ: campos</a>
+    <a href="pvp-duelos.html">JcJ: duelos</a>
+    <a href="glosario.html">Glosario</a>
+    <a href="fuentes.html">Fuentes</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="side" aria-label="Índice de la página">
+    <p class="side-title">En esta página</p>
+    <a href="#macros">Macros que sí se usan</a>
+  </aside>
+
+  <main id="contenido">
+    <nav class="crumbs" aria-label="Migas de pan">
+      <a href="index.html">Portada</a> <span aria-hidden="true">›</span> <span>Macros que sí se usan</span>
+    </nav>
+<h2 id="macros">Macros que sí se usan</h2>
+
+<p class="lede">Cinco macros cortas, cada una con el problema que resuelve. Se
+crean en la interfaz del cliente, en el panel de macros, o escribiendo
+<code>/macro</code> en el chat.</p>
+
+<div class="note">
+  <span class="tag">Antes de copiar</span>
+  <p>El nombre del conjuro tiene que coincidir con el que veas en <strong>tu</strong>
+  libro de conjuros, con sus tildes y su idioma. Si el cliente no reconoce uno,
+  cambia el nombre por el que tengas tú: la sintaxis de la macro no cambia.</p>
+</div>
+
+<h3>1. Curar al objetivo del objetivo</h3>
+
+<p>El problema: estás curando y de pronto tienes al enemigo como objetivo, así que
+la cura no sale. Con esto, si apuntas al enemigo, curas a quien él está golpeando
+—normalmente el tanque— y si no, curas a tu objetivo normal.</p>
+
+<pre><code>#showtooltip Renovar
+/cast [@targettarget,help,nodead][] Renovar</code></pre>
+
+<h3>2. Escudo al foco, o al tanque</h3>
+
+<p>El problema: el tanque cambia de objetivo constantemente. Si le pones el foco
+con <code>/focus</code>, esta macro siempre le encuentra, y si no hay foco usa el
+objetivo del objetivo.</p>
+
+<pre><code>#showtooltip Palabra de poder: escudo
+/cast [@focus,help,nodead][@targettarget,help,nodead][] Palabra de poder: escudo</code></pre>
+
+<h3>3. Curar con el ratón</h3>
+
+<p>La macro que más cambia el juego. Pasas el ratón por la rejilla del grupo y
+curas sin cambiar de objetivo: tu objetivo sigue siendo el enemigo, tu cura va al
+compañero bajo el cursor.</p>
+
+<pre><code>#showtooltip Renovar
+/cast [@mouseover,help,nodead][@target,help,nodead][] Renovar</code></pre>
+
+<p>La misma forma vale para cualquier cura: duplica la macro, cambia
+<code>Renovar</code> por <em><a class="spell-ref" href="https://www.wowhead.com/classic/spell=33076" target="_blank" rel="noopener" title="Rezo de alivio en Wowhead"><img class="spell-ico" src="../assets/icons/prayerofmending.jpg" alt="" width="18" height="18" loading="lazy"><span>Rezo de alivio</span></a></em>, <em>Sanación relámpago</em> o
+<em><a class="spell-ref" href="https://www.wowhead.com/classic/spell=527" target="_blank" rel="noopener" title="Disipar magia en Wowhead"><img class="spell-ico" src="../assets/icons/dispelmagic.jpg" alt="" width="18" height="18" loading="lazy"><span>Disipar magia</span></a></em>.</p>
+
+<h3>4. Disipar a quien tengas debajo del ratón</h3>
+
+<p>El problema: en mitad del caos, el estado que hay que quitar no está en tu
+objetivo. Esta macro va directa al compañero señalado.</p>
+
+<pre><code>#showtooltip Disipar magia
+/cast [@mouseover,help,nodead][@target,help,nodead][] Disipar magia</code></pre>
+
+<h3>5. Avisar de maná</h3>
+
+<p>El problema: el grupo no sabe por qué dejas de curar. Un aviso a tiempo evita
+el pull que nadie pidió.</p>
+
+<pre><code>/p Maná bajo: bebed si podéis</code></pre>
+
+<p>Si prefieres que se vea con número, la versión que lee tu maná real:</p>
+
+<pre><code>/run local m=UnitPower("player",0) local M=UnitPowerMax("player",0) SendChatMessage(string.format("Maná al %d%%", math.floor(m/M*100)), "PARTY")</code></pre>
+
+<div class="note note-ok">
+  <span class="tag">Detalle</span>
+  <p><code>#showtooltip</code> hace que el icono de la macro muestre el del
+  conjuro y su información al pasar el ratón. Sin esa línea la macro funciona
+  igual, pero el botón queda feo.</p>
+</div>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-stamp">Guía del Sacerdote · Wiki v2 · 01/12/2026 · 11 secciones + 28 mazmorras + 4 campos</p>
+  <p>Nombres de hechizos y zonas en la <strong>localización oficial de Blizzard en castellano</strong>;
+  iconos y mapas son del cliente (<span class="copy">© Blizzard Entertainment</span>).</p>
+  <p><a href="fuentes.html">Fuentes y créditos</a> · <a href="index.html">Volver a la portada</a></p>
+</footer>
+</body>
+</html>

@@ -1,32 +1,103 @@
 {
   "pages": [
-    { "key": "portada", "file": "index.html", "label": "Portada", "title": "Portada",
+    {
+      "key": "portada",
+      "file": "index.html",
+      "label": "Portada",
+      "title": "Portada",
       "fragment": "01-portada.html",
       "description": "Guía completa del Sacerdote en WoW: Forever. Las tres configuraciones, todas las mazmorras y bandas, JcJ y duelos contra las nueve clases.",
-      "spec_line": "Disciplina · Sagrado · Sombras" },
-    { "key": "configuraciones", "file": "configuraciones.html", "label": "Configuraciones", "title": "Las tres configuraciones",
+      "spec_line": "Disciplina · Sagrado · Sombras"
+    },
+    {
+      "key": "configuraciones",
+      "file": "configuraciones.html",
+      "label": "Configuraciones",
+      "title": "Las tres configuraciones",
       "fragment": "02-configuraciones.html",
       "description": "Disciplina, Sagrado y Sombras en WoW: Forever: qué cambia en el sacerdote, raciales por raza, talentos clave, rotación, atributos y consumibles.",
-      "spec_line": "qué cambia, raciales, talentos y rotación" },
-    { "key": "mazmorras", "file": "pve-mazmorras.html", "label": "Mazmorras", "title": "Mazmorras",
+      "spec_line": "qué cambia, raciales, talentos y rotación"
+    },
+    {
+      "key": "triaje",
+      "file": "triaje.html",
+      "label": "Triaje",
+      "title": "A quién curar primero",
+      "fragment": "08-triaje.html",
+      "description": "Reglas para decidir a quién curar primero: el tanque, dos cayendo a la vez, el daño de área y cuándo es mejor no curar.",
+      "spec_line": "Disciplina · Sagrado"
+    },
+    {
+      "key": "equipo",
+      "file": "equipo.html",
+      "label": "Equipo",
+      "title": "Qué equipo buscar",
+      "fragment": "09-equipo.html",
+      "description": "Criterios para elegir equipo de sacerdote por tramo de nivel, y en qué mazmorras buscar en cada tramo.",
+      "spec_line": "Disciplina · Sagrado · Sombras"
+    },
+    {
+      "key": "macros",
+      "file": "macros.html",
+      "label": "Macros",
+      "title": "Macros que sí se usan",
+      "fragment": "11-macros.html",
+      "description": "Cinco macros de sacerdote con el problema que resuelve cada una.",
+      "spec_line": "Disciplina · Sagrado · Sombras"
+    },
+    {
+      "key": "mazmorras",
+      "file": "pve-mazmorras.html",
+      "label": "Mazmorras",
+      "title": "Mazmorras",
       "fragment": "03-pve-mazmorras.html",
       "description": "Las 28 mazmorras de WoW: Forever: niveles, ubicación, acceso y cómo curar o hacer daño en cada tramo con Disciplina, Sagrado y Sombras.",
-      "spec_line": "PvE · las 28 mazmorras" },
-    { "key": "bandas", "file": "pve-bandas.html", "label": "Bandas", "title": "Bandas",
+      "spec_line": "PvE · las 28 mazmorras"
+    },
+    {
+      "key": "bandas",
+      "file": "pve-bandas.html",
+      "label": "Bandas",
+      "title": "Bandas",
       "fragment": "04-pve-bandas.html",
       "description": "Las tres bandas de WoW: Forever: Barrow Deeps, Hyjal Summit y la Guarida de Onyxia. Armonización, jefes y deberes del sacerdote por configuración.",
-      "spec_line": "PvE · las tres bandas" },
-    { "key": "pvp-campos", "file": "pvp-campos.html", "label": "JcJ: campos", "title": "JcJ: campos de batalla y mundo abierto",
+      "spec_line": "PvE · las tres bandas"
+    },
+    {
+      "key": "pvp-campos",
+      "file": "pvp-campos.html",
+      "label": "JcJ: campos",
+      "title": "JcJ: campos de batalla y mundo abierto",
       "fragment": "05-pvp-campos.html",
       "description": "Campos de batalla y mundo abierto en WoW: Forever: Garganta Grito de Guerra, Cuenca de Arathi, Valle de Alterac e Islas Darkspear con cada configuración del sacerdote.",
-      "spec_line": "JcJ · campos de batalla y mundo abierto" },
-    { "key": "pvp-duelos", "file": "pvp-duelos.html", "label": "JcJ: duelos", "title": "JcJ: cómo ganar a cada clase",
+      "spec_line": "JcJ · campos de batalla y mundo abierto"
+    },
+    {
+      "key": "pvp-duelos",
+      "file": "pvp-duelos.html",
+      "label": "JcJ: duelos",
+      "title": "JcJ: cómo ganar a cada clase",
       "fragment": "06-pvp-duelos.html",
       "description": "Cómo ganar a las nueve clases de WoW: Forever con Sacerdote: trucos, prioridades y errores, con Disciplina, Sagrado y Sombras.",
-      "spec_line": "JcJ · las nueve clases, una a una" },
-    { "key": "fuentes", "file": "fuentes.html", "label": "Fuentes", "title": "Fuentes y créditos",
+      "spec_line": "JcJ · las nueve clases, una a una"
+    },
+    {
+      "key": "glosario",
+      "file": "glosario.html",
+      "label": "Glosario",
+      "title": "Glosario",
+      "fragment": "10-glosario.html",
+      "description": "El vocabulario que usa la guía: aggro, add, pull, HoT, triaje, OOM, BiS y el resto.",
+      "spec_line": "Disciplina · Sagrado · Sombras"
+    },
+    {
+      "key": "fuentes",
+      "file": "fuentes.html",
+      "label": "Fuentes",
+      "title": "Fuentes y créditos",
       "fragment": "07-fuentes.html",
       "description": "Todas las fuentes de la guía del Sacerdote de WoW: Forever: vídeos de Kunen, notas de Blizzard, guías de clase y datos del cliente.",
-      "spec_line": "de dónde sale cada dato" }
+      "spec_line": "de dónde sale cada dato"
+    }
   ]
 }
