@@ -13,6 +13,7 @@ Structure:
     docs/wiki/*.html           generated pages
     docs/wiki/mazmorras/<key>.html    one page per dungeon
     docs/wiki/campos/<key>.html       one page per battleground
+    addons/PriestGuide/data.lua       the same guide, as data for the addon
 
 Run from the repository root:
 
@@ -30,6 +31,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE = os.path.join(ROOT, "tools", "wiki")
 OUT = os.path.join(ROOT, "docs", "wiki")
+LUA_OUT = os.path.join(ROOT, "addons", "PriestGuide", "data.lua")
 
 SHELL = """<!DOCTYPE html>
 <html lang="es">
@@ -458,6 +460,166 @@ def bg_page(b):
 
 # --------------------------------------------------------------------- main
 
+# The addon target -------------------------------------------------------------
+
+COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
+TAG_RE = re.compile(r"<[^>]+>", re.S)
+SPACE_RE = re.compile(r"\s+")
+PAREN_RE = re.compile(r"\s*\([^)]*\)\s*$")
+BLOCK_RE = re.compile(
+    r'<(?P<tag>h2|h3|h4|p|li)\b[^>]*>(?P<body>.*?)</(?P=tag)>'
+    r'|<div[^>]*class="[^"]*note[^"]*"[^>]*>(?P<note>.*?)</div>',
+    re.S | re.I,
+)
+TAG_TEXT_RE = re.compile(r'<span class="tag">(.*?)</span>', re.S | re.I)
+
+# h4 has no level of its own in the addon, so it reads as a paragraph with weight.
+BLOCK_KIND = {"h2": "h2", "h3": "h3", "h4": "p", "p": "p", "li": "li"}
+
+# Values that need escaping before they can sit inside a Lua double-quoted string.
+LUA_ESCAPES = (("\\", "\\\\"), ('"', '\\"'), ("\r\n", "\\n"), ("\n", "\\n"), ("\r", ""))
+
+
+def plain(markup):
+    """The text of a fragment, with its markup, comments and spacing removed."""
+    text = COMMENT_RE.sub(" ", markup)
+    text = TAG_RE.sub(" ", text)
+    return SPACE_RE.sub(" ", html.unescape(text)).strip()
+
+
+def fragment_blocks(markup):
+    """Reads a hand-written fragment as ordered blocks the addon can paint."""
+    blocks = []
+    for match in BLOCK_RE.finditer(markup):
+        if match.group("note") is not None:
+            inner = match.group("note")
+            tag = TAG_TEXT_RE.search(inner)
+            tag = plain(tag.group(1)) if tag else ""
+            text = plain(inner)
+            if tag and text.startswith(tag):
+                text = text[len(tag):].strip()
+            if text:
+                blocks.append(("note", tag, text))
+            continue
+        text = plain(match.group("body"))
+        if text:
+            blocks.append((BLOCK_KIND[match.group("tag").lower()], "", text))
+    return blocks
+
+
+def lua_str(value):
+    text = "" if value is None else str(value)
+    for old, new in LUA_ESCAPES:
+        text = text.replace(old, new)
+    return '"' + text + '"'
+
+
+def zone_name(zone):
+    """The zone as the client reports it: the parenthetical note is ours."""
+    return PAREN_RE.sub("", str(zone or "")).strip()
+
+
+def boss_pairs(bosses):
+    """A dungeon boss may be a name or a name with advice."""
+    pairs = []
+    for boss in bosses or []:
+        if isinstance(boss, dict):
+            name = plain(str(boss.get("name", "")))
+            advice = plain(str(boss.get("advice", "")))
+            if name:
+                pairs.append((name, advice))
+        else:
+            name = plain(str(boss))
+            if name:
+                pairs.append((name, ""))
+    return pairs
+
+
+def lua_place(entry, kind):
+    """One dungeon or battleground, emitted as a table."""
+    lines = [f'    [{lua_str(entry["key"])}] = {{']
+    lines.append(f'      key = {lua_str(entry["key"])},')
+    lines.append(f'      kind = {lua_str(kind)},')
+    for field in ("name", "level", "zone", "faction"):
+        value = entry.get(field)
+        if value:
+            lines.append(f'      {field} = {lua_str(plain(str(value)))},')
+    intro = plain(str(entry.get("intro", "")))
+    if intro:
+        lines.append(f'      intro = {lua_str(intro)},')
+    bosses = boss_pairs(entry.get("bosses"))
+    if bosses:
+        lines.append('      bosses = {')
+        for name, advice in bosses:
+            lines.append(f'        {{ name = {lua_str(name)}, advice = {lua_str(advice)} }},')
+        lines.append('      },')
+    tips = [plain(str(tip)) for tip in entry.get("tips") or []]
+    tips = [tip for tip in tips if tip]
+    if tips:
+        lines.append('      tips = {')
+        for tip in tips:
+            lines.append(f'        {lua_str(tip)},')
+        lines.append('      },')
+    lines.append('    },')
+    return "\n".join(lines)
+
+
+def lua_pages(pages):
+    lines = ['  pages = {']
+    for page in pages:
+        body = fragment_blocks(read_text(os.path.join(SOURCE, page["fragment"])))
+        lines.append('    {')
+        lines.append(f'      key = {lua_str(page["key"])},')
+        lines.append(f'      title = {lua_str(page["title"])},')
+        lines.append(f'      nav = {lua_str(page["label"])},')
+        lines.append('      blocks = {')
+        for kind, tag, text in body:
+            if kind == "note":
+                lines.append(f'        {{ kind = "note", tag = {lua_str(tag)}, text = {lua_str(text)} }},')
+            else:
+                lines.append(f'        {{ kind = {lua_str(kind)}, text = {lua_str(text)} }},')
+        lines.append('      },')
+        lines.append('    },')
+    lines.append('  },')
+    return "\n".join(lines)
+
+
+def lua_write(site, dungeons, bgs):
+    """The guide as data for the addon: one source, a second target."""
+    by_zone = {}
+    for entry in dungeons + bgs:
+        key = entry["key"]
+        for candidate in (entry.get("name"), zone_name(entry.get("zone"))):
+            if candidate:
+                by_zone.setdefault(plain(str(candidate)), key)
+
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+    parts = [
+        "-- Priest guide data for the PriestGuide addon.",
+        "-- Generated by tools/build_wiki.py from tools/wiki/. Do not edit by hand.",
+        "",
+        "PriestGuideData = {",
+        '  version = "1.60.1",',
+        f'  generated = "{stamp}",',
+        lua_pages(site["pages"]),
+        '  dungeons = {',
+        "\n".join(lua_place(d, "dungeon") for d in dungeons),
+        "  },",
+        '  battlegrounds = {',
+        "\n".join(lua_place(b, "battleground") for b in bgs),
+        "  },",
+        '  byZone = {',
+        "\n".join(f'    [{lua_str(zone)}] = {lua_str(key)},'
+                  for zone, key in sorted(by_zone.items())),
+        "  },",
+        "}",
+        "",
+    ]
+    text = "\n".join(parts)
+    write_text(LUA_OUT, text)
+    return len(text)
+
+
 def main():
     site = load_json("site.json")
     dungeons = load_json("dungeons.json")["dungeons"]
@@ -516,10 +678,12 @@ def main():
                    shell(f'{b["name"]} · campo de batalla', b["intro"], "JcJ · ficha de campo",
                          "campo", "pvp-campos", crumbs, body, "../", pages, stamp))
 
+    written = lua_write(site, dungeons, bgs)
     total = sum(os.path.getsize(os.path.join(dp, f))
                 for dp, _, files in os.walk(OUT) for f in files)
     print(f"{len(pages)} secciones + {len(dungeons)} mazmorras + {len(bgs)} campos -> {OUT}")
     print(f"{total:,} bytes en total · {len(dungeons) + len(bgs)} páginas generadas desde JSON")
+    print(f"{len(pages)} páginas + {len(dungeons)} mazmorras + {len(bgs)} campos -> {LUA_OUT} ({written:,} bytes)")
     return 0
 
 
