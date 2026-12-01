@@ -3,3 +3,4 @@ dist/
 
 # Local runtime state
 .atl/
+.engram/config.json

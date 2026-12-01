@@ -1,0 +1,432 @@
+{
+  "source": "Niveles y accesos: Blizzard (anuncio de mazmorras, 20-oct-2026, versión es-ES) y Wowhead (rangos de la era clásica). Jefes de las mazmorras clásicas: orden de la era clásica; los de las nueve nuevas no están publicados.",
+  "dungeons": [
+    {
+      "key": "sima-ignea", "name": "Sima Ígnea", "level": "13–18", "zone": "Orgrimmar", "faction": "Horda",
+      "image": null,
+      "intro": "La primera mazmorra de la Horda: cavernas trogloditas bajo Orgrimmar. Corta, con muchos lanzadores.",
+      "bosses": [
+        { "name": "Oggleflint", "advice": "Sin mecánica especial: deja que el tanque coja el aggro y cura sin gastar." },
+        { "name": "Taragaman el Hambriento", "advice": "Pega fuerte y rápido. Escudo al tanque antes de entrar y Renovar puesto." },
+        { "name": "Jergosh el Invocador", "advice": "Lanza hechizos: Silencio a la primera interrupción posible y Dispensar magia al que caiga." },
+        { "name": "Bazzalan", "advice": "Veneno y golpes rápidos: Dispensar enfermedad al tanque y no dejes que se acumule." }
+      ],
+      "tips": [
+        "Es la mazmorra donde se aprende a dispensar: practica aquí las barras de magia y enfermedad.",
+        "Un miedo mal puesto puede traer otra patrulla en los pasillos estrechos."
+      ]
+    },
+    {
+      "key": "salon-feudales", "name": "Salón de los Feudales", "level": "13–18", "zone": "Dun Morogh (bajo Forjaz)", "faction": null,
+      "image": "assets/dungeons/salon-feudales.png",
+      "intro": "El descanso de la realeza enana, invadido por enanos Hierro Negro. Pasillos sagrados con susurros fantasmales.",
+      "access": "La Alianza entra desde su capital; la Horda tiene que cruzar territorio de la Alianza para llegar.",
+      "bosses": [],
+      "bossNote": "Blizzard no ha publicado la lista de jefes de esta mazmorra: solo el nivel y el acceso.",
+      "tips": [
+        "Los Hierro Negro traen magia y maldiciones: ten Dispensar magia a mano.",
+        "Mazmorra de nivel bajo: prioriza no gastar maná de más antes que curar a tope."
+      ]
+    },
+    {
+      "key": "minas-muerte", "name": "Las Minas de la Muerte", "level": "15–20", "zone": "Páramos del Oeste", "faction": null,
+      "image": null,
+      "intro": "La base de la Hermandad Defias. Larga para su nivel, con jefes seguidos al final.",
+      "bosses": [
+        { "name": "Rhahk'Zor", "advice": "Golpea fuerte y lento: escudo antes y curas cortas." },
+        { "name": "Sneed", "advice": "Tiene una fase con la máquina: cuando salta, el daño se reparte y el tanque necesita curas rápidas." },
+        { "name": "Gilnid", "advice": "Grita y llama adds: el miedo en el momento del grito despeja la sala." },
+        { "name": "Señor Smite", "advice": "Aturde y pega: mantén el escudo puesto y no dejes que el tanque baje del 40 %." },
+        { "name": "Cookie", "advice": "Se cura y da maná al grupo enemigo: Silencio y Quemar maná." },
+        { "name": "Capitán Greenskin", "advice": "Con adds: controla con miedo y céntrate en curar al tanque." },
+        { "name": "Edwin VanCleef", "advice": "Invoca a sus secuaces en dos oleadas. Guarda el miedo para la segunda y no gastes maná en la primera." }
+      ],
+      "tips": [
+        "La barra de maná se va en las oleadas finales: llega con poción.",
+        "Aquí el sacerdote aprende a curar en movimiento; no te quedes quieto en el muelle."
+      ]
+    },
+    {
+      "key": "ruinas-lordaeron", "name": "Ruinas de Lordaeron", "level": "15–20", "zone": "Claros de Tirisfal", "faction": null,
+      "image": "assets/dungeons/ruinas-lordaeron.png",
+      "intro": "Los Renegados intentan recuperar la ciudad en ruinas; un nigromante acumula poder entre los muros plagados.",
+      "access": "La Horda entra desde Entrañas; la Alianza tiene que cruzar territorio de la Horda.",
+      "bosses": [],
+      "bossNote": "Sin lista de jefes publicada por Blizzard.",
+      "tips": [
+        "La Plaga pega con enfermedades: Dispensar enfermedad en cada pull y antes de curar.",
+        "Un nigromante al final del relato: espera lanzadores y lleva Silencio."
+      ]
+    },
+    {
+      "key": "colmillo-oscuro", "name": "Castillo de Colmillo Oscuro", "level": "15–25", "zone": "Bosque de Argénteos", "faction": null,
+      "image": null,
+      "intro": "El castillo de los Worgen y del archimago Arugal. Corta pero con mucho lanzador.",
+      "bosses": [
+        { "name": "Rethilgore", "advice": "Duerme al grupo: Dispensar magia rápido o Resguardo de miedo antes." },
+        { "name": "Garra Dentada el Devorador", "advice": "Corre y salta: escudo al que persiga y cura sin moverte del sitio." },
+        { "name": "Odo el Vigía Ciego", "advice": "Golpea fuerte y de cerca; el tanque necesita curas constantes." },
+        { "name": "Barón Ashbury", "advice": "Se rodea de no-muertos: miedo y daño en el tiempo si vas de Sombras." },
+        { "name": "Archimago Arugal", "advice": "Lanza magia de Sombras y llama worgen: Silencio, Dispensar magia y miedo para los adds." }
+      ],
+      "tips": [
+        "Mucha magia: el sacerdote que dispensa aquí vale por dos.",
+        "Los worgen vuelven a por ti: no te separes del tanque en los pasillos."
+      ]
+    },
+    {
+      "key": "cuevas-lamentos", "name": "Cuevas de los Lamentos", "level": "15–25", "zone": "Los Baldíos", "faction": null,
+      "image": "assets/maps/dungeon-cuevas-lamentos.jpg",
+      "intro": "El sueño corrompido de Naralex: druidas de la Colmillarr, serpientes y sueño por todas partes.",
+      "bosses": [
+        { "name": "Lady Anacondra", "advice": "Duerme y envenena: Dispensar magia al tanque y enfermedad al resto." },
+        { "name": "Señor Cobrahn", "advice": "Veneno fuerte y formas de serpiente: mantén la enfermedad limpia." },
+        { "name": "Señor Pythas", "advice": "Golpea y enraíza: si el tanque queda clavado, cura desde fuera del área." },
+        { "name": "Señor Serpentis", "advice": "Cambia de forma; cuando es serpiente pega más. Escudo antes del cambio." },
+        { "name": "Verdan el Semidiós", "advice": "Duerme, envenena y llama adds: miedo para los adds y Dispensar magia al grupo." },
+        { "name": "Mutanus el Devorador", "advice": "Se come a un miembro del grupo y lo escupe: cura rápido cuando lo suelte." }
+      ],
+      "tips": [
+        "El sueño es el enemigo: quien duerme no cura ni pega. Dispensar magia salva pulls.",
+        "Mazmorra de nivel bajo con muchas vueltas: lleva agua y no corras."
+      ]
+    },
+    {
+      "key": "brazanegra", "name": "Cavernas de Brazanegra", "level": "20–27", "zone": "Valle de Tuercespina", "faction": null,
+      "image": null,
+      "intro": "Un templo de la Dama de la Luna sumergido, con nagas, sectarios y un dios antiguo al final.",
+      "bosses": [
+        { "name": "Ghamoo-ra", "advice": "Tortuga lenta con mucho aguante: paciencia y curas eficientes." },
+        { "name": "Lady Sarevess", "advice": "Naga con hechizos: Silencio y Dispensar magia." },
+        { "name": "Gelihast", "advice": "Se rodea de sectarios y lanza magia: miedo para los adds." },
+        { "name": "Señor del Lodo", "advice": "Ralentiza y pega en área: Rezo de sanación si el grupo se junta." },
+        { "name": "Kelris", "advice": "Control mental: si controla al sanador, el grupo se cae. Silencio y Dispensar magia." },
+        { "name": "Aku'mai", "advice": "Hidra con adds: guarda el miedo para los sectarios y cura al tanque sin distraerte." }
+      ],
+      "tips": [
+        "Mucho control mental y magia: el dispensar es tu arma principal.",
+        "El agua ralentiza: no te quedes atrás curando."
+      ]
+    },
+    {
+      "key": "las-mazmorras", "name": "Las Mazmorras", "level": "20–30", "zone": "Ciudad de Ventormenta", "faction": "Alianza",
+      "image": "assets/maps/dungeon-las-mazmorras.jpg",
+      "intro": "La prisión de Ventormenta, tomada por los Defias. Pulls densos y seguidos.",
+      "bosses": [
+        { "name": "Targorr el Terror", "advice": "Golpea fuerte y asusta: Resguardo de miedo al tanque antes." },
+        { "name": "Kam Mendaz", "advice": "Veneno y sigilo: Dispensar enfermedad y no dejes huecos entre curas." },
+        { "name": "Hamhock", "advice": "Golpeador simple: escudo y curas cortas." },
+        { "name": "Bazil Thredd", "advice": "Lanza magia y llama adds: Silencio al principio y miedo si se acumulan." }
+      ],
+      "tips": [
+        "Los pulls son encadenados: el maná se va en el camino, no en los jefes.",
+        "Es la mazmorra perfecta para practicar el uso de Fade al empezar cada pull."
+      ]
+    },
+    {
+      "key": "gnomeregan", "name": "Gnomeregan", "level": "24–34", "zone": "Kharanos, Dun Morogh", "faction": null,
+      "image": null,
+      "intro": "La ciudad gnoma invadida por troggs y radiación. Laberíntica y con mecánicas de máquinas.",
+      "bosses": [
+        { "name": "Grubbis", "advice": "Trogg con adds: miedo y cura al tanque sin perder de vista los adds." },
+        { "name": "Residuo Viscoso", "advice": "Veneno en área: Dispensar enfermedad a todo el grupo." },
+        { "name": "Electrocutador 6000", "advice": "Descarga eléctrica en cadena: no te quedes cerca de los demás." },
+        { "name": "Aporreador 9-60", "advice": "Bomba con cuenta atrás: si explota, cura en área." },
+        { "name": "Mecánico Termaplug", "advice": "Bombas y adds por fases: el miedo en la fase de adds y pociones para el final." }
+      ],
+      "tips": [
+        "La radiación y el veneno son constantes: lleva la barra de enfermedad a mano.",
+        "La disposición es un laberinto: avisa si te separas para curar."
+      ]
+    },
+    {
+      "key": "excavacion", "name": "Excavación", "level": "24–29", "zone": "Los Humedales (Excavación de Whelgar)", "faction": null,
+      "image": "assets/dungeons/excavacion.png",
+      "intro": "Una niebla extraña y ensamblajes titánicos: un lugar detenido en el tiempo bajo la excavación.",
+      "bosses": [],
+      "bossNote": "Sin lista de jefes publicada por Blizzard.",
+      "tips": [
+        "Ensamblajes y fauna: daño físico alto y sostenido; el escudo de Disciplina brilla aquí.",
+        "Si vas de Sombras, el daño mágico funciona; no pierdas tiempo con sangrados."
+      ]
+    },
+    {
+      "key": "horado-rajacieno", "name": "Horado Rajacieno", "level": "25–35", "zone": "Los Baldíos", "faction": null,
+      "image": "assets/maps/dungeon-horado-rajacieno.jpg",
+      "intro": "El criadero de los Rajacieno: jabalíes, arpías y chamanes.",
+      "bosses": [
+        { "name": "Roogug", "advice": "Golpea y enraíza: si atrapa al tanque, cúralo desde fuera del área." },
+        { "name": "Aggem Zarpaespina", "advice": "Chamán con tótems y maldiciones: Dispensar magia y matar los tótems." },
+        { "name": "Necrófago Jargba", "advice": "Habla con los muertos y asusta: Resguardo de miedo antes." },
+        { "name": "Señor Supremo Ramtusk", "advice": "Carga y golpea fuerte: escudo puesto y no te acerques." },
+        { "name": "Charlga Zarpacieno", "advice": "Encanta a un jugador y lo vuelve contra el grupo: Dispensar magia al instante." }
+      ],
+      "tips": [
+        "Los enraizamientos te dejan quieto: colócate donde puedas curar sin moverte.",
+        "Muchos chamanes: Dispensar magia es tu prioridad, no curar más."
+      ]
+    },
+    {
+      "key": "monasterio-escarlata", "name": "Monasterio Escarlata", "level": "26–44", "zone": "Claros de Tirisfal", "faction": null,
+      "image": null,
+      "intro": "Cuatro alas con niveles distintos: Cementerio, Biblioteca, Armería y Catedral. La última prueba es la Catedral.",
+      "bosses": [
+        { "name": "Interrogador Vishas (Cementerio)", "advice": "Tortura y sangrados: Dispensar enfermedad al que quede marcado." },
+        { "name": "Maestro de Sabuesos Loksey (Biblioteca)", "advice": "Sus sabuesos atacan en manada: miedo para despejar la sala." },
+        { "name": "Archimago Doan (Biblioteca)", "advice": "Explosión Arcana: interrumpe con Silencio o aléjate antes de que acabe." },
+        { "name": "Herod (Armería)", "advice": "Gira con su hacha y pega en área: cura en área y avisa a los cuerpo a cuerpo de que se alejen." },
+        { "name": "Comandante Escarlata Mograine (Catedral)", "advice": "Golpea fuerte y su escudo escarlata devuelve daño: no ataques durante el escudo, cura." },
+        { "name": "Alta Inquisidora Whitemane (Catedral)", "advice": "Resucita a Mograine y se cura: Silencio y Quemar maná en cuanto aparezca." }
+      ],
+      "tips": [
+        "Cada ala es una mazmorra distinta: no lleves al mismo grupo a las cuatro seguidas sin maná.",
+        "La Catedral es la prueba real: llega con pociones y con el Silencio listo."
+      ]
+    },
+    {
+      "key": "dalaran", "name": "Ciudad de Dalaran", "level": "28–33", "zone": "Montañas de Alterac", "faction": null,
+      "image": "assets/dungeons/dalaran.png",
+      "intro": "La barrera mágica ha caído: encantamientos que se vuelven contra quien los lanza, ensamblajes y energía arcana.",
+      "access": "Requiere armonización. Alianza: «Una petición alarmante» del emisario Jacques en Costasur. Horda: «La llave de la ciudad» y «Colarse en la cárcel» del magus Wordeen Vacuamirada en Molino Tarren.",
+      "bosses": [],
+      "bossNote": "Sin lista de jefes publicada por Blizzard.",
+      "tips": [
+        "Es la única de las nuevas que pide armonización: hazla antes de ir con el grupo.",
+        "Magia por todas partes: Dispensar magia y Silencio valen más que un crítico.",
+        "Si vas de Sombras, cuidado con los reflejos: el daño puede volver."
+      ]
+    },
+    {
+      "key": "zahurda-rojocieno", "name": "Zahúrda Rojocieno", "level": "35–45", "zone": "Los Baldíos", "faction": null,
+      "image": "assets/maps/dungeon-zahurda-rojocieno.jpg",
+      "intro": "La muerte y la escarcha entre los Rajacieno: arañas, fuego y un liche al final.",
+      "bosses": [
+        { "name": "Tuten'kash", "advice": "Araña con veneno: Dispensar enfermedad y cuidado con los adds del techo." },
+        { "name": "Mordresh Ojo de Fuego", "advice": "Fuego y esqueletos: miedo para los esqueletos y escudo al tanque." },
+        { "name": "Glotón", "advice": "Devora y golpea en área: cura en área cuando empiece a comer." },
+        { "name": "Amnennar el Trae Frío", "advice": "Escarcha y ralentiza: Rezo de sanación si el grupo se queda agrupado." }
+      ],
+      "tips": [
+        "Es la primera mazmorra donde el daño en área empieza a doler de verdad.",
+        "Lleva la barra de enfermedad en el teclado: hay veneno en cada esquina."
+      ]
+    },
+    {
+      "key": "uldaman", "name": "Uldaman", "level": "35–45", "zone": "Las Tierras Baldías", "faction": null,
+      "image": null,
+      "intro": "Una excavación titánica con enanos, troggs y un guardián de piedra al final.",
+      "bosses": [
+        { "name": "Revelosh", "advice": "Enano con martillo y adds: escudo al tanque y cura sin moverte." },
+        { "name": "Ironaya", "advice": "Gigante con golpes en área: avisa a los cuerpo a cuerpo de que se separen." },
+        { "name": "Guardián de Piedra Antiguo", "advice": "Lento y duro: paciencia y maná." },
+        { "name": "Galgann Martillo de Fuego", "advice": "Fuego y explosiones: Dispensar magia y curas rápidas." },
+        { "name": "Grimlok", "advice": "Chamán con tótems: mátalos o silencia al jefe." },
+        { "name": "Archaedas", "advice": "Despierta adds en oleadas: guarda el miedo para la segunda oleada y cura al tanque." }
+      ],
+      "tips": [
+        "Mazmorra larga con muchas vueltas: el maná se gestiona desde el principio.",
+        "Las oleadas de Archaedas castigan al que no guarda recursos."
+      ]
+    },
+    {
+      "key": "ciudad-sumergida", "name": "La Ciudad Sumergida", "level": "35–40", "zone": "Vega de Tuercespina (oeste de Grom'gol)", "faction": null,
+      "image": "assets/dungeons/ciudad-sumergida.png",
+      "intro": "Ruinas trol emergidas del océano. Trols, nagas y un barco pirata hundido; la mazmorra cambia a tormenta antes del final.",
+      "bosses": [],
+      "bossNote": "Sin lista de jefes publicada por Blizzard.",
+      "tips": [
+        "Venenos de naga y magia trol: alterna Dispensar enfermedad y Dispensar magia.",
+        "El tramo de tormenta pega en área: Rezo de sanación al grupo del objetivo.",
+        "Se bucea para entrar: no te quedes sin aire curando."
+      ]
+    },
+    {
+      "key": "kroldok", "name": "Bastión Krol'dok", "level": "40–45", "zone": "Clarofluvial", "faction": null,
+      "image": "assets/dungeons/kroldok.png",
+      "intro": "Una fortaleza de ogros que secuestra viajeros y saquea comunidades. Talleres, campamentos y cánticos al caer la noche.",
+      "bosses": [],
+      "bossNote": "Sin lista de jefes publicada por Blizzard.",
+      "tips": [
+        "Los ogros pegan fuerte y de golpe: escudo al tanque antes de cada pull, sin excepción.",
+        "Los cánticos anuncian lanzadores: Silencio para cortarlos.",
+        "Con Sombras, Contagio devorador se come los campamentos llenos de ogros."
+      ]
+    },
+    {
+      "key": "maraudon", "name": "Maraudon", "level": "40–50", "zone": "Feralas", "faction": null,
+      "image": null,
+      "intro": "La tumba de Zaetar y la guarida de la princesa Theradras. Venenos, lodo y elementos.",
+      "bosses": [
+        { "name": "Noxxion", "advice": "Se divide en copias: cura en área mientras se multiplica." },
+        { "name": "Razorlash", "advice": "Zarcillos y veneno: Dispensar enfermedad." },
+        { "name": "Celebras el Bendito", "advice": "Enraíza y lanza magia: Dispensar magia al que quede atrapado." },
+        { "name": "Corrimiento de Tierra", "advice": "Golpe en área enorme: aléjate y cura desde fuera." },
+        { "name": "Princesa Theradras", "advice": "Miedo en área y golpes fuertes: Resguardo de miedo al tanque y curas cortas." },
+        { "name": "Rotgrip", "advice": "Cocodrilo con golpes rápidos: escudo y Renovar." }
+      ],
+      "tips": [
+        "Mazmorra larga y con veneno constante: lleva pociones de maná.",
+        "Theradras asusta a todo el mundo: el Resguardo de miedo antes del pull es la diferencia."
+      ]
+    },
+    {
+      "key": "zul-farrak", "name": "Zul'Farrak", "level": "40–50", "zone": "Tanaris", "faction": null,
+      "image": "assets/maps/dungeon-zul-farrak.jpg",
+      "intro": "La ciudad trol del desierto. La escalera final es una de las pruebas de curación en área más famosas del juego.",
+      "bosses": [
+        { "name": "Antu'sul", "advice": "Chamán con tótems y adds: miedo para los adds." },
+        { "name": "Theka el Mártir", "advice": "Se convierte en no-muerto: sigue curando y no gastes la ráfaga." },
+        { "name": "Médico Brujo Zum'rah", "advice": "Se cura: Silencio y Quemar maná. Sin eso, no muere." },
+        { "name": "Nekrum Tripascomidas", "advice": "Veneno y magia: Dispensar enfermedad al tanque." },
+        { "name": "Hidromántica Velratha", "advice": "Agua y adds: cura en área y no te quedes en el charco." },
+        { "name": "Jefe Ukorz Cabezahierro", "advice": "Golpea fuerte y llama adds: guarda recursos para la segunda mitad." },
+        { "name": "Gahz'rilla", "advice": "Golpea en área y lanza rayos: el grupo tiene que separarse; tú curas en área." }
+      ],
+      "tips": [
+        "La escalera de Zul'Farrak es un examen de Rezo de sanación y curas rápidas.",
+        "Lleva pociones: es de las mazmorras clásicas que más maná consumen."
+      ]
+    },
+    {
+      "key": "atal-hakkar", "name": "El Templo de Atal'Hakkar", "level": "45–55", "zone": "Pantano de las Penas", "faction": null,
+      "image": "assets/maps/dungeon-atal-hakkar.jpg",
+      "intro": "El templo sumergido del dios Hakkar: dragones verdes, sectarios y un avatar al final.",
+      "bosses": [
+        { "name": "Los seis sacerdotes Atal'ai", "advice": "En la plataforma circular, cada uno trae una mecánica. Mata de uno en uno y mantén el miedo para el que llame adds." },
+        { "name": "Jammal'an el Profeta", "advice": "Maldiciones y control: Dispensar magia y cura al que quede atrapado." },
+        { "name": "Morphaz", "advice": "Dragón con aliento: escudo al tanque antes del aliento y curas rápidas." },
+        { "name": "Avatar de Hakkar", "advice": "Mucho daño en área y miedo: Resguardo de miedo antes y Rezo de sanación durante." },
+        { "name": "Sombra de Eranikus", "advice": "Duerme y pega en área: Dispensar magia al tanque y curas cortas." }
+      ],
+      "tips": [
+        "Mazmorra de control: el sueño y la magia son el enemigo, no el daño.",
+        "Lleva Resguardo de miedo para el tanque: aquí asusta casi todo."
+      ]
+    },
+    {
+      "key": "alcaz", "name": "Prisión de Alcaz", "level": "48–53", "zone": "Isla de Alcaz, Marjal Revolcafango", "faction": null,
+      "image": "assets/dungeons/alcaz.png",
+      "intro": "La prisión de los prisioneros de alto rango. Las puertas se han abierto: Defias contra nagas.",
+      "bosses": [],
+      "bossNote": "Sin lista de jefes publicada por Blizzard.",
+      "tips": [
+        "Mazmorra de «quita lo que sobra»: magia, maldiciones y enfermedades a la vez.",
+        "Ten las tres barras de dispensar en el teclado: el grupo parecerá mejor de lo que es."
+      ]
+    },
+    {
+      "key": "profundidades-rocanegra", "name": "Profundidades de Roca Negra", "level": "48–60", "zone": "Garganta de Fuego", "faction": null,
+      "image": "assets/maps/dungeon-profundidades-rocanegra.jpg",
+      "intro": "La ciudad enana subterránea: larguísima, con muchas rutas y el Emperador al final.",
+      "bosses": [
+        { "name": "Bael'Gar", "advice": "Gigante de fuego: escudo al tanque y Dispensar magia si quema." },
+        { "name": "Incendius", "advice": "Elemental de fuego con explosión: aléjate cuando cargue." },
+        { "name": "Señor Golem Argelmach", "advice": "Golems y magia: paciencia y curas eficientes." },
+        { "name": "Embajador Flamascura", "advice": "Lanza magia y huye: Silencio y sigue curando." },
+        { "name": "Emperador Thaurissan", "advice": "Dos jefes a la vez con daño en área: el miedo para separar y Rezo de sanación." }
+      ],
+      "tips": [
+        "Es la mazmorra más larga del juego: lleva pociones de maná y comida.",
+        "El Liceo exige Dispensar magia a todo el grupo: apréndete la mecánica antes de entrar."
+      ]
+    },
+    {
+      "key": "cumbre-rocanegra", "name": "Cumbre de Roca Negra", "level": "52–60", "zone": "Garganta de Fuego", "faction": null,
+      "image": null,
+      "intro": "La parte alta de la ciudad: orcos, dragones y el general Drakkisath. Incluye la entrada de la armonización de Onyxia.",
+      "bosses": [
+        { "name": "Alto Señor Omokk", "advice": "Ogro con adds: miedo y cura al tanque." },
+        { "name": "Cazador de las Sombras Vosh'gajin", "advice": "Controla y envenena: Dispensar enfermedad y magia." },
+        { "name": "Maestro de Guerra Voone", "advice": "Tambores y adds: guarda el miedo para los adds." },
+        { "name": "Urok Doomhowl", "advice": "Invoca adds en oleadas: el peor sitio para quedarse sin maná; llega con poción." },
+        { "name": "Pyroguard Emberseer", "advice": "Se libera y explota: cura en área y escudo al tanque." },
+        { "name": "Gyth", "advice": "Dragón montado: aliento y golpes; escudo antes." },
+        { "name": "Jefe de Guerra Rend Puño Negro", "advice": "Se hace invulnerable por fases y llama adds: miedo en las fases de adds." },
+        { "name": "General Drakkisath", "advice": "Aliento de fuego y golpes brutales: Resistencia al Fuego y curas rápidas; aquí se decide la run." }
+      ],
+      "tips": [
+        "Resguardo de miedo al tanque antes de Rend y Drakkisath: aquí el sacerdote decide.",
+        "Puedes salir a por la sangre del Campeón para el Amuleto Fuego de Dragón."
+      ]
+    },
+    {
+      "key": "la-masacre", "name": "La Masacre", "level": "54–60", "zone": "Feralas", "faction": null,
+      "image": "assets/maps/dungeon-la-masacre.jpg",
+      "intro": "Tres alas: este (elementales), oeste (almas y magos) y norte (ogros y el rey Gordok).",
+      "bosses": [
+        { "name": "Zevrim Pezuña de Hierro (Este)", "advice": "Sacrifica y enraíza: cura al sacrificado sin moverte." },
+        { "name": "Hidroesporo (Este)", "advice": "Se divide en gotas: daño en área y Rezo de sanación." },
+        { "name": "Alzzin el Moldeador (Este)", "advice": "Transforma la sala: guarda el miedo para los adds." },
+        { "name": "Tendris Tejeárboles (Oeste)", "advice": "Enraíza y golpea: Dispensar magia al que quede atrapado." },
+        { "name": "Magistral Kalendris (Oeste)", "advice": "Lanza magia y controla: Silencio y Dispensar magia." },
+        { "name": "Immol'thar (Oeste)", "advice": "Ojo gigante que drena: curas rápidas y no te acerques." },
+        { "name": "Príncipe Tortheldrin (Oeste)", "advice": "Mucho daño y adds: miedo y pociones." },
+        { "name": "Rey Gordok (Norte)", "advice": "El jefe final del ala: pega en área y asusta. Resguardo de miedo y cura en área." }
+      ],
+      "tips": [
+        "Cada ala es una run: no intentes las tres seguidas sin maná.",
+        "El ala oeste es la más dura para curar: lleva pociones."
+      ]
+    },
+    {
+      "key": "stratholme", "name": "Stratholme", "level": "55–60", "zone": "Tierras de la Peste del Este", "faction": null,
+      "image": null,
+      "intro": "La ciudad arrasada por la Plaga. Dos alas: la puerta principal (Barón) y la entrada de servicio (Balnazzar).",
+      "bosses": [
+        { "name": "Magistrado Barthilas", "advice": "Golpea y asusta: Resguardo de miedo antes." },
+        { "name": "Maestro Cañón Willey", "advice": "Cañones y adds: no te quedes en la línea de fuego mientras curas." },
+        { "name": "Archivero Galford", "advice": "Magia y libros: Dispensar magia y Silencio." },
+        { "name": "Timmy el Cruel", "advice": "Pequeño y venenoso: Dispensar enfermedad." },
+        { "name": "Ramstein el Devorador", "advice": "Carga y aturde: escudo al tanque y curas cortas." },
+        { "name": "Barón Rivendare", "advice": "Auras y golpes fuertes: escudo puesto, curas rápidas y no te alejes del tanque." },
+        { "name": "Balnazzar", "advice": "Se transforma y llama adds: miedo para los adds y pociones para la segunda fase." }
+      ],
+      "tips": [
+        "La Plaga pega con enfermedades: Dispensar enfermedad en bucle, no cuando ya hay tres.",
+        "El Barón es la prueba: llega con Resistencia y pociones."
+      ]
+    },
+    {
+      "key": "scholomance", "name": "Scholomance", "level": "55–60", "zone": "Tierras de la Peste del Oeste", "faction": null,
+      "image": null,
+      "intro": "La escuela de nigromancia del Culto de los Malditos. Muchos lanzadores y mecánicas de sala.",
+      "bosses": [
+        { "name": "Kirtonos el Heraldo", "advice": "Aparece tras la sala de libros: escudo al tanque antes." },
+        { "name": "Jandice Barov", "advice": "Se multiplica en ilusiones: daño en área y Rezo de sanación." },
+        { "name": "Huesopartido", "advice": "Golpea brutalmente: curas grandes y escudo." },
+        { "name": "Doctor Theolen Krastinov", "advice": "Sangrados: Dispensar enfermedad al tanque." },
+        { "name": "Guardián del Conocimiento Polkelt", "advice": "Magia y silencios: Dispensar magia." },
+        { "name": "Ras Frostwhisper", "advice": "Escarcha y miedo: Resguardo de miedo y curas rápidas." },
+        { "name": "Director Gandling", "advice": "Te teletransporta a una sala aparte: avisa al grupo y cura desde donde caigas." }
+      ],
+      "tips": [
+        "Muchos lanzadores: Silencio y Dispensar magia rinden más que curar.",
+        "Gandling separa al sanador del grupo: no entres sin saberlo."
+      ]
+    },
+    {
+      "key": "faucenegra", "name": "Bastión Faucenegra", "level": "55–60", "zone": "Azshara", "faction": null,
+      "image": "assets/dungeons/faucenegra.png",
+      "intro": "Una gran ciudad de fúrbolgs tras una puerta sellada. Varias rutas y varios jefes; hay un camino que baja bajo Azeroth.",
+      "bosses": [],
+      "bossNote": "Sin lista de jefes publicada por Blizzard. Los jefes cambian según la ruta que elija el grupo.",
+      "tips": [
+        "Pregunta qué ruta vais a hacer antes de gastar cooldowns: los jefes cambian.",
+        "Es la mazmorra de nivel máximo para equiparte antes de las bandas: hazla varias veces.",
+        "Los fúrbolgs traen control: Resguardo de miedo al tanque."
+      ]
+    },
+    {
+      "key": "bancal-creador", "name": "Bancal del Creador", "level": "58–60", "zone": "Cráter de Un'Goro", "faction": null,
+      "image": "assets/dungeons/bancal-creador.png",
+      "intro": "Una instalación titánica sobre tierras detenidas en el tiempo: dinosaurios, fosas de alquitrán y cristales de poder.",
+      "bosses": [],
+      "bossNote": "Sin lista de jefes publicada por Blizzard.",
+      "tips": [
+        "Los cristales que recojas en Un'Goro se usan en las consolas del bancal: no los vendas.",
+        "Daño de área de dinosaurios y alquitrán: no te quedes quieto curando.",
+        "Última parada antes de la banda: aquí se practica curar en movimiento."
+      ]
+    }
+  ]
+}

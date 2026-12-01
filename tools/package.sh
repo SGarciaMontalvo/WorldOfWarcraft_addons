@@ -2,7 +2,7 @@
 # Package one addon folder into a zip that Sergio can copy by hand into the
 # WoW client on his gaming PC.
 #
-#   tools/package.sh addons/FelWatch
+#   tools/package.sh addons/BetterBagsForever
 #
 # Output: dist/<AddonName>-<version>.zip
 #
@@ -42,9 +42,37 @@ interface="$(sed -n 's/^## Interface:[[:space:]]*//p' "$toc" | head -1)"
 mkdir -p dist
 out="dist/${addon_name}-${version}.zip"
 rm -f "$out"
+out_abs="$repo_root/$out"
 
-# -r keeps the addon folder as the top level entry.
-zip -r -q "$out" "$addon_dir" -x '*/.git/*' '*/.DS_Store'
+parent_dir="$(dirname "$addon_dir")"
+addon_base="$(basename "$addon_dir")"
+
+if command -v zip >/dev/null 2>&1; then
+  # The archive is built from the parent folder, so the addon folder is the
+  # top level entry of the zip and unzipping it straight into Interface\AddOns
+  # lands the addon where the client looks for it.
+  (cd "$parent_dir" && zip -r -q "$out_abs" "$addon_base" -x '*/.git/*' '*/.DS_Store')
+else
+  # Same archive without the zip binary, for the machines that only have
+  # python3.
+  python3 - "$out_abs" "$parent_dir" "$addon_base" <<'PY'
+import os
+import sys
+import zipfile
+
+out, parent, base = sys.argv[1], sys.argv[2], sys.argv[3]
+skipped = {".git", "__pycache__"}
+
+with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
+    for current, dirs, files in os.walk(os.path.join(parent, base)):
+        dirs[:] = [name for name in dirs if name not in skipped]
+        for name in sorted(files):
+            if name == ".DS_Store":
+                continue
+            path = os.path.join(current, name)
+            archive.write(path, os.path.relpath(path, parent))
+PY
+fi
 
 echo "packaged $out"
 echo "  interface: ${interface:-<unset>}  version: ${version}"

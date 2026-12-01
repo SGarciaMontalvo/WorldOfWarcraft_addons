@@ -1,0 +1,161 @@
+{
+ "source": "Wowhead tooltip locale=6",
+ "spells": {
+  "renew": {
+   "id": 139,
+   "es": "Renovar",
+   "icon": "spell_holy_renew",
+   "file": "assets/icons/renew.jpg"
+  },
+  "prayerofhealing": {
+   "id": 596,
+   "es": "Rezo de curación",
+   "icon": "spell_holy_prayerofhealing02",
+   "file": "assets/icons/prayerofhealing.jpg"
+  },
+  "smite": {
+   "id": 585,
+   "es": "Acometida",
+   "icon": "spell_holy_holysmite",
+   "file": "assets/icons/smite.jpg"
+  },
+  "holyfire": {
+   "id": 14914,
+   "es": "Fuego Sagrado",
+   "icon": "spell_holy_searinglight",
+   "file": "assets/icons/holyfire.jpg"
+  },
+  "dispersion": {
+   "id": 47585,
+   "es": "Dispersión",
+   "icon": "spell_shadow_dispersion",
+   "file": "assets/icons/dispersion.jpg"
+  },
+  "penance": {
+   "id": 47540,
+   "es": "Penitencia",
+   "icon": "spell_holy_penance",
+   "file": "assets/icons/penance.jpg"
+  },
+  "prayerofmending": {
+   "id": 33076,
+   "es": "Rezo de alivio",
+   "icon": "spell_holy_prayerofmendingtga",
+   "file": "assets/icons/prayerofmending.jpg"
+  },
+  "bindingheal": {
+   "id": 32546,
+   "es": "Sanación conjunta",
+   "icon": "spell_holy_blindingheal",
+   "file": "assets/icons/bindingheal.jpg"
+  },
+  "divineaegis": {
+   "id": 47515,
+   "es": "Égida divina",
+   "icon": "spell_holy_devineaegis",
+   "file": "assets/icons/divineaegis.jpg"
+  },
+  "holynova": {
+   "id": 15237,
+   "es": "Nova Sagrada",
+   "icon": "spell_holy_holynova",
+   "file": "assets/icons/holynova.jpg"
+  },
+  "flashheal": {
+   "id": 2061,
+   "es": "Destello curativo",
+   "icon": "spell_holy_flashheal",
+   "file": "assets/icons/flashheal.jpg"
+  },
+  "greaterheal": {
+   "id": 2060,
+   "es": "Curación superior",
+   "icon": "spell_holy_greaterheal",
+   "file": "assets/icons/greaterheal.jpg"
+  },
+  "heal": {
+   "id": 2050,
+   "es": "Curación inferior",
+   "icon": "spell_holy_lesserheal",
+   "file": "assets/icons/heal.jpg"
+  },
+  "shackleundead": {
+   "id": 9484,
+   "es": "Encadenar no-muerto",
+   "icon": "spell_nature_slow",
+   "file": "assets/icons/shackleundead.jpg"
+  },
+  "dispelmagic": {
+   "id": 527,
+   "es": "Disipar magia",
+   "icon": "spell_holy_dispelmagic",
+   "file": "assets/icons/dispelmagic.jpg"
+  },
+  "curedisease": {
+   "id": 528,
+   "es": "Curar enfermedad",
+   "icon": "spell_holy_nullifydisease",
+   "file": "assets/icons/curedisease.jpg"
+  },
+  "abolishdisease": {
+   "id": 552,
+   "es": "Suprimir enfermedad",
+   "icon": "spell_nature_nullifydisease",
+   "file": "assets/icons/abolishdisease.jpg"
+  },
+  "resurrection": {
+   "id": 2006,
+   "es": "Resurrección",
+   "icon": "spell_holy_resurrection",
+   "file": "assets/icons/resurrection.jpg"
+  },
+  "powerinfusion": {
+   "id": 10060,
+   "es": "Infusión de poder",
+   "icon": "spell_holy_powerinfusion",
+   "file": "assets/icons/powerinfusion.jpg"
+  },
+  "fearward": {
+   "id": 6346,
+   "es": "Custodia de miedo",
+   "icon": "spell_holy_excorcism",
+   "file": "assets/icons/fearward.jpg"
+  },
+  "shadowprotection": {
+   "id": 976,
+   "es": "Protección de las Sombras",
+   "icon": "spell_shadow_antishadow",
+   "file": "assets/icons/shadowprotection.jpg"
+  },
+  "mindsoothe": {
+   "id": 453,
+   "es": "Calma mental",
+   "icon": "spell_holy_mindsooth",
+   "file": "assets/icons/mindsoothe.jpg"
+  },
+  "mindcontrol": {
+   "id": 605,
+   "es": "Control mental",
+   "icon": "spell_shadow_shadowworddominate",
+   "file": "assets/icons/mindcontrol.jpg"
+  },
+  "hymn": {
+   "id": 64843,
+   "es": "Himno divino",
+   "icon": "spell_holy_divinehymn",
+   "file": "assets/icons/hymn.jpg"
+  },
+  "shadowguard": {
+   "id": 18137,
+   "es": "Guardia de las Sombras",
+   "icon": "spell_nature_lightningshield",
+   "file": "assets/icons/shadowguard.jpg"
+  },
+  "devouring": {
+   "id": 2944,
+   "es": "Peste devoradora",
+   "icon": "spell_shadow_blackplague",
+   "file": "assets/icons/devouring.jpg"
+  }
+ }
+}

@@ -1,0 +1,308 @@
+/* ============================================================
+   Guía del Sacerdote · WoW: Forever — piel de la wiki
+   Obsidiana, pergamino y oro, como los marcos del cliente.
+   Iconos y mapas salen de assets/ (los del juego).
+   ============================================================ */
+:root{
+  --bg:#0a0805;
+  --panel:#191308;
+  --panel-2:#221a0e;
+  --edge:#5d4720;
+  --edge-soft:#3c2e16;
+  --gold:#d8b25c;
+  --gold-soft:#f1dda7;
+  --gold-dim:#9a7c38;
+  --parch:#e7d7b2;
+  --parch-dim:#b3a180;
+  --parch-faint:#8a7a5e;
+  --danger-soft:#e0574f;
+  --ok-soft:#b9d98a;
+  --warn:#d8a33c;
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+  --ui:"Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono","DejaVu Sans Mono",Consolas,monospace;
+  --r:3px;
+  --disc:#f2ead6;
+  --holy:#f6e9a8;
+  --shadow:#9482c9;
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--parch);font-family:var(--serif);font-size:16px;line-height:1.62;
+  background:
+    radial-gradient(1100px 620px at 50% -10%,#1a1409 0%,transparent 62%),
+    radial-gradient(900px 600px at 100% 0%,#14100a 0%,transparent 55%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+a{color:var(--gold-soft);text-underline-offset:3px}
+a:hover{color:#fff2cf}
+:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--gold);color:#0a0805;padding:.6rem 1rem;font-family:var(--ui);font-weight:700}
+.skip:focus{left:.5rem;top:.5rem}
+
+/* --- barra superior --- */
+.topbar{
+  display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;
+  max-width:var(--max);margin:1.2rem auto 0;padding:.75rem 1rem;
+  background:linear-gradient(180deg,#3a2c15 0%,#241b0e 60%,#1a1409 100%);
+  border:1px solid var(--edge);border-top-left-radius:var(--r);border-top-right-radius:var(--r);
+  box-shadow:inset 0 1px 0 rgba(241,221,167,.14),0 2px 0 #000;
+}
+.brand{display:flex;align-items:center;gap:.75rem}
+.brand-icon{width:34px;height:34px;border:1px solid var(--edge);border-radius:2px;object-fit:cover}
+.brand-title{margin:0;font-size:1.06rem;color:var(--gold-soft);font-variant:small-caps;letter-spacing:.04em;line-height:1.15}
+.brand-sub{margin:.1rem 0 0;font-family:var(--ui);font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--parch-faint)}
+.nav{display:flex;gap:.25rem;flex-wrap:wrap;margin-left:auto}
+.nav a{
+  font-family:var(--ui);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;
+  color:var(--parch-dim);padding:.42rem .6rem;border:1px solid transparent;border-radius:2px;
+}
+.nav a:hover{color:var(--gold-soft);background:rgba(216,178,92,.08)}
+.nav a.current{color:#0f0b06;background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-color:var(--gold-dim);font-weight:700}
+
+/* --- estructura --- */
+.layout{
+  display:grid;grid-template-columns:236px minmax(0,1fr);gap:0;
+  max-width:var(--max);margin:0 auto;background:linear-gradient(180deg,#181208,#120e08);
+  border:1px solid var(--edge);border-top:0;box-shadow:0 18px 60px rgba(0,0,0,.6);
+}
+@media (max-width:940px){.layout{grid-template-columns:1fr}.side{display:none}}
+.side{border-right:1px solid var(--edge-soft);padding:1rem .85rem;background:rgba(14,11,7,.5)}
+.side-title{font-family:var(--ui);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dim);margin:0 0 .6rem;display:flex;align-items:center;gap:.5rem}
+.side-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge-soft),transparent)}
+.side a{display:block;font-family:var(--ui);font-size:.78rem;color:var(--parch-dim);text-decoration:none;padding:.3rem .5rem;border-left:2px solid transparent;border-radius:0 2px 2px 0}
+.side a:hover{color:var(--gold-soft);background:rgba(216,178,92,.07);border-left-color:var(--gold-dim)}
+.side-empty{margin:0;font-size:.78rem;color:var(--parch-faint)}
+
+main{padding:1.3rem 1.7rem 2.6rem;min-width:0}
+.crumbs{font-family:var(--ui);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--parch-faint);margin:0 0 1rem}
+.crumbs a{color:var(--parch-dim);text-decoration:none}
+.crumbs a:hover{color:var(--gold-soft)}
+
+/* --- tipografía del contenido --- */
+h1{font-size:1.75rem;color:var(--gold-soft);margin:.2rem 0 .3rem;font-variant:small-caps;letter-spacing:.02em;text-shadow:0 1px 0 #000}
+h2{font-size:1.32rem;color:var(--gold-soft);margin:2.1rem 0 .35rem;font-variant:small-caps;letter-spacing:.03em;display:flex;align-items:center;gap:.55rem;scroll-margin-top:1rem}
+h2::before{content:"◆";color:var(--gold-dim);font-size:.66em}
+h3{font-size:1.06rem;color:var(--gold);margin:1.5rem 0 .4rem;font-variant:small-caps}
+h4{font-family:var(--ui);font-size:.95rem;color:var(--parch);margin:1rem 0 .3rem}
+.lede{font-size:1.04rem;color:var(--parch-dim);margin:.4rem 0 1.2rem;max-width:70ch}
+p{margin:.6rem 0}
+ul,ol{margin:.55rem 0 .55rem 1.15rem;padding:0}
+li{margin:.26rem 0}
+strong{color:#f7ead0}
+code{font-family:var(--mono);font-size:.85em;background:#100d07;border:1px solid var(--edge-soft);border-radius:2px;padding:.05em .3em;color:var(--gold-soft)}
+.sep{height:1px;background:linear-gradient(90deg,var(--edge),transparent);margin:.4rem 0 1rem;border:0}
+
+/* --- paneles, avisos, tablas --- */
+.panel{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--edge-soft);border-radius:var(--r);padding:.95rem 1.1rem;margin:1rem 0;box-shadow:inset 0 1px 0 rgba(241,221,167,.06)}
+.panel-title{font-family:var(--ui);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-dim);margin:0 0 .5rem;display:flex;align-items:center;gap:.5rem}
+.panel-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge-soft),transparent)}
+.note{border:1px solid;border-radius:var(--r);padding:.8rem .95rem;margin:1rem 0;font-size:.94rem}
+.note .tag{display:inline-block;font-family:var(--ui);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:.08rem .45rem;border-radius:2px;margin-right:.5rem}
+.note p:first-of-type{margin-top:0}
+.note p:last-child{margin-bottom:0}
+.note-ok{background:rgba(63,143,63,.10);border-color:rgba(143,184,79,.45)}
+.note-ok .tag{background:rgba(143,184,79,.2);color:var(--ok-soft)}
+.note-warn{background:rgba(216,163,60,.09);border-color:rgba(216,163,60,.42)}
+.note-warn .tag{background:rgba(216,163,60,.18);color:#f0cf8e}
+.note-bad{background:rgba(176,42,42,.10);border-color:rgba(224,87,79,.45)}
+.note-bad .tag{background:rgba(224,87,79,.18);color:#f0a49e}
+
+.tbl{overflow-x:auto;margin:1rem 0;border:1px solid var(--edge-soft);border-radius:var(--r);background:rgba(12,9,5,.55)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+caption{caption-side:top;text-align:left;font-family:var(--ui);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-dim);padding:.6rem .8rem;background:rgba(34,26,14,.6);border-bottom:1px solid var(--edge-soft)}
+th,td{padding:.45rem .7rem;text-align:left;vertical-align:top;border-bottom:1px solid rgba(92,72,34,.3)}
+thead th{font-family:var(--ui);font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--gold-soft);background:linear-gradient(180deg,#2c2112,#1d160c);border-bottom:1px solid var(--edge)}
+tbody tr:hover{background:rgba(216,178,92,.05)}
+tbody tr:last-child td{border-bottom:0}
+td strong{color:var(--gold-soft)}
+.num{font-family:var(--ui);font-size:.82rem;color:var(--gold-soft);white-space:nowrap}
+
+/* --- iconos, clases, especificaciones --- */
+.ico{width:34px;height:34px;flex:0 0 auto;border:1px solid var(--edge);border-radius:2px;object-fit:cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 2px 5px rgba(0,0,0,.55);background:#0d0a06;vertical-align:middle}
+.sp{display:flex;align-items:center;gap:.55rem}
+.sp b{color:var(--gold-soft)}
+.spec{display:inline-block;font-family:var(--ui);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:.06rem .4rem;border-radius:2px;border:1px solid;vertical-align:middle}
+.spec-disc{color:#12100a;background:var(--disc);border-color:#c9bfa4}
+.spec-holy{color:#12100a;background:var(--holy);border-color:#d8c66a}
+.spec-shadow{color:#f3eeff;background:#4b3f72;border-color:var(--shadow)}
+.badge{display:inline-block;font-family:var(--ui);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;padding:.06rem .38rem;margin-left:.3rem;vertical-align:middle}
+.badge-ok{background:rgba(143,184,79,.16);color:var(--ok-soft);border:1px solid rgba(143,184,79,.4)}
+.badge-legacy{background:rgba(216,163,60,.16);color:#f0cf8e;border:1px solid rgba(216,163,60,.4)}
+.badge-new{background:rgba(148,130,201,.18);color:#d9cffb;border:1px solid rgba(148,130,201,.45)}
+
+/* --- tarjetas --- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.9rem;margin:1rem 0;align-items:start}
+.card{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--edge-soft);border-left:3px solid var(--gold-dim);border-radius:var(--r);padding:.85rem .95rem}
+.card h4{margin:0 0 .3rem;display:flex;align-items:center;gap:.5rem;font-size:1rem;color:var(--gold-soft)}
+.card p{margin:.3rem 0;font-size:.88rem;color:var(--parch-dim)}
+.card .risk{color:#f0a49e;font-size:.84rem}
+.card .meta{font-family:var(--ui);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dim);margin:0 0 .4rem}
+.card-disc{border-left-color:var(--disc)}
+.card-holy{border-left-color:var(--holy)}
+.card-shadow{border-left-color:var(--shadow)}
+
+.dungeon{display:grid;grid-template-columns:56px minmax(0,1fr);gap:.85rem;align-items:start;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--edge-soft);border-radius:var(--r);padding:.85rem .95rem;margin:.75rem 0}
+.dungeon h4{margin:0;color:var(--gold-soft);font-size:1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.dungeon .meta{font-family:var(--ui);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dim);margin:.15rem 0 .45rem}
+.dungeon p{margin:.3rem 0;font-size:.9rem;color:var(--parch-dim)}
+.dungeon ul{margin:.3rem 0 .3rem 1.05rem;font-size:.9rem;color:var(--parch-dim)}
+
+/* --- mapas --- */
+.maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin:1rem 0;align-items:start}
+.maps figure{margin:0;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--edge-soft);border-radius:var(--r);overflow:hidden}
+.maps img{display:block;width:100%;height:auto;aspect-ratio:481/321;object-fit:cover}
+.maps figcaption{font-family:var(--ui);font-size:.7rem;color:var(--parch-faint);padding:.4rem .65rem;border-top:1px solid var(--edge-soft)}
+
+/* --- pasos y listas --- */
+ol.steps{counter-reset:s;list-style:none;margin-left:0;padding:0}
+ol.steps>li{counter-increment:s;position:relative;padding-left:2rem;margin:.5rem 0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.5rem;height:1.5rem;display:flex;align-items:center;justify-content:center;font-family:var(--ui);font-size:.74rem;font-weight:700;color:var(--gold-soft);background:radial-gradient(circle at 35% 25%,#3c2f16,#100c06 70%);border:1px solid var(--edge);border-radius:50%}
+ul.check{list-style:none;margin-left:0;padding:0}
+ul.check li{padding-left:1.5rem;position:relative}
+ul.check li::before{content:"☐";position:absolute;left:.1rem;color:var(--gold-dim)}
+
+/* --- pie --- */
+.foot{max-width:var(--max);margin:0 auto 2rem;padding:1rem 1.2rem 1.4rem;border:1px solid var(--edge);border-top:0;border-bottom-left-radius:var(--r);border-bottom-right-radius:var(--r);background:#0b0905;font-size:.82rem;color:var(--parch-faint)}
+.foot-stamp{font-family:var(--ui);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dim);margin:0 0 .4rem}
+.foot p{margin:.35rem 0}
+.copy{color:var(--parch-faint)}
+.footnote{font-size:.85rem;color:var(--parch-faint)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+  body{background:#fff;color:#111}
+  .topbar,.side,.foot{display:none}
+  .layout{display:block;border:0;box-shadow:none;background:#fff;max-width:none}
+  main{padding:0}
+  h1,h2{color:#5a3d12}
+  thead th{background:#eee;color:#111}
+  th,td{border-color:#ccc}
+  a{color:#111}
+}
+
+/* --- fichas de mazmorra y campo (índices y páginas hijas) --- */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.9rem;margin:1.1rem 0;align-items:start}
+.dcard{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--edge-soft);border-radius:var(--r);overflow:hidden;transition:border-color .12s ease,transform .12s ease}
+.dcard:hover{border-color:var(--gold);transform:translateY(-2px)}
+.dcard:hover h3{color:#fff3d2}
+.dcard h3{margin:0;font-size:.98rem;color:var(--gold-soft);font-variant:small-caps;letter-spacing:.02em}
+.card-thumb{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--edge-soft);background:#0c0906}
+.card-thumb.empty{background:radial-gradient(circle at 50% 40%,#241b0e,#0c0906 70%);position:relative}
+.card-thumb.empty::after{content:"◆";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--edge);font-size:1.4rem}
+.dcard-body{padding:.7rem .8rem .85rem}
+.dcard .meta{margin:.15rem 0 .1rem;font-family:var(--ui);font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-dim)}
+.dcard .count{margin:0;font-size:.82rem;color:var(--parch-faint)}
+
+ul.dmeta{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin:.6rem 0 1rem;padding:0;font-family:var(--ui);font-size:.76rem;letter-spacing:.03em}
+ul.dmeta li{background:rgba(34,26,14,.7);border:1px solid var(--edge-soft);border-radius:2px;padding:.22rem .55rem;color:var(--parch-dim);margin:0}
+ul.dmeta strong{color:var(--gold-dim);text-transform:uppercase;font-size:.92em;letter-spacing:.08em;margin-right:.3rem}
+
+figure.hero{margin:1rem 0 1.2rem;border:1px solid var(--edge);border-radius:var(--r);overflow:hidden;background:#0c0906;box-shadow:0 8px 26px rgba(0,0,0,.5)}
+figure.hero img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover}
+figure.hero figcaption{font-family:var(--ui);font-size:.68rem;letter-spacing:.05em;color:var(--parch-faint);padding:.45rem .7rem;border-top:1px solid var(--edge-soft)}
+
+.bosses{display:flex;flex-direction:column;gap:.55rem;margin:1rem 0}
+.boss{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.75rem;align-items:start;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--edge-soft);border-left:3px solid var(--gold-dim);border-radius:var(--r);padding:.7rem .85rem}
+.boss-n{display:flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;font-family:var(--ui);font-size:.72rem;font-weight:700;color:var(--gold-soft);background:radial-gradient(circle at 35% 25%,#3c2f16,#100c06 70%);border:1px solid var(--edge)}
+.boss h4{margin:0 0 .15rem;color:var(--gold-soft);font-size:.95rem}
+.boss p{margin:0;font-size:.89rem;color:var(--parch-dim)}
+
+/* --- iconos y chips de clase --- */
+.class-ico{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.65);box-shadow:0 0 0 1px var(--gold-dim);object-fit:cover;vertical-align:middle;margin-right:.5rem}
+.class-line{display:flex;align-items:center;gap:.6rem;margin:.4rem 0 .6rem}
+.class-chip{font-family:var(--ui);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:.12rem .55rem;border-radius:2px;color:#0d0a06}
+.cc-warrior{background:#c69b6d}.cc-rogue{background:#fff468}.cc-mage{background:#69ccf0}
+.cc-warlock{background:#9482c9}.cc-paladin{background:#f48cba}.cc-druid{background:#ff7c0a}
+.cc-priest{background:#f2ead6}.cc-shaman{background:#3b8fd4}.cc-hunter{background:#aad372}
+.card{border-left-width:3px}
+.card.ccb-warrior{border-left-color:#c69b6d}.card.ccb-rogue{border-left-color:#fff468}
+.card.ccb-mage{border-left-color:#69ccf0}.card.ccb-warlock{border-left-color:#9482c9}
+.card.ccb-paladin{border-left-color:#f48cba}.card.ccb-druid{border-left-color:#ff7c0a}
+.card.ccb-priest{border-left-color:#f2ead6}.card.ccb-shaman{border-left-color:#3b8fd4}
+.card.ccb-hunter{border-left-color:#aad372}
+
+/* --- secciones de jefe (una por encuentro, con retrato) --- */
+.boss-sec{display:grid;grid-template-columns:170px minmax(0,1fr);gap:1.1rem;align-items:start;margin:1.2rem 0;padding:1rem 0 0;border-top:1px solid var(--edge-soft);scroll-margin-top:1rem}
+.boss-sec:first-of-type{border-top:0;padding-top:0}
+@media (max-width:620px){.boss-sec{grid-template-columns:1fr}}
+.boss-face{display:block;width:170px;height:170px;object-fit:cover;border-radius:var(--r);border:1px solid var(--edge);background:#0c0906;box-shadow:0 6px 20px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.6)}
+.boss-face.emblem{display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:3.2rem;color:var(--gold-dim);background:radial-gradient(circle at 40% 30%,#2b2113,#0c0906 75%)}
+@media (max-width:620px){.boss-face{width:100%;height:auto;aspect-ratio:1}}
+.boss-num{margin:0;font-family:var(--ui);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dim)}
+.boss-body h3{margin:.15rem 0 .6rem;font-size:1.15rem;color:var(--gold-soft);font-variant:small-caps}
+.boss-tip{background:rgba(20,16,9,.6);border:1px solid var(--edge-soft);border-left:3px solid var(--gold-dim);border-radius:0 var(--r) var(--r) 0;padding:.6rem .85rem}
+.boss-tip .tag{display:inline-block;font-family:var(--ui);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold-dim);margin-bottom:.25rem}
+.boss-tip p{margin:0;font-size:.93rem;color:var(--parch)}
+
+/* --- hechizo mencionado: icono + enlace a Wowhead --- */
+.spell-ref{display:inline-flex;align-items:center;gap:.28em;text-decoration:none;color:var(--gold-soft);border-bottom:1px dotted rgba(216,178,92,.45);padding-bottom:1px;white-space:nowrap}
+.spell-ref:hover{color:#fff3d2;border-bottom-color:var(--gold-soft)}
+.spell-ref.plain{color:var(--parch);border-bottom-style:dashed;border-bottom-color:var(--edge-soft)}
+.spell-ico{width:18px;height:18px;border-radius:2px;border:1px solid var(--edge);object-fit:cover;background:#0d0a06;vertical-align:-3px}
+@media print{.spell-ref{border-bottom:0}}
+
+/* --- catálogo de mazmorras: filtros + tarjetas --- */
+.dindex{margin:1.2rem 0 2rem}
+.dg-filters{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.4rem;padding-bottom:.9rem;border-bottom:1px solid var(--edge-soft)}
+.dg-filter{font-family:var(--ui);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--parch-dim);background:linear-gradient(180deg,#241b0e,#171208);border:1px solid var(--edge-soft);border-radius:2px;padding:.4rem .7rem;cursor:pointer}
+.dg-filter em{font-style:normal;color:var(--gold-dim);margin-left:.35rem}
+.dg-filter:hover{color:var(--gold-soft);border-color:var(--edge)}
+.dg-filter.is-on{color:#0f0b06;background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-color:var(--gold-dim);font-weight:700}
+.dg-filter.is-on em{color:#3a2c15}
+.dg-group{margin:0 0 1.8rem}
+.dg-group-title{display:flex;align-items:center;gap:.55rem;margin:0 0 .8rem;font-size:1rem;color:var(--gold);font-variant:small-caps;letter-spacing:.04em}
+.dg-group-title span{font-family:var(--ui);font-size:.66rem;letter-spacing:.1em;color:var(--gold-dim);border:1px solid var(--edge-soft);border-radius:10px;padding:.05rem .45rem}
+.dg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:1rem;align-items:stretch}
+.dg-card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;background:linear-gradient(180deg,#231b0f,#15110a);border:1px solid var(--edge-soft);border-radius:4px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease}
+.dg-card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(241,221,167,.05)}
+.dg-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.dg-thumb{position:relative;background:#0b0905}
+.dg-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.dg-img.emblem{display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:2.6rem;color:var(--gold-dim);background:radial-gradient(circle at 45% 35%,#2b2113,#0b0905 78%)}
+.dg-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,5,.05) 45%,rgba(10,8,5,.85) 100%)}
+.dg-level{position:absolute;top:.5rem;left:.5rem;z-index:2;font-family:var(--ui);font-size:.66rem;font-weight:700;letter-spacing:.06em;color:#120e07;background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-radius:2px;padding:.12rem .45rem}
+.dg-flag{position:absolute;top:.5rem;right:.5rem;z-index:2;font-family:var(--ui);font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;padding:.1rem .4rem;border:1px solid}
+.dg-flag.new{color:#e6dcff;background:rgba(75,63,114,.85);border-color:#9482c9}
+.dg-flag.faction{color:#ffd9c9;background:rgba(120,40,25,.8);border-color:#b0573a;top:2.1rem}
+.dg-body{padding:.8rem .85rem .9rem;display:flex;flex-direction:column;gap:.2rem;flex:1}
+.dg-body h3{margin:0;font-size:1.02rem;color:var(--gold-soft);font-variant:small-caps;letter-spacing:.02em;line-height:1.2}
+.dg-card:hover h3{color:#fff3d2}
+.dg-zone{margin:0;font-size:.8rem;color:var(--parch-faint)}
+.dg-meta{margin:.45rem 0 0;display:flex;gap:.5rem;flex-wrap:wrap;font-family:var(--ui);font-size:.64rem;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-dim)}
+.dg-meta span{border-top:1px solid var(--edge-soft);padding-top:.35rem}
+@media print{.dg-filters{display:none}.dg-card{break-inside:avoid;box-shadow:none}}
+
+/* --- tarjeta de mazmorra estilo "blog post item": imagen a sangre --- */
+.dg-card{display:block;position:relative;border-radius:6px;overflow:hidden;background:#0b0905;border:1px solid var(--edge-soft);box-shadow:0 8px 22px rgba(0,0,0,.5);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.dg-card:hover{transform:translateY(-4px);border-color:var(--gold-dim);box-shadow:0 16px 38px rgba(0,0,0,.65)}
+.dg-media{position:relative;aspect-ratio:4/3;overflow:hidden}
+.dg-card .dg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease,filter .3s ease;filter:saturate(.92) brightness(.92)}
+.dg-card:hover .dg-img{transform:scale(1.06);filter:saturate(1.05) brightness(1)}
+.dg-card .dg-img.emblem{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:3.4rem;color:rgba(216,178,92,.55);background:radial-gradient(circle at 45% 32%,#2e2415,#0b0905 78%)}
+.dg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,6,4,.55) 0%,rgba(8,6,4,.15) 38%,rgba(8,6,4,.55) 72%,rgba(8,6,4,.92) 100%)}
+.dg-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 1rem 2.2rem;pointer-events:none}
+.dg-overlay h3{margin:0;font-size:1.16rem;line-height:1.2;color:#fdf6e6;font-variant:small-caps;letter-spacing:.03em;text-shadow:0 2px 6px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.6)}
+.dg-card:hover .dg-overlay h3{color:#fff}
+.dg-cat{margin:.35rem 0 0;font-family:var(--serif);font-style:italic;font-size:.78rem;color:rgba(241,221,167,.85);text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.dg-faction{font-style:normal;font-family:var(--ui);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#ffd9c9;border:1px solid rgba(176,87,58,.8);background:rgba(120,40,25,.55);border-radius:2px;padding:.02rem .3rem;margin-left:.3rem;vertical-align:1px}
+.dg-foot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:.5rem;padding:.5rem .65rem;font-family:var(--ui);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(231,215,178,.85);border-top:1px solid rgba(216,178,92,.16);background:linear-gradient(180deg,rgba(8,6,4,.35),rgba(8,6,4,.8))}
+.dg-foot .dg-level{color:#0f0b06;background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-radius:2px;padding:.05rem .35rem;font-weight:700;letter-spacing:.04em}
+.dg-foot .dg-zone{margin-left:auto;color:rgba(179,161,128,.8);text-transform:none;letter-spacing:.02em;font-size:.66rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52%}
+.dg-card .dg-flag.new{position:absolute;top:.55rem;right:.55rem;z-index:3}
+@media (prefers-reduced-motion:reduce){.dg-card,.dg-card .dg-img{transition:none}.dg-card:hover{transform:none}.dg-card:hover .dg-img{transform:none}}
+
+/* --- ajustes finos de la tarjeta --- */
+.dg-foot .dg-count{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:rgba(231,215,178,.8)}
+.dg-card .dg-img.emblem{color:rgba(216,178,92,.16);font-size:5.2rem}
+.dg-overlay{padding-bottom:2.4rem}
+@media (max-width:420px){.dg-foot .dg-zone{display:none}}
+.dg-foot{display:flex;align-items:center;gap:.45rem}
+.dg-foot .dg-count{flex:0 0 auto;overflow:visible;text-overflow:clip;white-space:nowrap}
+.dg-foot .dg-zone{flex:1 1 auto;min-width:0;margin-left:0;max-width:none;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* la chapa de nivel dentro del pie vuelve al flujo: si sigue absoluta, tapa el contador */
+.dg-foot .dg-level{position:static;top:auto;left:auto}
