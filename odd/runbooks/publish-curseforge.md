@@ -26,7 +26,10 @@ automated.
 3. The first file of a brand new project goes through manual review; ask nothing,
    just expect a delay.
 
-The project id is the number in the sidebar of the project page.
+The project id is the number in the sidebar of the project page. Write it down
+next to the project name: nothing in the pipeline can tell a mixed-up id from a
+correct one, so a swap uploads the zip to the wrong project and the run stays
+green.
 
 ## 2. Store the credentials (once)
 
@@ -109,3 +112,13 @@ excluded.
 - The upload API takes one file per request; two addons, two jobs.
 - CurseForge reviews the first file of each project; a rejection is a message on
   the project page, not a workflow failure.
+- The project id is trusted as given: `CF_PROJECT_ID_PG` holding Better Bags'
+  number uploads the Priest Guide zip to the Better Bags project, and CurseForge
+  answers 201. The script only rejects a non-numeric id. Check the pair once, by
+  hand, and the runbook line above is the only guard.
+- Without `vars.CF_PROJECT_ID_*` the job still builds and releases, prints a
+  `::warning::` and uploads nothing to CurseForge.
+- The token travels as a `curl` header, so it is in the process arguments. On a
+  GitHub-hosted runner that namespace belongs to the job; on a self-hosted
+  runner another process could read it with `ps`. It never reaches the logs
+  either way.

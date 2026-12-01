@@ -63,6 +63,11 @@ done
 
 die() { echo "error: $*" >&2; exit 1; }
 
+# Validate the project id early: the number on the project page, nothing else.
+if [[ -n "$project" && ! "$project" =~ ^[0-9]+$ ]]; then
+  die "--project must be the numeric id on the project page (got: $project)"
+fi
+
 case "$release_type" in
   release|beta|alpha) ;;
   *) die "--release-type must be release, beta or alpha (got: $release_type)" ;;
@@ -113,7 +118,7 @@ addon_name="$(basename "$addon_dir")"
 toc="$addon_dir/$addon_name.toc"
 [[ -f "$toc" ]] || die "missing $toc (the .toc file must be named after the addon folder)"
 
-version="$(sed -n 's/^## Version:[[:space:]]*//p' "$toc" | head -1)"
+version="$(sed -n 's/^## Version:[[:space:]]*//p' "$toc" | head -1 | tr -d '\r' | sed 's/[[:space:]]*$//')"
 [[ -n "$version" ]] || die "$toc has no ## Version line"
 
 tools/package.sh "$addon_dir" >/dev/null
@@ -140,7 +145,7 @@ endpoint="${api_base}/projects/${project:-<project-id>}/upload"
 
 echo "addon:        ${addon_name} ${version}"
 echo "zip:          ${zip} ($(wc -c < "$zip") bytes)"
-echo "project:      ${project:-<unset>}"
+echo "project:      ${project:-<unset>}  (has to be the ${addon_name} project)"
 echo "release type: ${release_type}"
 echo "game version: ${game_version}"
 echo "changelog:    ${changelog%%$'\n'*}"

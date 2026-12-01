@@ -127,22 +127,40 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          shopt -s nullglob
-          zips=(dist/"${ADDON}-"*.zip)
+          version="$(sed -n 's/^## Version:[[:space:]]*//p' \
+            "addons/${ADDON}/${ADDON}.toc" | head -1 | tr -d '\r' \
+            | sed 's/[[:space:]]*$//')"
+          zip="dist/${ADDON}-${version}.zip"
           notes="dist/${ADDON}-changelog.md"
-          if [[ ${#zips[@]} -eq 0 ]]; then
-            echo "no zip in dist for ${ADDON}" >&2
+          if [[ ! -f "${zip}" ]]; then
+            echo "no ${zip} in dist" >&2
             exit 1
           fi
           if gh release view "${TAG}" >/dev/null 2>&1; then
-            gh release upload "${TAG}" "${zips[@]}" --clobber
+            gh release upload "${TAG}" "${zip}" --clobber
           else
-            gh release create "${TAG}" "${zips[@]}" \
+            gh release create "${TAG}" "${zip}" \
               --title "${TAG}" --notes-file "${notes}"
           fi
 
+      - name: CurseForge is skipped
+        if: |
+          matrix.project_id == '' || inputs.dry_run == true
+        env:
+          ADDON: ${{ matrix.addon }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [[ "${DRY_RUN}" == "true" ]]; then
+            echo "::notice::dry run: ${ADDON} was not uploaded"
+          else
+            echo "::warning::CF_PROJECT_ID_* is not set for ${ADDON}:"
+            echo "::warning::no CurseForge upload happened, only the release"
+          fi
+
       - name: CurseForge
-        if: matrix.project_id != '' && !inputs.dry_run
+        if: |
+          matrix.project_id != ''
+          && (github.event_name == 'push' || inputs.dry_run == false)
         env:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
           CF_GAME_VERSION: ${{ vars.CF_GAME_VERSION || '1.60.1' }}

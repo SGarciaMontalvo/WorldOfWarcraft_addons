@@ -36,7 +36,7 @@ if [[ ! -f "$toc" ]]; then
   exit 2
 fi
 
-version="$(sed -n 's/^## Version:[[:space:]]*//p' "$toc" | head -1)"
+version="$(sed -n 's/^## Version:[[:space:]]*//p' "$toc" | head -1 | tr -d '\r' | sed 's/[[:space:]]*$//')"
 version="${version:-0.0.0}"
 
 interface="$(sed -n 's/^## Interface:[[:space:]]*//p' "$toc" | head -1)"
@@ -54,7 +54,8 @@ if command -v zip >/dev/null 2>&1; then
   # top level entry of the zip and unzipping it straight into Interface\AddOns
   # lands the addon where the client looks for it.
   (cd "$parent_dir" && zip -r -q "$out_abs" "$addon_base" \
-    -x '*/test/*' '*/test/' '*/.git/*' '*/.DS_Store' '*/.ruff_cache/*')
+    -x '*/test/*' '*/test/' '*/.git/*' '*/.DS_Store' '*/.ruff_cache/*' \
+    '*/__pycache__/*' '*/__pycache__/')
 else
   # Same archive without the zip binary, for the machines that only have
   # python3.

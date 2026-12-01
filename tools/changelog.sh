@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Print the release notes of one addon as markdown, built from git history.
 #
-#   tools/changelog.sh addons/PriestGuide         # since the last tag of that addon
+#   tools/changelog.sh addons/PriestGuide         # since the previous release
 #   tools/changelog.sh addons/PriestGuide --all   # its whole history
 #
 # The tag scheme is <AddonName>-v<version>, one tag per addon release, so the
@@ -23,21 +23,28 @@ addon_name="$(basename "$addon_dir")"
 toc="$addon_dir/$addon_name.toc"
 version=""
 if [[ -f "$toc" ]]; then
-  version="$(sed -n 's/^## Version:[[:space:]]*//p' "$toc" | head -1)"
+  version="$(sed -n 's/^## Version:[[:space:]]*//p' "$toc" | head -1 | tr -d '\r' | sed 's/[[:space:]]*$//')"
 fi
 version="${version:-0.0.0}"
 
 range=""
 if [[ "$all" != "--all" ]]; then
-  last_tag="$(git describe --tags --match "${addon_name}-v*" --abbrev=0 2>/dev/null || true)"
-  # When the commit being released carries this addon's tag, start from the
-  # previous one: the release notes describe what changed, not the release itself.
-  exact_tag="$(git describe --tags --exact-match 2>/dev/null || true)"
-  if [[ -n "$last_tag" && "$last_tag" == "$exact_tag" ]]; then
-    last_tag="$(git describe --tags --match "${addon_name}-v*" --abbrev=0 "${last_tag}^" 2>/dev/null || true)"
-  fi
-  if [[ -n "$last_tag" ]]; then
-    range="${last_tag}..HEAD"
+  # The release tag is never part of its own notes: when HEAD carries this
+  # addon's tag, start below it. The base is the highest version that is an
+  # ancestor of HEAD, not the nearest tag, so a hotfix tagged out of order does
+  # not drag in commits that were already released.
+  release_tag="$(git describe --tags --exact-match --match "${addon_name}-v*" 2>/dev/null || true)"
+  previous=""
+  while read -r tag; do
+    [[ -z "$tag" ]] && continue
+    [[ "$tag" == "$release_tag" ]] && continue
+    if git merge-base --is-ancestor "$tag" HEAD 2>/dev/null; then
+      previous="$tag"
+      break
+    fi
+  done < <(git tag --list "${addon_name}-v*" --sort=-v:refname)
+  if [[ -n "$previous" ]]; then
+    range="${previous}..HEAD"
   fi
 fi
 

@@ -24,7 +24,7 @@ if [[ ! -f "$toc" ]]; then
   exit 2
 fi
 
-declared="$(sed -n 's/^## Version:[[:space:]]*//p' "$toc" | head -1)"
+declared="$(sed -n 's/^## Version:[[:space:]]*//p' "$toc" | head -1 | tr -d '\r' | sed 's/[[:space:]]*$//')"
 expected="${addon_name}-v${declared}"
 
 if [[ "$tag" != "$expected" ]]; then
