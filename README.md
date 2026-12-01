@@ -71,6 +71,23 @@ The zip keeps the addon folder on top, so unzipping straight into
 In game, run `/reload` to pick up the change. A brand new folder needs the
 client restarted or a logout/login.
 
+The specs stay out of the published zip: they run here, the client never loads
+them, and they were over half the download.
+
+## Publish
+
+The zip in `dist/` is also what CurseForge receives.
+`tools/publish_curseforge.sh addons/<Addon> --dry-run` packages the addon and
+prints the metadata without sending anything; the same script without
+`--dry-run` uploads it. One tag, `<AddonName>-v<version>`, runs the whole thing
+in CI: tests, zip, GitHub release and CurseForge upload, and only for the addon
+named in the tag.
+
+The pipeline stays inert until the repository carries `secrets.CF_API_KEY` and
+the two `vars.CF_PROJECT_ID_*`. The manual half (creating the projects, the
+token, the review of the first file) is in
+`odd/runbooks/publish-curseforge.md`.
+
 ## Addons
 
 | Addon | What it does | Status |

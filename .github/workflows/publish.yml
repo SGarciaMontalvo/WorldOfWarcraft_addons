@@ -1,0 +1,157 @@
+name: publish
+
+# One tag per addon release, named <AddonName>-v<version>: pushing it tests,
+# packages, creates the GitHub release and uploads the same zip to CurseForge.
+# Only the addon named in the tag is published, and the version in the tag has
+# to match the one in the .toc or the job stops before building anything.
+#
+# The CurseForge step stays inert until the repository has the credentials:
+#   vars.CF_PROJECT_ID_BBF / vars.CF_PROJECT_ID_PG   both project ids
+#   secrets.CF_API_KEY                               the account API token
+#   vars.CF_GAME_VERSION                             optional, 1.60.1 default
+on:
+  push:
+    tags:
+      - '*-v*'
+  workflow_dispatch:
+    inputs:
+      addon:
+        description: Which addon to build
+        type: choice
+        default: all
+        options:
+          - all
+          - BetterBagsForever
+          - PriestGuide
+      dry_run:
+        description: Package and notes only, no CurseForge upload
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  # A job-level if cannot read matrix, so the selection happens here and the
+  # publish job receives the exact list of addons this event is about.
+  select:
+    name: select
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    env:
+      BBF_PROJECT: ${{ vars.CF_PROJECT_ID_BBF }}
+      PG_PROJECT: ${{ vars.CF_PROJECT_ID_PG }}
+    steps:
+      - id: pick
+        run: |
+          set -euo pipefail
+          ref="${GITHUB_REF_NAME}"
+          want="${INPUT_ADDON:-all}"
+          entries=()
+
+          for addon in BetterBagsForever PriestGuide; do
+            if [[ "${GITHUB_EVENT_NAME}" == "push" ]]; then
+              [[ "${ref}" == "${addon}-v"* ]] || continue
+            else
+              [[ "${want}" == "all" || "${want}" == "${addon}" ]] || continue
+            fi
+            case "${addon}" in
+              BetterBagsForever) project="${BBF_PROJECT:-}" ;;
+              PriestGuide) project="${PG_PROJECT:-}" ;;
+            esac
+            entries+=("{\"addon\":\"${addon}\",\
+          \"project_id\":\"${project}\"}")
+          done
+
+          if [[ ${#entries[@]} -eq 0 ]]; then
+            matrix="[]"
+          else
+            matrix="[$(IFS=,; echo "${entries[*]}")]"
+          fi
+          echo "matrix=${matrix}" >> "${GITHUB_OUTPUT}"
+          echo "selected: ${matrix}"
+        env:
+          INPUT_ADDON: ${{ inputs.addon }}
+
+  publish:
+    name: ${{ matrix.addon }}
+    needs: select
+    if: needs.select.outputs.matrix != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.select.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        # v4.2.2, pinned: a moved tag must not change what runs on a tag
+        with:
+          fetch-depth: 0   # the tags, which delimit the changelog range
+
+      - name: Install lua5.1
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lua5.1
+
+      - name: Test
+        run: tools/test/run.sh
+
+      - name: Check the tag against the .toc
+        if: github.event_name == 'push'
+        env:
+          ADDON: ${{ matrix.addon }}
+        run: |
+          tools/check_release.sh "addons/${ADDON}" "${GITHUB_REF_NAME}"
+
+      - name: Package
+        env:
+          ADDON: ${{ matrix.addon }}
+        run: |
+          tools/package.sh "addons/${ADDON}"
+
+      - name: Release notes
+        env:
+          ADDON: ${{ matrix.addon }}
+        run: |
+          tools/changelog.sh "addons/${ADDON}" \
+            > "dist/${ADDON}-changelog.md"
+
+      - name: GitHub release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ADDON: ${{ matrix.addon }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          zips=(dist/"${ADDON}-"*.zip)
+          notes="dist/${ADDON}-changelog.md"
+          if [[ ${#zips[@]} -eq 0 ]]; then
+            echo "no zip in dist for ${ADDON}" >&2
+            exit 1
+          fi
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${zips[@]}" --clobber
+          else
+            gh release create "${TAG}" "${zips[@]}" \
+              --title "${TAG}" --notes-file "${notes}"
+          fi
+
+      - name: CurseForge
+        if: matrix.project_id != '' && !inputs.dry_run
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          CF_GAME_VERSION: ${{ vars.CF_GAME_VERSION || '1.60.1' }}
+          ADDON: ${{ matrix.addon }}
+          PROJECT: ${{ matrix.project_id }}
+        run: |
+          if [[ -z "${CF_API_KEY:-}" ]]; then
+            echo "::notice::no CF_API_KEY secret, skipping the upload"
+            exit 0
+          fi
+          tools/publish_curseforge.sh "addons/${ADDON}" \
+            --project "${PROJECT}"
