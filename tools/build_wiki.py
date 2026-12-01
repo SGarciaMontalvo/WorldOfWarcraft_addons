@@ -465,6 +465,9 @@ def bg_page(b):
 COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 TAG_RE = re.compile(r"<[^>]+>", re.S)
 SPACE_RE = re.compile(r"\s+")
+# A control byte in a fragment would land inside a Lua string literal and could
+# break the loader, so the emitter drops them the way it drops markup.
+CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 PAREN_RE = re.compile(r"\s*\([^)]*\)\s*$")
 BLOCK_RE = re.compile(
     r'<(?P<tag>h2|h3|h4|p|li)\b[^>]*>(?P<body>.*?)</(?P=tag)>'
@@ -484,7 +487,8 @@ def plain(markup):
     """The text of a fragment, with its markup, comments and spacing removed."""
     text = COMMENT_RE.sub(" ", markup)
     text = TAG_RE.sub(" ", text)
-    return SPACE_RE.sub(" ", html.unescape(text)).strip()
+    text = CONTROL_RE.sub(" ", html.unescape(text))
+    return SPACE_RE.sub(" ", text).strip()
 
 
 def fragment_blocks(markup):

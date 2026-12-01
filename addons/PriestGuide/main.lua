@@ -51,6 +51,7 @@ local titleText
 local subtitleText
 local searchBox
 local entries = {}
+local searchIndex
 local showing
 
 local function db()
@@ -143,8 +144,15 @@ local function paintBlocks(blocks)
       line:SetTextColor(PARCHMENT[1], PARCHMENT[2], PARCHMENT[3])
       line:SetSpacing(2)
     elseif block.kind == "note" then
-      local tag = block.tag and block.tag ~= "" and ("|cff9a7c38" .. block.tag .. "|r  ") or ""
-      line:SetText(tag .. (block.text or ""))
+      local tag = block.tag or ""
+      local text = block.text or ""
+      -- The emitter removes the tag from the body, but a fragment whose note
+      -- starts with something else can still leave it in place. Never paint it
+      -- twice.
+      if tag ~= "" and text:sub(1, #tag) == tag then
+        text = text:sub(#tag + 1):gsub("^%s+", "")
+      end
+      line:SetText(tag ~= "" and ("|cff9a7c38" .. tag .. "|r  " .. text) or text)
       line:SetTextColor(GOLD[1], GOLD[2], GOLD[3])
       line:SetSpacing(4)
     else
@@ -267,6 +275,7 @@ local function buildNav(window)
   navScroll:SetScrollChild(navChild)
 
   local index = Core.Index.build(PriestGuideData or {})
+  searchIndex = index
   entries = index.entries
 
   local previous
@@ -472,11 +481,19 @@ local function onZoneChanged()
     return
   end
   local key = Core.Zone.resolve(data.byZone, zoneCandidates())
-  if not key or key == db().lastOpened then
+  if not key then
+    -- Leaving a covered area clears the memo, so coming back opens it again.
+    db().lastOpened = nil
     return
   end
-  db().lastOpened = key
-  openPlace(key)
+  if key == db().lastOpened then
+    return
+  end
+  -- Only remember a zone the window really opened: a key that never resolved
+  -- to a button must not silence the next entry.
+  if openPlace(key) then
+    db().lastOpened = key
+  end
 end
 
 local events = CreateFrame("Frame")
@@ -503,8 +520,11 @@ SlashCmdList["PRIESTGUIDE"] = function(message)
     return
   end
   if command ~= "" then
-    local hits = Core.Index.search(Core.Index.build(PriestGuideData or {}), message, 1)
-    if hits[1] and openPlace(hits[1].key) then
+    local hit = Core.Route.resolve(searchIndex, message)
+    local window = hit and ensureWindow()
+    if window then
+      window:Show()
+      selectEntry(hit)
       return
     end
   end

@@ -62,3 +62,12 @@ duplicating it: one source, two targets (the Alexandria site and the addon).
   `5c5f9f8` (emitter and data, 1136 lines) are the first two slices; the client
   glue and its docs close the feature in a third. Delivery shape: merge to `main`
   after the in-game check, like the previous addon.
+- **L6** — Native review of `f1a88d6..6a746c7` (lineage `review-16bc29beef35a34a`,
+  2957 lines, three lenses risk/resilience/reliability): **approved**, 14 advisory
+  findings, no correction transition. Four of them were real and are fixed here:
+  `/guia <texto>` fell through to a plain toggle whenever the first hit was a
+  page, `lastOpened` was written before the window opened and never cleared when
+  the player left a covered zone (so re-entering the same dungeon stayed silent),
+  a note could paint its tag twice, and the slash handler rebuilt the whole
+  search index on every command. The emitter now also drops control bytes. Specs:
+  101 passed, 0 failed (4 new ones pin the routing).

@@ -165,3 +165,38 @@ describe("Core.Place", function()
     assert_nil(Core.Place.get(nil, "a"))
   end)
 end)
+
+describe("Core.Route", function()
+  local data = {
+    pages = {
+      { key = "portada", title = "Portada", nav = "Portada", blocks = { { kind = "p", text = "Bienvenido" } } },
+      { key = "duelos", title = "Duelos", nav = "Duelos", blocks = { { kind = "p", text = "Cómo ganar un duelo" } } },
+    },
+    dungeons = {
+      ["sima-ignea"] = { key = "sima-ignea", name = "Sima Ígnea", level = "13–18", zone = "Orgrimmar", intro = "Cavernas." },
+    },
+  }
+  local index = Core.Index.build(data)
+
+  it("routes a message to the page whose title it matches", function()
+    local hit = Core.Route.resolve(index, "duelos")
+    assert_not_nil(hit)
+    assert_equal("duelos", hit["key"])
+    assert_equal("page", hit["kind"])
+  end)
+
+  it("routes a message to the place whose name it matches", function()
+    local hit = Core.Route.resolve(index, "sima")
+    assert_equal("sima-ignea", hit["key"])
+    assert_equal("dungeon", hit["kind"])
+  end)
+
+  it("keeps the page a place would otherwise shadow", function()
+    assert_equal("portada", Core.Route.resolve(index, "bienvenido")["key"])
+  end)
+
+  it("has no route for what the guide does not carry", function()
+    assert_nil(Core.Route.resolve(index, "tanaris"))
+    assert_nil(Core.Route.resolve(nil, "sima"))
+  end)
+end)

@@ -152,6 +152,23 @@ function Core.Index.search(index, query, limit)
   return hits
 end
 
+--- Routing ------------------------------------------------------------------
+
+Core.Route = {}
+
+--- The entry a chat message points at, or nil when the guide has nothing for it.
+--- A page and a place are routed the same way: the message is the query.
+--- @param index table|nil
+--- @param message string|nil
+--- @return table|nil
+function Core.Route.resolve(index, message)
+  if Core.Text.normalize(message) == "" then
+    return nil
+  end
+  local hits = Core.Index.search(index, message, 1)
+  return hits[1]
+end
+
 --- Zones --------------------------------------------------------------------
 
 Core.Zone = {}
